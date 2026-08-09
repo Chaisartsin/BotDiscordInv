@@ -1,0 +1,8 @@
+discord.py==2.7.1
+faiss-cpu==1.13.2
+matplotlib==3.10.3
+numpy==2.2.5
+openai==2.37.0
+pandas==2.2.3
+python-dotenv==1.2.2
+sentence-transformers==5.5.0

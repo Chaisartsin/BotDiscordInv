@@ -1,0 +1,105 @@
+"""Simulation exercise setup and persisted completion orchestration."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+from .GenGraph import generate_stock_graph, trend_from_csv
+from .Invest_Logic import compute_trade_size, generate_scenario, simulate_outcome
+from .Market_Realism import stable_seed
+from .User_Data import record_learning_activity, set_user_money, update_stats
+
+
+@dataclass(frozen=True)
+class PreparedSimulation:
+    seed: int | None
+    graph: dict
+    trend: str
+    scenario: object
+    position_limit: int
+    requested_amount: int
+    clamped: bool
+
+
+@dataclass(frozen=True)
+class SimulationInteractionService:
+    store_path: str
+
+    def prepare(
+        self,
+        *,
+        ai_client,
+        model_id: str,
+        money: int,
+        rounds: int,
+        requested_amount: int,
+        language: str,
+        scenario_seed: int | str | None,
+    ) -> PreparedSimulation:
+        normalized_seed = stable_seed(scenario_seed)
+        graph = generate_stock_graph(scenario_seed=normalized_seed)
+        scenario = generate_scenario(
+            ai_client,
+            graph["company"],
+            graph["sector"],
+            money,
+            rounds,
+            model_id=model_id,
+            business=graph["business"],
+            language=language,
+            scenario_seed=normalized_seed,
+        )
+        cap = compute_trade_size(10**9, money, scenario.difficulty)
+        amount = max(100, min(int(requested_amount), cap))
+        return PreparedSimulation(
+            seed=normalized_seed,
+            graph=graph,
+            trend=trend_from_csv(graph["csv_path"]),
+            scenario=scenario,
+            position_limit=cap,
+            requested_amount=amount,
+            clamped=amount != requested_amount,
+        )
+
+    def complete_choice(
+        self,
+        *,
+        user_id: int,
+        username: str,
+        choice: str,
+        scenario,
+        money: int,
+        requested_amount: int,
+        lesson_goal: int,
+    ) -> dict:
+        new_money, pnl, size, meta = simulate_outcome(
+            choice,
+            scenario,
+            money,
+            requested_amount=requested_amount,
+        )
+        new_badges = update_stats(
+            user_id,
+            username,
+            pnl,
+            self.store_path,
+        )
+        set_user_money(user_id, self.store_path, new_money)
+        try:
+            mission_update = record_learning_activity(
+                user_id,
+                username,
+                self.store_path,
+                "simulation",
+                lesson_goal=lesson_goal,
+            )
+        except Exception:
+            mission_update = None
+        return {
+            "money": new_money,
+            "pnl": pnl,
+            "size": size,
+            "meta": meta,
+            "new_badges": new_badges,
+            "mission_update": mission_update,
+        }

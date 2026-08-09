@@ -1,0 +1,307 @@
+# Invest Learning Bot — Roadmap to v1.0
+
+Last updated: 2026-08-09  
+Current construction release: 0.34.0-beta — Release Stability & Recovery
+
+## Product Goal
+
+Build a safe, simple, and realistic Discord learning environment where beginners
+can study investing, practise decisions with fictional money, explain their
+reasoning, and learn from outcomes without receiving personal financial advice.
+
+## Product Principles
+
+- Education and decision quality matter more than simulated profit.
+- All assets, prices, money, news, and outcomes are clearly identified as simulated.
+- Important calculations remain deterministic and testable; AI supports explanations.
+- Users choose what to learn, with optional guidance rather than forced recommendations.
+- Interfaces use progressive disclosure and avoid adding unnecessary slash commands.
+- Replies remain private by default, with English as the default and Thai as an option.
+- Administrators receive only the authority and learner data needed for education.
+
+## Stable Beta Baseline
+
+- [x] Ten-command interface: `/start`, `/help`, `/about`, `/settings`, `/learn`,
+  `/research`, `/portfolio`, `/simulate`, `/profile`, and `/dashboard`
+- [x] Student-role onboarding gate and five-page beginner introduction
+- [x] Self-selected lessons, quizzes, glossary, XP, missions, and achievements
+- [x] Grounded English/Thai RAG assistant using approved educational datasets
+- [x] Five-day simulation with fictional companies, fees, slippage, and uncertainty
+- [x] Persistent paper portfolio with fractional trading and a trade journal
+- [x] Twenty-one simulated market listings, shown seven per page
+- [x] Per-user market clock with 1-day, 1-week, 1-month, and 3-month time skips
+- [x] Portfolio risk, concentration, diversification, and P&L explanations
+- [x] English/Thai, reading-detail, chart, text-only, and privacy preferences
+- [x] File-gated administrator dashboard, student controls, confirmations, and audit log
+- [x] Private information guides on the five most complex command hubs
+
+## Phase 1 — Automated Beta and Feedback (Complete)
+
+Goal: exercise complete beginner journeys, collect future in-server feedback, and
+identify correctness or reliability problems before adding more complexity.
+
+- [x] Add a private Feedback button to `/help`
+- [x] Collect the command/area, written feedback, and an optional ease rating
+- [x] Tell users that their Discord account and server are recorded for beta follow-up
+- [x] Store feedback locally with timestamps and unique report IDs
+- [x] Add a server-filtered beta report to the file-authorized `/dashboard`
+- [x] Add automated storage, privacy, localization, and interface tests
+- [x] Add an optional first-simulation survey
+- [x] Add safe interaction-error IDs that users can include in feedback
+- [x] Run ten automated beginner personas: five English and five Thai
+- [x] Cover private/public, visual/text-only, simple/standard, and Buy/Sell/Hold paths
+- [x] Exercise start, lesson, RAG research, simulation, fractional buy, and time skip
+- [x] Record automated findings and prioritize the next work
+- [x] Fix the transient Windows CSV replacement lock discovered by the persona run
+- [x] Explicitly defer human comprehension testing because testers are unavailable
+
+Automated exit criteria met: ten isolated personas completed onboarding, preferences,
+one lesson, one grounded research question, one seeded simulation, and one portfolio
+trade with a time skip. Results and limitations are recorded in `BETA_TEST_REPORT.md`.
+This verifies behavior, not whether real beginners understand every explanation.
+
+## Phase 2 — Data Safety and Server Separation (Complete)
+
+Goal: make learner records safe enough for multiple active servers.
+
+- [x] Replace the shared user CSV with a transactional SQLite store
+- [x] Key learner state by Discord server ID and user ID
+- [x] Prevent duplicate interaction submissions from processing twice
+- [x] Add schema migrations with rollback-safe tests
+- [x] Add automatic backups and a tested restore procedure
+- [x] Add personal-data export and deletion
+- [x] Define retention rules for inactive accounts, feedback, and audit logs
+- [x] Rate-limit AI requests and expensive administrator operations
+
+Exit criteria met: 80 concurrent balance changes and 20 concurrent trades completed
+without lost or mixed updates; duplicate delivery was rejected; a verified backup
+restored the expected learner state. Details are in `PHASE2_TEST_REPORT.md`.
+
+## Phase 3 — Educational Reflection
+
+Goal: teach users to evaluate their process instead of judging decisions only by profit.
+
+- [x] Compare every completed trade with its original reason and risk plan
+- [x] Ask what changed: price, evidence, news, risk, or emotion
+- [x] Explain good decisions that lost money and weak decisions that made money
+- [x] Detect common beginner misconceptions and link to the relevant lesson
+- [x] Add a private “What I learned” trade summary
+- [x] Reward preparation, reflection, and risk control with Learning XP
+
+Exit criteria: a learner can explain why a result occurred and how their decision
+process could improve, regardless of whether the trade was profitable.
+
+Exit criteria met: the journal now supports a private post-sale reflection, compares
+the original plan with the exit, detects five beginner misconception groups, suggests
+one of the seven lessons, and awards one-time process XP. Automated scenarios verified
+both a strong decision that lost and a weak decision that profited.
+
+## Phase 4 — Market Realism v2
+
+Goal: model relationships beginners need to understand without becoming a trading game.
+
+- [x] Add market regimes: growth, recession, inflation, panic, and recovery
+- [x] Add sector and market correlations alongside company-specific events
+- [x] Add dividends, cash interest, and stock splits with transparent accounting
+- [x] Add a fictional broad-market benchmark
+- [x] Explain drawdown, volatility, risk-adjusted return, and inflation-adjusted results
+- [x] Add reproducible scenario seeds for classroom exercises and debugging
+
+Exit criteria: diversification, systematic risk, company risk, fees, and income can be
+observed and explained in deterministic tests.
+
+Exit criteria met: the persistent portfolio now follows a deterministic market path with
+five conditions, shared market and sector factors, separate company events, cash income,
+value-neutral splits, a fictional broad-market benchmark, and path-risk explanations.
+The optional classroom seed reproduces the scenario, core news, graph, and five-day
+outcome without locking unseeded learners into a fixed exercise.
+
+### Better Portfolio Analysis extension (Complete)
+
+- [x] Reconcile price movement, fees, spread, slippage, dividends, cash interest,
+  realized sales, and remaining unrealized positions
+- [x] Show every result in simulated money and percentages
+- [x] Summarize allocation by sector and asset type
+- [x] Stress the largest company holding at -10%, -25%, and -50%
+- [x] Warn when differently named holdings share the same behaviour factor
+- [x] Compare daily and monthly portfolio results with the fictional broad benchmark
+- [x] Generate an optional on-demand calendar-month portfolio statement
+
+Existing positions migrate to a reconciled opening price basis because historical fee
+components cannot be reconstructed. New trades retain mid-price, commission, spread,
+slippage, realized basis, and activity details so subsequent attribution ties exactly.
+Monthly activity tracking begins from the migrated portfolio date and statements state
+when only partial-month coverage is available.
+
+## Phase 5 — Learning-First Progress and Community
+
+Goal: motivate safe learning without rewarding reckless concentration.
+
+- [x] Make learning progress and decision quality the primary leaderboard measures
+- [x] Make simulated net-worth ranking optional
+- [x] Let users opt out of server rankings
+- [x] Add optional goals without locking or recommending lessons
+- [x] Add a neutral “Continue where I stopped” action
+- [x] Avoid streak punishment and public financial-behaviour exposure
+
+Optional learning purposes shipped in v0.27.0-beta. Learners can select, change, or
+remove a purpose at any time; related lessons receive a marker while every lesson
+remains directly selectable. The neutral resume action reopens only the unfinished
+lesson the learner previously chose.
+
+The v0.30.0-beta leaderboard ranks learning progress first and provides separate views
+for lesson completion, reflection quality, risk planning, diversification, and
+consistent participation. Profit, return, win rate, and net worth never enter a
+learning score. Concentration and shared-behaviour exposure can only reduce the
+diversification component; they cannot be offset by a temporary gain. Simulated net
+worth remains an explicitly optional entertainment view. Every learner can hide from
+or return to all public rankings at any time through `/settings`; hidden learners can
+still see their own private result. Participation counts completed learning activity
+without a streak-loss penalty.
+
+Exit criteria: the main progress system cannot be won simply by taking the most risk.
+
+Exit criteria met: learning quality determines the primary rank, financial outcomes
+are isolated from every education score, concentration is penalized instead of
+rewarded, and public visibility remains learner-controlled.
+
+## Phase 6 — RAG Quality and Knowledge Governance
+
+Goal: keep research answers grounded, current, readable, and measurable.
+
+- [x] Version every knowledge row and record its review date
+- [x] Validate citation links and flag stale sources
+- [x] Record unanswered topics without saving unnecessary question content
+- [x] Add helpful, unclear, and incorrect answer feedback
+- [x] Report weak retrieval categories to file-authorized admins
+- [x] Add English/Thai retrieval parity tests
+- [x] Add scam, guarantee, misinformation, and personal-advice safety evaluations
+- [x] Keep simulated AI news visually separate from sourced educational material
+
+Exit criteria: each supported answer is traceable to reviewed evidence, and unsupported
+questions fail safely in both languages.
+
+The v0.31.0-beta governance layer assigns version 1.0 and an ISO review date to all 96
+approved entries. Review age and citation checks flag outdated, broken, restricted, or
+temporarily unavailable sources; outdated material is excluded from generated answers.
+Each query is categorized and logged only as anonymous retrieval measurements—question
+and answer text are not retained. Owner-only answer controls collect helpful, unclear,
+or incorrect ratings, while File Admins receive server-scoped weak-area, unanswered-topic,
+English/Thai, feedback, review, and citation summaries. The reusable evaluation suite
+defines separate English and Thai retrieval cases plus adversarial scam, guaranteed-return,
+misinformation, and personal-advice prompts. Per the project owner's request, these cases
+were added but not executed during construction.
+
+## Phase 7 — Classroom and Teacher Tools
+
+Goal: support structured education without giving teachers unnecessary financial access.
+
+- [ ] Create server-local classes or cohorts
+- [ ] Let teachers assign a lesson or shared seeded scenario
+- [ ] Show anonymized class-level misconceptions and completion measures
+- [ ] Export learning reports without simulated balances by default
+- [ ] Add post-scenario discussion prompts
+
+Exit criteria: a teacher can run and review a shared exercise while individual learner
+responses and financial simulations remain appropriately private.
+
+## Phase 8 — Accessibility, Localization, and UX Audit
+
+Goal: make every supported path understandable on desktop, mobile, and text-only views.
+
+- [x] Add a centralized English/Thai catalog for shared audited interface copy
+- [x] Localize profile, leaderboard, dashboard, access-error, and confirmation surfaces
+- [ ] Run the owner-led English/Thai mobile Discord matrix
+- [x] Add recovery actions for expired views and failed interactions
+- [x] Provide and statically audit an equivalent text explanation for every graph
+- [x] Add labelled-action and emoji-only checks for controls and status meaning
+- [ ] Run the owner-led TalkBack/VoiceOver navigation audit
+
+Exit criteria: the complete beginner journey passes in English, Thai, and text-only mode.
+
+Implementation note: v0.32.0-beta adds the shared localization catalog, one-column mobile
+layouts for the profile and administrator learning dashboard, retained-message timeout
+recovery, text chart alternatives, plain-language formula explanations, and the read-only
+`tools/run_accessibility_audit.py` checker. The mobile and screen-reader rows remain open
+because the project owner requested that testing not be executed during construction.
+
+## Phase 9 — Architecture and Release Engineering
+
+Goal: make the codebase maintainable and observable before v1.0.
+
+- [x] Split `bot/Main.py` into commands, views, localization, permissions, portfolio,
+  simulation, administration, and error-handling modules
+- [x] Add global structured error handling with safe user-facing IDs
+- [x] Add complete user-journey integration tests
+- [x] Pin dependencies and validate configuration at startup
+- [x] Add an administrator health screen
+- [x] Document installation, permissions, backup, restore, and upgrade procedures
+
+Exit criteria: a clean installation can be configured, tested, monitored, upgraded, and
+restored using documented steps.
+
+Implementation note: v0.33.0-beta turns `Main.py` into the composition root for focused
+command, view/modal, localization, permission, portfolio, simulation, administration,
+configuration, and error-handling services. It adds a central translator, lazy AI-client
+startup, configuration validation, exact dependency pins, privacy-safe structured logs,
+a private administrator health screen, and owner-run full-journey and migration suites.
+The suites were added but not executed during construction at the project owner's request.
+
+## Deliberately Deferred
+
+- Real-money brokerage connections or deposits
+- Personalized investment recommendations or trading signals
+- Margin, leverage, options, cryptocurrency mechanics, and other advanced derivatives
+- AI-generated arithmetic that normal code can calculate reliably
+- New slash commands when an existing hub can hold the feature clearly
+- Public sharing of private learner behaviour by default
+
+## Current Construction Checklist
+
+- [x] Define the roadmap and phase exit criteria
+- [x] Build the private beta feedback storage layer
+- [x] Add localized feedback collection to `/help`
+- [x] Add the server-filtered admin beta report to `/dashboard`
+- [x] Add and run feedback regression tests
+- [x] Add the optional first-simulation survey
+- [x] Add private redacted error IDs for commands, controls, and forms
+- [x] Run ten automated English/Thai beginner journeys
+- [x] Document findings and fix the discovered Windows CSV lock
+- [x] Restore private local Git version control with secrets and learner data ignored
+- [x] Migrate learner storage to versioned SQLite while preserving the source CSV
+- [x] Separate each learner account by Discord server and user ID
+- [x] Make portfolio buys and sells one serialized storage operation
+- [x] Add persistent duplicate-delivery protection and rate limits
+- [x] Add daily verified backups and a tested restore path
+- [x] Add private personal-data export and confirmed deletion to `/settings`
+- [x] Apply inactive-account, feedback, error, admin-audit, and backup retention
+- [x] Run the Phase 2 concurrency, isolation, migration, backup, and privacy tests
+- [x] Document recovery and retention in `DATA_RECOVERY.md`
+- [x] Complete Phase 3 trade reflection and process-based simulation guidance
+- [x] Complete and verify Phase 4 Market Realism v2
+- [x] Complete and verify the Better Portfolio Analysis extension
+- [x] Complete and verify the Phase 5 learning-first leaderboard and ranking privacy
+- [x] Complete the Phase 6 RAG governance implementation and evaluation definitions
+- [ ] Run the owner-led RAG evaluation suite
+- [x] Supersede the unrestarted v0.31.0-beta build with v0.32.0-beta
+- [x] Complete the Phase 8 localization and accessibility implementation
+- [ ] Run the owner-led English/Thai mobile and screen-reader audit
+- [x] Supersede the unrestarted v0.32.0-beta build with v0.33.0-beta
+- [x] Remove the interrupted Priority 10 classroom/cohort implementation
+- [x] Complete the Priority 11 technical restructuring implementation
+- [ ] Run the owner-led Priority 11 journey and migration suites
+- [x] Complete the Priority 12 repair and stabilization implementation
+- [x] Add a read-only static release audit and repeatable release/rollback checklist
+- [x] Allow `/help`, `/about`, and `/settings` before Student-role enrollment
+- [x] Keep learning, portfolio trading, and simulation behind tutorial completion
+- [x] Add bounded operational logs and graceful AI-degraded operation
+- [ ] Run the owner-led Priority 12 release checklist
+- [ ] Restart the bot with v0.34.0-beta
+
+## Next Construction Slice
+
+Priority 12 implementation is complete and awaiting the owner-run static, journey,
+migration, English/Thai Discord-client, degraded-AI, and rollback checks documented in
+`RELEASE_CHECKLIST.md`. The classroom/cohort work from the interrupted Priority 10 pass
+remains removed, so Phase 7 remains open. Options, leverage, margin, and cryptocurrency
+mechanics remain deliberately postponed until the basic learning system has been validated.

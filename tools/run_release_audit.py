@@ -1,0 +1,185 @@
+"""Read-only Priority 12 release audit.
+
+This script parses source files only. It does not import ``bot.Main``, contact
+Discord or the AI provider, start the bot, or modify learner data. It verifies
+the statically discoverable command/component contract and prints the remaining
+Discord client journeys for the owner to execute.
+"""
+
+from __future__ import annotations
+
+import ast
+from pathlib import Path
+
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+MAIN_PATH = PROJECT_ROOT / "bot" / "Main.py"
+COMMANDS_PATH = PROJECT_ROOT / "bot" / "Commands.py"
+SIMULATION_PATH = PROJECT_ROOT / "bot" / "Simulation_Interactions.py"
+
+EXPECTED_COMMANDS = {
+    "about",
+    "dashboard",
+    "help",
+    "learn",
+    "portfolio",
+    "profile",
+    "research",
+    "settings",
+    "simulate",
+    "start",
+}
+EXPECTED_PUBLIC_COMMANDS = {"about", "help", "settings", "start"}
+
+
+def _constant_string(node: ast.AST | None) -> str | None:
+    if isinstance(node, ast.Constant) and isinstance(node.value, str):
+        return node.value
+    return None
+
+
+def _decorator_name(decorator: ast.AST) -> str:
+    target = decorator.func if isinstance(decorator, ast.Call) else decorator
+    try:
+        return ast.unparse(target)
+    except Exception:
+        return ""
+
+
+def _slash_commands(tree: ast.AST) -> dict[str, ast.AsyncFunctionDef]:
+    commands: dict[str, ast.AsyncFunctionDef] = {}
+    for node in ast.walk(tree):
+        if not isinstance(node, ast.AsyncFunctionDef):
+            continue
+        for decorator in node.decorator_list:
+            if not isinstance(decorator, ast.Call):
+                continue
+            if not _decorator_name(decorator).endswith("bot.tree.command"):
+                continue
+            keywords = {item.arg: item.value for item in decorator.keywords if item.arg}
+            command_name = _constant_string(keywords.get("name")) or node.name
+            commands[command_name] = node
+    return commands
+
+
+def _component_inventory(tree: ast.AST) -> tuple[list[str], list[str]]:
+    inventory: list[str] = []
+    findings: list[str] = []
+    for node in tree.body:
+        if not isinstance(node, ast.ClassDef):
+            continue
+        kind = next(
+            (suffix for suffix in ("View", "Modal", "Select") if node.name.endswith(suffix)),
+            None,
+        )
+        if kind is None:
+            continue
+        controls: list[str] = []
+        has_callback = False
+        for member in node.body:
+            if isinstance(member, ast.AsyncFunctionDef) and member.name == "callback":
+                has_callback = True
+            if not isinstance(member, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                continue
+            for decorator in member.decorator_list:
+                if _decorator_name(decorator).endswith("discord.ui.button"):
+                    controls.append(member.name)
+                    if not isinstance(member, ast.AsyncFunctionDef):
+                        findings.append(
+                            f"ERROR Main.py:{member.lineno} {node.name}.{member.name} must be async."
+                        )
+        if kind == "Select" and not has_callback:
+            findings.append(f"ERROR Main.py:{node.lineno} {node.name} has no async callback.")
+        inventory.append(
+            f"{node.name}: " + (", ".join(controls) if controls else "constructed controls/callback")
+        )
+    return inventory, findings
+
+
+def _public_commands(commands_tree: ast.AST) -> set[str]:
+    for node in ast.walk(commands_tree):
+        if not isinstance(node, (ast.Assign, ast.AnnAssign)):
+            continue
+        targets = node.targets if isinstance(node, ast.Assign) else [node.target]
+        if not any(isinstance(target, ast.Name) and target.id == "PUBLIC_COMMANDS" for target in targets):
+            continue
+        value = node.value
+        if isinstance(value, ast.Call) and value.args:
+            value = value.args[0]
+        if isinstance(value, (ast.Set, ast.List, ast.Tuple)):
+            return {
+                item.value
+                for item in value.elts
+                if isinstance(item, ast.Constant) and isinstance(item.value, str)
+            }
+    return set()
+
+
+def main() -> int:
+    main_source = MAIN_PATH.read_text(encoding="utf-8")
+    main_tree = ast.parse(main_source, filename=str(MAIN_PATH))
+    commands_tree = ast.parse(
+        COMMANDS_PATH.read_text(encoding="utf-8"),
+        filename=str(COMMANDS_PATH),
+    )
+    simulation_source = SIMULATION_PATH.read_text(encoding="utf-8")
+
+    findings: list[str] = []
+    commands = _slash_commands(main_tree)
+    registered = set(commands)
+    missing = EXPECTED_COMMANDS - registered
+    unexpected = registered - EXPECTED_COMMANDS
+    if missing:
+        findings.append(f"ERROR missing slash commands: {', '.join(sorted(missing))}")
+    if unexpected:
+        findings.append(f"ERROR undocumented slash commands: {', '.join(sorted(unexpected))}")
+    for name, node in sorted(commands.items()):
+        if not node.body:
+            findings.append(f"ERROR /{name} has no handler body.")
+
+    public_commands = _public_commands(commands_tree)
+    if public_commands != EXPECTED_PUBLIC_COMMANDS:
+        findings.append(
+            "ERROR public command gate differs from the required set: "
+            + ", ".join(sorted(public_commands))
+        )
+
+    required_source_contracts = {
+        "global app-command error handler": "ERROR_REPORTER.install(bot.tree)",
+        "tutorial lesson gate": 'if not progress["onboarding_complete"]',
+        "prepared simulation position limit": "cap = prepared.position_limit",
+        "AI startup degradation": 'STRUCTURED_LOGGER.exception("ai_startup_degraded"',
+    }
+    for label, marker in required_source_contracts.items():
+        if marker not in main_source:
+            findings.append(f"ERROR missing {label} contract.")
+    if "position_limit=cap" not in simulation_source:
+        findings.append("ERROR prepared simulation does not expose its position limit.")
+
+    components, component_findings = _component_inventory(main_tree)
+    findings.extend(component_findings)
+
+    print("Priority 12 static release audit")
+    print("Slash commands")
+    for name in sorted(commands):
+        print(f"  /{name} -> {commands[name].name} (Main.py:{commands[name].lineno})")
+    print(f"Public before enrollment: {', '.join('/' + item for item in sorted(public_commands))}")
+    print(f"Discord UI classes discovered: {len(components)}")
+    for item in components:
+        print(f"  {item}")
+
+    print("Static findings")
+    if findings:
+        for finding in findings:
+            print(f"  {finding}")
+    else:
+        print("  No static release-contract errors found.")
+
+    print("Manual Discord checks still required")
+    print("  Follow docs/RELEASE_CHECKLIST.md in English and Thai.")
+    print("  Static analysis cannot prove that Discord accepted or rendered an interaction.")
+    return 1 if any(item.startswith("ERROR") for item in findings) else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

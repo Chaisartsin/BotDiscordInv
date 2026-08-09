@@ -1,0 +1,95 @@
+# Release Checklist
+
+Use this checklist for every beta or stable release. Complete it on a disposable
+copy of the database first. The bot owner runs the commands and Discord-client
+checks; construction work does not count as release verification.
+
+## 1. Prepare a recoverable release
+
+- [ ] Stop the running bot cleanly.
+- [ ] Confirm `git status --short` contains only the intended release changes.
+- [ ] Create and verify a database backup using `docs/DATA_RECOVERY.md`.
+- [ ] Copy the newest verified backup to a protected location outside the project.
+- [ ] Record the current working commit with `git rev-parse HEAD`.
+- [ ] Install the pinned dependencies from `requirements.txt`.
+- [ ] Confirm `config/.env` and `config/BOT_ADMINS.txt` are not tracked by Git.
+
+## 2. Run owner verification
+
+```powershell
+py -3.13 tools/run_release_audit.py
+py -3.13 tools/run_accessibility_audit.py
+py -3.13 -m unittest tests.test_release_stability
+py -3.13 -m unittest tests.test_user_journeys
+py -3.13 -m unittest tests.test_database_migrations
+```
+
+- [ ] Run the separate English/Thai RAG evaluation suite documented in `docs/RAG_GOVERNANCE.md`.
+- [ ] Resolve every `ERROR`; review every mobile warning.
+- [ ] Confirm no test touched the live learner database.
+
+## 3. Verify public pre-enrollment access
+
+Using a Discord account without the Student role:
+
+- [ ] `/help` opens privately.
+- [ ] `/about` opens privately.
+- [ ] `/settings` opens and can select English or Thai.
+- [ ] `/start` enrolls the user or gives a useful permissions recovery message.
+- [ ] `/learn`, `/portfolio`, and `/simulate` do not unlock merely because a role was assigned.
+
+## 4. Complete the English learner journey
+
+- [ ] Finish `/start` and confirm role enrollment and tutorial completion are shown separately.
+- [ ] Open `/help`, every category, command guide, feedback modal, and confirmation.
+- [ ] Open `/about` and every information view.
+- [ ] Change every `/settings` preference and verify export/delete confirmations on disposable data.
+- [ ] Open `/learn`, select every lesson, answer wrong and correct, change/remove a goal, and continue where stopped.
+- [ ] Open `/research`, ask a supported/unsupported/adversarial question, rate the answer, and open fictional news.
+- [ ] Open `/portfolio`, every market page, buy/sell modal, journal/reflection, analysis, stress test, time skip, and statement.
+- [ ] Open `/simulate`, submit invalid/valid amounts, read news, analyze it, and complete Buy/Sell/Hold paths.
+- [ ] Open `/profile`, each ranking, visibility setting, and page control.
+- [ ] Open `/dashboard` as unauthorized, Discord-role admin only, and file-authorized admin; exercise every confirmation on disposable data.
+- [ ] Let at least one view expire and confirm its recovery message names the correct command.
+
+## 5. Repeat the complete journey in Thai
+
+- [ ] Repeat every item in section 4 with Thai selected before enrollment.
+- [ ] Confirm no English-only recovery, confirmation, button, select, modal, or error blocks the journey.
+- [ ] Confirm every embed and component fits Discord limits on mobile.
+
+## 6. Verify degraded AI mode
+
+- [ ] On a disposable configuration, remove `Typhoon_Key` and start the bot.
+- [ ] Confirm Discord, `/help`, `/about`, `/settings`, lessons, and portfolio tools still work.
+- [ ] Confirm `/research` returns a friendly unavailable explanation while preserving retrieved sources.
+- [ ] Confirm a seeded `/simulate` remains deterministic without AI.
+- [ ] Confirm an unseeded `/simulate` clearly labels its local fallback scenario.
+- [ ] Restore the key and confirm normal AI generation resumes.
+
+## 7. Verify operations and storage bounds
+
+- [ ] Confirm `data/application_events.jsonl` rotates near 2 MiB and keeps no more than five rotations.
+- [ ] Confirm `data/interaction_errors.jsonl` remains bounded and retention cleanup runs.
+- [ ] Open the private administrator health screen.
+- [ ] Confirm database, migration, command, RAG, backup, AI, permissions, and recent-error status.
+- [ ] Confirm no secrets, questions, portfolio contents, or balances appear in operational logs.
+
+## 8. Release and rollback
+
+- [ ] Commit the verified changes and create an annotated version tag.
+- [ ] Start the bot and confirm the displayed version matches the tag.
+- [ ] Re-run one short English and Thai smoke journey against the deployed instance.
+- [ ] Monitor the health screen and safe error IDs.
+
+If rollback is required:
+
+1. Stop the bot.
+2. Record and preserve the failed logs and database before changing anything.
+3. Switch to the previously recorded verified Git tag or commit.
+4. Restore a database backup only when schema/data corruption requires it; follow `docs/DATA_RECOVERY.md`.
+5. Install that release's pinned dependencies.
+6. Start the bot and repeat the smoke journey.
+
+Never use `git reset --hard` as the routine rollback procedure. Preserve the
+failed state until its cause has been understood.

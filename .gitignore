@@ -1,0 +1,27 @@
+# Secrets and administrator identities
+config/.env
+config/BOT_ADMINS.txt
+.env
+
+# Python/runtime caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Local learner data and operational records
+data/users.csv
+data/users.sqlite3*
+data/guild_roles.json
+data/*.jsonl
+data/*.jsonl.*
+data/backups/
+data/graphs/
+data/news/
+data/rag/
+
+# Local editor and operating-system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
