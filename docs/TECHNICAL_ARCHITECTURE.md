@@ -1,7 +1,7 @@
 # Technical Architecture and Operations
 
-Version: 0.38.0-beta
-Release: Independent English and Thai Experiences
+Version: 0.39.0-beta
+Release: Adaptive Learning Views
 
 ## Module boundaries
 
@@ -27,6 +27,7 @@ focused modules:
 | `bot/Config.py` | Side-effect-light startup configuration loading and validation |
 | `bot/Curriculum.py` | Bilingual 45-lesson catalog, group metadata, and selection helpers |
 | `bot/Learning_Assessment.py` | Question banks, capstone scenarios, evidence states, delayed review, and XP calculations |
+| `bot/Personalization.py` | Central experience/reading presentation policy, metric limits, scenario difficulty, definitions, examples, and formula explanations |
 
 Modules do not import `bot/Main.py`. This one-way dependency keeps business
 services usable by integration tests without starting Discord or constructing an
@@ -103,6 +104,7 @@ py -3.13 -m unittest tests.test_release_stability
 py -3.13 -m unittest tests.test_curriculum
 py -3.13 -m unittest tests.test_learning_assessment
 py -3.13 -m unittest tests.test_localization_completeness
+py -3.13 -m unittest tests.test_personalization
 py -3.13 tools/report_localization.py
 py -3.13 tools/run_release_audit.py
 ```

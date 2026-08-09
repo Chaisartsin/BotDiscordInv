@@ -35,6 +35,7 @@ class SimulationInteractionService:
         requested_amount: int,
         language: str,
         scenario_seed: int | str | None,
+        experience_level: str = "beginner",
     ) -> PreparedSimulation:
         normalized_seed = stable_seed(scenario_seed)
         graph = generate_stock_graph(scenario_seed=normalized_seed)
@@ -48,6 +49,7 @@ class SimulationInteractionService:
             business=graph["business"],
             language=language,
             scenario_seed=normalized_seed,
+            experience_level=experience_level,
         )
         cap = compute_trade_size(10**9, money, scenario.difficulty)
         amount = max(100, min(int(requested_amount), cap))

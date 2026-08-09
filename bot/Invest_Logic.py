@@ -11,6 +11,7 @@ from .Market_Realism import (
     scenario_condition,
     stable_seed,
 )
+from .Personalization import personalization_policy
 
 
 @dataclass
@@ -87,6 +88,7 @@ def generate_scenario(
     business: str | None = None,
     language: str = "english",
     scenario_seed: int | str | None = None,
+    experience_level: str = "beginner",
 ) -> Scenario:
     """
     Generate scenario with tone and summary via Typhoon.
@@ -94,7 +96,10 @@ def generate_scenario(
     """
     normalized_seed = stable_seed(scenario_seed)
     seeded_rng = random.Random(normalized_seed) if normalized_seed is not None else None
-    difficulty = _pick_difficulty(bankroll, rounds, seeded_rng)
+    policy = personalization_policy(experience_level, "standard")
+    difficulty = policy.scenario_difficulty(
+        _pick_difficulty(bankroll, rounds, seeded_rng)
+    )
     language = _language(language)
 
     lesson = None
@@ -179,12 +184,20 @@ def generate_scenario(
 
     if language == "thai":
         sys = "คุณสร้างสถานการณ์ลงทุนเพื่อฝึกตัดสินใจและหลีกเลี่ยงคำแนะนำเฉพาะบุคคล"
+        depth_rule = (
+            "เขียน 2-3 บรรทัด ใช้สัญญาณค่อนข้างชัด อธิบายศัพท์จำเป็น และใช้ภาษาที่มือใหม่อ่านง่าย "
+            if policy.beginner
+            else "เขียน 4-6 บรรทัด ใช้คำศัพท์มาตรฐานและมีข้อแลกเปลี่ยนอย่างน้อยหนึ่งข้อ "
+            if policy.familiar
+            else "เขียน 5-7 บรรทัด ให้หลักฐานบางส่วนขัดกันและไม่ฟันธงปฏิกิริยาตลาด "
+        )
         user = (
-            "สร้างสถานการณ์หุ้นจำลองเป็นภาษาไทย 4-6 บรรทัด\n"
+            "สร้างสถานการณ์หุ้นจำลองเป็นภาษาไทย\n"
             f"บริษัท: {company}; กลุ่ม: {sector}; ธุรกิจ: {business or 'ไม่ระบุ'}; "
             f"ความยาก: {difficulty}/5\n"
+            f"{depth_rule}"
             "ใช้เหตุการณ์เฉพาะเจาะจงและตัวเลขสมจริง พร้อมบริบทของคู่แข่ง เศรษฐกิจ "
-            "หรือนโยบายรัฐ ห้ามบอกตรงๆ ว่าควร Buy หรือพักเงินสด และเขียนแบบข่าวที่มือใหม่อ่านง่าย\n"
+            "หรือนโยบายรัฐ ห้ามบอกตรงๆ ว่าควร Buy หรือพักเงินสด\n"
         )
         if lesson:
             user += f"ผูกเรื่องราวกับบทเรียนนี้: '{lesson}'\n"
@@ -194,13 +207,20 @@ def generate_scenario(
             "Create educational investment simulations for decision practice. "
             "Avoid personalized financial advice and write in English."
         )
+        depth_rule = (
+            "Write two or three concise beginner-friendly lines with fairly clear signals and define necessary terms. "
+            if policy.beginner
+            else "Write four to six lines with normal terminology and at least one trade-off. "
+            if policy.familiar
+            else "Write five to seven lines with conflicting evidence and no declared market reaction. "
+        )
         user = (
-            "Create a detailed four-to-six-line simulated stock scenario in English.\n"
+            "Create a simulated stock scenario in English.\n"
             f"Company: {company}; sector: {sector}; main business: "
             f"{business or 'not specified'}; difficulty: {difficulty}/5.\n"
+            f"{depth_rule}"
             "Use a specific event and realistic figures with relevant competitor, economic, "
-            "or policy context. Do not reveal whether to Buy or stay in cash. Use a "
-            "beginner-friendly news style.\n"
+            "or policy context. Do not reveal whether to Buy or stay in cash.\n"
         )
         if lesson:
             user += f"Connect the story to this lesson: '{lesson}'.\n"
@@ -544,6 +564,11 @@ def simulate_outcome(
             if aligned
             else "ข่าวดีถูกขายทำกำไรหลังราคาสะท้อนไปล่วงหน้า"
         )
+        company_event_english = (
+            "The market responds positively to favorable company news"
+            if aligned
+            else "Investors take profits because the favorable news was already reflected in the price"
+        )
     elif "bear" in tone_key:
         company_shock = -company_magnitude if aligned else company_magnitude
         company_event = (
@@ -551,12 +576,22 @@ def simulate_outcome(
             if aligned
             else "ตลาดมองว่าข่าวลบสะท้อนในราคาไปแล้ว"
         )
+        company_event_english = (
+            "Negative company news weakens confidence"
+            if aligned
+            else "The market judges that the negative news was already reflected in the price"
+        )
     else:
         company_shock = rng.choice([-1, 1]) * company_magnitude * 0.65
         company_event = (
             "ข้อมูลผสมถูกตีความเชิงบวก"
             if company_shock >= 0
             else "ข้อมูลผสมเพิ่มความกังวล"
+        )
+        company_event_english = (
+            "Mixed information is interpreted positively"
+            if company_shock >= 0
+            else "Mixed information increases concern"
         )
 
     sector_shock = rng.uniform(
@@ -572,25 +607,34 @@ def simulate_outcome(
         if sector_shock >= 0
         else f"ปัจจัยร่วมของกลุ่ม {scenario.sector} กดดันบริษัทที่เกี่ยวข้อง"
     )
+    sector_event_english = (
+        f"A shared {scenario.sector} sector factor supports related companies"
+        if sector_shock >= 0
+        else f"A shared {scenario.sector} sector factor weighs on related companies"
+    )
     macro_event = f"เหตุการณ์ระดับตลาด: {condition['thai']}"
+    macro_event_english = f"Market-wide event: {condition['english']}"
     event_shocks = {1: company_shock, 2: sector_shock, 3: macro_shock}
     events = [
         {
             "day": 1,
             "scope": "company",
             "label": company_event,
+            "label_english": company_event_english,
             "impact": company_shock,
         },
         {
             "day": 2,
             "scope": "sector",
             "label": sector_event,
+            "label_english": sector_event_english,
             "impact": sector_shock,
         },
         {
             "day": 3,
             "scope": "market",
             "label": macro_event,
+            "label_english": macro_event_english,
             "impact": macro_shock,
         },
     ]

@@ -1,7 +1,7 @@
 # Invest Learning Bot — Roadmap to v1.0
 
 Last updated: 2026-08-09  
-Current construction release: 0.38.0-beta — Independent English and Thai Experiences
+Current construction release: 0.39.0-beta — Adaptive Learning Views
 
 ## Product Goal
 
@@ -317,19 +317,25 @@ The suites were added but not executed during construction at the project owner'
 - [x] Add Discord command-description localization for Thai clients
 - [x] Add structured lesson, tutorial, goal, placeholder, and Discord-length reporting
 - [x] Add a developer localization report and owner-run completeness contracts
+- [x] Centralize beginner, some-experience, experienced, simple-reading, and standard-reading presentation policy
+- [x] Apply personalized depth to tutorial, lessons, simulations, portfolio reports, RAG answers, profiles, dashboards, and formulas
+- [x] Add guided beginner examples and confirmations without locking features or making recommendations
+- [x] Add deeper experienced metrics, ambiguity, evidence comparison, and evaluation prompts
+- [x] Keep short selling disabled and portfolio sales ownership-only in every mode
 - [ ] Run the owner-led Priority 12 release checklist
 - [ ] Run the owner-led Priority 13 tutorial and scenario checks
 - [ ] Run the owner-led Priority 14 curriculum checks
 - [ ] Run the owner-led Priority 15 assessment checks
 - [ ] Run the owner-led Priority 16 localization report and client audit
-- [ ] Restart the bot with v0.38.0-beta
+- [ ] Run the owner-led Priority 17 personalization matrix
+- [ ] Restart the bot with v0.39.0-beta
 
 ## Next Construction Slice
 
-Priority 16 implementation is complete and awaiting the owner-run localization report,
+Priority 17 implementation is complete and awaiting the owner-run personalization matrix, localization report,
 assessment, curriculum, journey, bilingual Discord-client, degraded-AI, and rollback checks documented in
 `RELEASE_CHECKLIST.md`, `BEGINNER_TUTORIAL.md`, `CORE_CURRICULUM.md`, and
-`LEARNING_ASSESSMENT.md`, `LOCALIZATION_ACCESSIBILITY_AUDIT.md`, and
+`LEARNING_ASSESSMENT.md`, `PERSONALIZATION.md`, `LOCALIZATION_ACCESSIBILITY_AUDIT.md`, and
 `LOCALIZATION_DEVELOPER_REPORT.md`. The classroom/cohort work from the interrupted Priority 10
 pass remains removed, so Phase 7
 remains open. Options, short selling, leverage, margin, and cryptocurrency mechanics

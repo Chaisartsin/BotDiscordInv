@@ -45,11 +45,11 @@ PREFERENCE_DEFINITIONS = {
         "options": {
             "simple": {
                 "label": "Simple explanations",
-                "description": "Short sentences, explained terms, and key takeaways",
+                "description": "Shorter text and explained terms across lessons, reports, and answers",
             },
             "standard": {
                 "label": "Standard detail",
-                "description": "More detail with normal investing terminology",
+                "description": "More detail and normal terminology across every learning screen",
             },
         },
         "localizations": {
@@ -58,11 +58,11 @@ PREFERENCE_DEFINITIONS = {
                 "options": {
                     "simple": {
                         "label": "ภาษาแบบง่าย",
-                        "description": "ประโยคสั้น อธิบายศัพท์ และเน้นใจความสำคัญ",
+                        "description": "ข้อความสั้นและอธิบายศัพท์ในบทเรียน รายงาน และคำตอบ",
                     },
                     "standard": {
                         "label": "รายละเอียดมาตรฐาน",
-                        "description": "รายละเอียดมากขึ้นและใช้คำศัพท์ลงทุนตามปกติ",
+                        "description": "รายละเอียดมากขึ้นและใช้ศัพท์ปกติในทุกหน้าการเรียน",
                     },
                 },
             }

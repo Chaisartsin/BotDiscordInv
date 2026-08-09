@@ -1639,6 +1639,7 @@ def get_learning_progress(
     return {
         "experience_level": row.get("experience_level", "beginner"),
         "language": row.get("language", "english"),
+        "reading_mode": row.get("reading_mode", "simple"),
         "onboarding_complete": bool(int(row.get("onboarding_complete", 0))),
         "lesson_progress": int(row.get("lesson_progress", 0)),
         "completed_lessons": completed_lessons,

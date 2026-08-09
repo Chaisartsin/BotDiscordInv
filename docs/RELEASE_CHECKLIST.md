@@ -24,6 +24,7 @@ py -3.13 -m unittest tests.test_release_stability
 py -3.13 -m unittest tests.test_user_journeys
 py -3.13 -m unittest tests.test_database_migrations
 py -3.13 -m unittest tests.test_localization_completeness
+py -3.13 -m unittest tests.test_personalization
 ```
 
 - [ ] Run the separate English/Thai RAG evaluation suite documented in `docs/RAG_GOVERNANCE.md`.
@@ -78,6 +79,18 @@ Using a Discord account without the Student role:
 - [ ] Open `/profile`, each ranking, visibility setting, and page control.
 - [ ] Open `/dashboard` as unauthorized, Discord-role admin only, and file-authorized admin; exercise every confirmation on disposable data.
 - [ ] Let at least one view expire and confirm its recovery message names the correct command.
+
+### Personalization matrix
+
+- [ ] For Beginner + Simple, confirm tutorial, lessons, simulation, portfolio, research, profile, and dashboard use shorter text, definitions, guided examples, and fewer metrics.
+- [ ] Confirm Beginner asks for confirmation before simulated Buy, paid scenario analysis, and portfolio Buy/Sell.
+- [ ] For Some experience + Standard, confirm normal terminology, fuller portfolio analysis, optional advanced lesson context, and more difficult scenarios.
+- [ ] For Experienced + Standard, confirm deep metrics, ambiguous scenarios, evidence comparison, stronger evaluation questions, and less repeated instruction.
+- [ ] Switch reading style independently at every experience level and confirm it changes explanations and formula descriptions without changing stored progress.
+- [ ] Change experience level repeatedly and confirm no lesson, simulation, portfolio, or research feature becomes locked.
+- [ ] Confirm short selling remains unavailable in every mode and selling still requires an owned position.
+- [ ] Confirm no personalized screen names a suitable asset, predicts success, or turns the selected mode into financial advice.
+- [ ] Repeat the matrix in English and Thai, including mobile Discord label/embed checks.
 
 ## 5. Repeat the complete journey in Thai
 

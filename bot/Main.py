@@ -135,6 +135,17 @@ from .Accessibility import (
 )
 from .Localization import normalize_language, tr
 from .Discord_Localization import DiscordCatalogTranslator
+from .Personalization import (
+    PersonalizationPolicy,
+    assessment_prompt_prefix,
+    compact_text,
+    experience_label,
+    formula_explanation,
+    guided_example,
+    personalization_note,
+    personalization_policy,
+    reading_label,
+)
 from .Trade_Journal import (
     DEFAULT_BUY_REASON,
     DEFAULT_RISK_PLAN,
@@ -202,8 +213,8 @@ BOT_ADMIN_FILE = PROJECT_ROOT / "config" / "BOT_ADMINS.txt"
 
 # ------------------- bot identity -------------------
 BOT_NAME = "Invest Learning Bot"
-BOT_VERSION = "0.38.0-beta"
-BOT_RELEASE_NAME = "Independent English and Thai Experiences"
+BOT_VERSION = "0.39.0-beta"
+BOT_RELEASE_NAME = "Adaptive Learning Views"
 QUANTITY_DISPLAY_EPSILON = 1e-8
 BOT_ADMIN_ROLE_NAME = "Invest Bot Admin"
 STUDENT_ROLE_NAME = "Invest Student"
@@ -329,6 +340,24 @@ def stored_user_language(user_id: int, username: str) -> str:
         )
     except Exception:
         return "english"
+
+
+def personalized_preferences(user_id: int, username: str) -> dict:
+    """Return saved display preferences together with the independent experience mode."""
+    preferences = get_user_preferences(user_id, username, store_path)
+    progress = get_learning_progress(user_id, username, store_path)
+    return {
+        **preferences,
+        "experience_level": progress.get("experience_level", "beginner"),
+    }
+
+
+def user_personalization(user_id: int, username: str) -> PersonalizationPolicy:
+    preferences = personalized_preferences(user_id, username)
+    return personalization_policy(
+        preferences.get("experience_level"),
+        preferences.get("reading_mode"),
+    )
 
 
 def append_recovery_footer(
@@ -610,29 +639,28 @@ def tutorial_embed(
     page_index: int,
     experience_level: str,
     language: str = "english",
+    reading_mode: str = "simple",
 ) -> Embed:
     is_thai = language == "thai"
+    policy = personalization_policy(experience_level, reading_mode)
     pages = TUTORIAL_PAGES if is_thai else TUTORIAL_PAGES_EN
     page = pages[page_index]
     em = Embed(
         title=f"🎓 {page['title']}",
-        description=page["description"],
+        description=compact_text(page["description"], policy, 1800),
         color=discord.Color.blurple(),
     )
     em.add_field(
-        name="ระดับประสบการณ์" if is_thai else "Experience level",
-        value=(
-            EXPERIENCE_LABELS.get(experience_level, "มือใหม่")
-            if is_thai
-            else {
-                "beginner": "Beginner",
-                "familiar": "Some experience",
-                "experienced": "Experienced",
-                "returning": "Returning learner",
-            }.get(experience_level, "Beginner")
-        ),
+        name="มุมมองการเรียน" if is_thai else "Learning view",
+        value=personalization_note(policy, language),
         inline=False,
     )
+    if policy.guided_examples and page_index in {1, 2, 3, 4}:
+        em.add_field(
+            name="ตัวอย่างนำทาง" if is_thai else "Guided example",
+            value=guided_example("lesson", language),
+            inline=False,
+        )
     em.set_footer(
         text=(
             f"บทแนะนำ {page_index + 1}/{len(pages)} • เงินทั้งหมดเป็นเงินจำลอง"
@@ -659,11 +687,23 @@ def localized_assessment_questions(
     question_bank,
     language: str,
     count: int,
+    experience_level: str = "beginner",
 ) -> list[dict]:
     """Choose questions and independently randomize their answer order."""
     rng = random.SystemRandom()
+    policy = personalization_policy(experience_level, "standard")
     source = list(question_bank)
-    selected = rng.sample(source, min(max(3, int(count)), 5, len(source)))
+    rng.shuffle(source)
+    source.sort(
+        key=lambda item: (
+            not bool(item.get("applied"))
+            if policy.experienced
+            else bool(item.get("applied"))
+            if policy.beginner
+            else False
+        )
+    )
+    selected = source[: min(max(3, int(count)), 5, len(source))]
     localized = []
     locale = "thai" if language == "thai" else "english"
     for raw_question in selected:
@@ -681,7 +721,8 @@ def localized_assessment_questions(
             {
                 "id": raw_question["id"],
                 "applied": bool(raw_question.get("applied")),
-                "question": content["question"],
+                "question": assessment_prompt_prefix(policy, locale)
+                + content["question"],
                 "options": tuple(choice["text"] for choice in choices),
                 "explanations": tuple(choice["explanation"] for choice in choices),
                 "correct": next(
@@ -698,31 +739,41 @@ def lesson_embed(lesson_number: int, progress: dict | None = None) -> Embed:
     progress = progress or {}
     language = progress.get("language", "english")
     is_thai = language == "thai"
+    policy = personalization_policy(
+        progress.get("experience_level"),
+        progress.get("reading_mode"),
+    )
+    localized_terms = lesson_terms(lesson, language)
     terms = "\n".join(
         f"**{term}:** {definition}"
-        for term, definition in lesson_terms(lesson, language).items()
+        for term, definition in localized_terms.items()
     )
     group_name = curriculum_group_text(lesson["group"], "title", language)
     state = progress.get("assessment_states", {}).get(str(lesson_number), "available")
 
+    body = compact_text(lesson_text(lesson, "body", language), policy, 2600)
+    if policy.define_terms and localized_terms:
+        first_term, first_definition = next(iter(localized_terms.items()))
+        body += f"\n\n**{first_term}:** {first_definition}"
     em = Embed(
         title=(
             f"📘 บทที่ {lesson_number}: {lesson_text(lesson, 'title', language)}"
             if is_thai
             else f"📘 Lesson {lesson_number}: {lesson_text(lesson, 'title', language)}"
         ),
-        description=lesson_text(lesson, "body", language),
+        description=body,
         color=discord.Color.blue(),
     )
-    em.add_field(
-        name="หมวดบทเรียน" if is_thai else "Lesson group",
-        value=(
-            f"**{group_name}** • ใช้เพื่อจัดหมวดเท่านั้น ไม่ใช่ลำดับบังคับ"
-            if is_thai
-            else f"**{group_name}** • This is organization only, not a required sequence."
-        ),
-        inline=False,
-    )
+    if policy.familiar:
+        em.add_field(
+            name="หมวดบทเรียน" if is_thai else "Lesson group",
+            value=(
+                f"**{group_name}** • ใช้เพื่อจัดหมวดเท่านั้น ไม่ใช่ลำดับบังคับ"
+                if is_thai
+                else f"**{group_name}** • This is organization only, not a required sequence."
+            ),
+            inline=False,
+        )
     em.add_field(
         name="🎯 เป้าหมาย" if is_thai else "🎯 Objective",
         value=lesson_text(lesson, "objective", language),
@@ -745,23 +796,45 @@ def lesson_embed(lesson_number: int, progress: dict | None = None) -> Embed:
             inline=False,
         )
     em.add_field(
-        name="💡 จุดนำไปใช้" if is_thai else "💡 Practice lens",
-        value=lesson_text(lesson, "why_it_matters", language),
+        name=("ตัวอย่างนำทาง" if is_thai else "Guided example")
+        if policy.guided_examples
+        else ("💡 จุดนำไปใช้" if is_thai else "💡 Practice lens"),
+        value=guided_example("lesson", language)
+        if policy.guided_examples
+        else lesson_text(lesson, "why_it_matters", language),
         inline=False,
     )
-    em.add_field(
-        name="คำศัพท์สำคัญ" if is_thai else "Key terms",
-        value=terms,
-        inline=False,
-    )
+    if policy.define_terms:
+        em.add_field(
+            name="คำศัพท์สำคัญ" if is_thai else "Key terms",
+            value=terms,
+            inline=False,
+        )
+    if policy.experienced:
+        em.add_field(
+            name="โจทย์ประเมิน" if is_thai else "Evaluation challenge",
+            value=(
+                "เปรียบเทียบหลักฐานที่อาจขัดกัน อธิบายข้อแลกเปลี่ยน และระบุข้อมูลที่จะทำให้ข้อสรุปเปลี่ยน"
+                if is_thai
+                else "Compare potentially conflicting evidence, explain the trade-offs, and identify what information would change the conclusion."
+            ),
+            inline=False,
+        )
     em.add_field(
         name="การฝึกและหลักฐาน" if is_thai else "Practice and evidence",
         value=(
+            (
+                f"สถานะส่วนตัว: **{assessment_state_label(state, language)}** • คำถามจะเน้นการเปรียบเทียบหลักฐานและข้อแลกเปลี่ยน"
+                if is_thai
+                else f"Private state: **{assessment_state_label(state, language)}** • questions emphasize evidence comparison and trade-offs"
+            )
+            if policy.experienced
+            else
             f"สถานะส่วนตัว: **{assessment_state_label(state, language)}**\n"
-            "แต่ละครั้งสุ่ม **3 จาก 4 คำถาม** รวมสถานการณ์ประยุกต์ คุณจะให้คะแนนความมั่นใจก่อนตอบและอธิบายสิ่งที่เปลี่ยนความคิดหลังจบ"
+            f"แต่ละครั้งใช้ **{policy.lesson_question_count} จาก 4 คำถาม** รวมสถานการณ์ประยุกต์ คุณจะให้คะแนนความมั่นใจก่อนตอบและอธิบายสิ่งที่เปลี่ยนความคิดหลังจบ"
             if is_thai
             else f"Private state: **{assessment_state_label(state, language)}**\n"
-            "Each attempt draws **3 of 4 questions**, including applied scenarios. You rate confidence before each answer and reflect on what changed your mind afterward."
+            f"Each attempt uses **{policy.lesson_question_count} of 4 questions**, including applied scenarios. You rate confidence before each answer and reflect on what changed your mind afterward."
         ),
         inline=False,
     )
@@ -771,6 +844,10 @@ def lesson_embed(lesson_number: int, progress: dict | None = None) -> Embed:
             if is_thai
             else "Every lesson is always selectable • Unlimited review never removes XP"
         )
+    )
+    em.description = (em.description or "") + "\n\n" + personalization_note(
+        policy,
+        language,
     )
     return em
 
@@ -976,10 +1053,13 @@ def learning_dashboard_overview_embed(
     snapshot: dict,
     server_name: str,
     language: str = "english",
+    experience_level: str = "familiar",
+    reading_mode: str = "standard",
 ) -> Embed:
     """Render a privacy-scoped administrator view of learning activity."""
     language = normalize_language(language)
     is_thai = language == "thai"
+    policy = personalization_policy(experience_level, reading_mode)
     students = int(snapshot["registered_students"])
     accuracy = snapshot.get("quiz_accuracy")
     accuracy_text = (
@@ -1110,6 +1190,18 @@ def learning_dashboard_overview_embed(
         )
     )
     append_recovery_footer(em, language, "dashboard")
+    em.description = compact_text(em.description, policy, 900) + "\n" + personalization_note(policy, language)
+    if policy.beginner:
+        fields = list(em.fields)
+        selected = [fields[index] for index in (0, 2, 5) if index < len(fields)]
+        em.clear_fields()
+        for field in selected:
+            em.add_field(name=field.name, value=field.value, inline=field.inline)
+        em.add_field(
+            name="วิธีใช้" if is_thai else "How to use this",
+            value=guided_example("dashboard", language),
+            inline=False,
+        )
     return em
 
 
@@ -1117,9 +1209,12 @@ def learning_student_dashboard_embed(
     metrics: dict,
     display_name: str,
     language: str = "english",
+    experience_level: str = "familiar",
+    reading_mode: str = "standard",
 ) -> Embed:
     language = normalize_language(language)
     is_thai = language == "thai"
+    policy = personalization_policy(experience_level, reading_mode)
     accuracy = metrics.get("quiz_accuracy")
     accuracy_text = (
         f"{float(accuracy):.1f}%"
@@ -1239,6 +1334,19 @@ def learning_student_dashboard_embed(
         )
     )
     append_recovery_footer(em, language, "dashboard")
+    em.description = compact_text(em.description, policy, 700) + "\n" + personalization_note(policy, language)
+    if policy.beginner:
+        fields = list(em.fields)
+        selected_indices = (0, 2, len(fields) - 1)
+        selected = [fields[index] for index in selected_indices if 0 <= index < len(fields)]
+        em.clear_fields()
+        for field in selected:
+            em.add_field(name=field.name, value=field.value, inline=field.inline)
+        em.add_field(
+            name="วิธีใช้" if is_thai else "How to use this",
+            value=guided_example("dashboard", language),
+            inline=False,
+        )
     return em
 
 
@@ -1290,6 +1398,7 @@ def portfolio_hub_embed(
     trade_count: int,
     realized_pnl: float,
     language: str = "english",
+    policy: PersonalizationPolicy | None = None,
 ) -> Embed:
     language = normalize_language(language)
     em = portfolio_overview_embed(
@@ -1298,6 +1407,7 @@ def portfolio_hub_embed(
         trade_count,
         realized_pnl,
         language,
+        policy,
     )
     em.title = "💼 " + tr("portfolio_center_title", language, name=username)
     em.add_field(
@@ -1316,6 +1426,7 @@ def portfolio_section_embed(
     *,
     section: str,
     language: str = "english",
+    policy: PersonalizationPolicy | None = None,
 ) -> Embed:
     language = normalize_language(language)
     section_icons = {
@@ -1331,6 +1442,7 @@ def portfolio_section_embed(
         trade_count,
         realized_pnl,
         language,
+        policy,
     )
     em.title = f"{section_icons[section]} {title}"
     em.add_field(
@@ -1344,6 +1456,10 @@ def portfolio_section_embed(
 def accessibility_settings_embed(preferences: dict) -> Embed:
     language = preferences.get("language", "english")
     is_thai = language == "thai"
+    policy = personalization_policy(
+        preferences.get("experience_level"),
+        preferences.get("reading_mode"),
+    )
     em = Embed(
         title="♿ User Experience & Accessibility",
         description=(
@@ -1359,6 +1475,14 @@ def accessibility_settings_embed(preferences: dict) -> Embed:
             )
         ),
         color=discord.Color.teal(),
+    )
+    em.add_field(
+        name="🧭 ระดับประสบการณ์" if is_thai else "🧭 Experience mode",
+        value=(
+            f"**{experience_label(policy.experience_level, language)}**\n"
+            + personalization_note(policy, language)
+        ),
+        inline=False,
     )
     for key in PREFERENCE_DEFINITIONS:
         definition = preference_definition(key, language)
@@ -1991,8 +2115,10 @@ def portfolio_overview_embed(
     trade_count: int,
     realized_pnl: float,
     language: str = "english",
+    policy: PersonalizationPolicy | None = None,
 ) -> Embed:
     language = normalize_language(language)
+    policy = policy or personalization_policy("familiar", "standard")
     unrealized = snapshot["unrealized_pnl"]
     em = Embed(
         title="💼 " + tr("portfolio_title", language, name=username),
@@ -2005,9 +2131,16 @@ def portfolio_overview_embed(
         ),
         color=discord.Color.gold(),
     )
-    em.add_field(
-        name=tr("portfolio_account_name", language),
-        value=tr(
+    account_value = (
+        (
+            f"เงินสด **${snapshot['cash']:,.2f}** • สินทรัพย์ **${snapshot['market_value']:,.2f}**\n"
+            f"ผลที่ยังไม่ขาย **${unrealized:+,.2f}** • ผลที่ขายแล้ว **${realized_pnl:+,.2f}**"
+            if language == "thai"
+            else f"Cash **${snapshot['cash']:,.2f}** • assets **${snapshot['market_value']:,.2f}**\n"
+            f"Unrealized **${unrealized:+,.2f}** • realized **${realized_pnl:+,.2f}**"
+        )
+        if policy.beginner
+        else tr(
             "portfolio_account_value",
             language,
             cash=snapshot["cash"],
@@ -2019,14 +2152,19 @@ def portfolio_overview_embed(
             interest=snapshot["cash_interest_received"],
             splits=snapshot["stock_split_count"],
             trades=trade_count,
-        ),
+        )
+    )
+    em.add_field(
+        name=tr("portfolio_account_name", language),
+        value=account_value,
         inline=False,
     )
     condition = snapshot["market_condition"]
     benchmark = snapshot["benchmark"]
-    em.add_field(
-        name="🌍 " + tr("portfolio_benchmark_name", language),
-        value=tr(
+    if not policy.beginner:
+        em.add_field(
+            name="🌍 " + tr("portfolio_benchmark_name", language),
+            value=tr(
             "portfolio_benchmark_value",
             language,
             condition=condition[language],
@@ -2035,11 +2173,12 @@ def portfolio_overview_embed(
             change=benchmark["change_pct"],
             portfolio=snapshot["daily_return"] * 100,
             relative=snapshot["benchmark_relative_daily"] * 100,
-        ),
-        inline=False,
-    )
+            ),
+            inline=False,
+        )
     if snapshot["positions"]:
-        for position in snapshot["positions"]:
+        position_limit = 3 if policy.beginner else 6 if policy.familiar else len(snapshot["positions"])
+        for position in snapshot["positions"][:position_limit]:
             content = position.get("localized", {}).get(language, {})
             average_cost = (
                 position["cost_basis"] / position["quantity"]
@@ -2067,6 +2206,24 @@ def portfolio_overview_embed(
             value=tr("portfolio_empty_value", language),
             inline=False,
         )
+    if policy.guided_examples:
+        em.add_field(
+            name="ตัวอย่างนำทาง" if language == "thai" else "Guided example",
+            value=guided_example("portfolio", language),
+            inline=False,
+        )
+    elif policy.show_deep_metrics and snapshot["positions"]:
+        largest = snapshot["positions"][0]
+        em.add_field(
+            name="มุมเปรียบเทียบเชิงลึก" if language == "thai" else "Deeper comparison",
+            value=(
+                f"สถานะใหญ่สุด **{largest['symbol']} {largest['allocation_pct']:.1f}%** • ภาคส่วน **{len(snapshot['sector_allocation'])}** • ประเภทสินทรัพย์ **{len(snapshot['asset_type_allocation'])}**"
+                if language == "thai"
+                else f"Largest position **{largest['symbol']} {largest['allocation_pct']:.1f}%** • sectors **{len(snapshot['sector_allocation'])}** • asset types **{len(snapshot['asset_type_allocation'])}**"
+            ),
+            inline=False,
+        )
+    em.description = (em.description or "") + "\n" + personalization_note(policy, language)
     em.set_footer(
         text=tr("portfolio_footer", language, date=snapshot["date"])
     )
@@ -2077,8 +2234,10 @@ def portfolio_attribution_embed(
     snapshot: dict,
     username: str,
     language: str = "english",
+    policy: PersonalizationPolicy | None = None,
 ) -> Embed:
     language = normalize_language(language)
+    policy = policy or personalization_policy("familiar", "standard")
     attribution = snapshot["pnl_attribution"]
     basis = max(1.0, float(attribution.get("basis", 0.0)))
 
@@ -2103,11 +2262,12 @@ def portfolio_attribution_embed(
         labels = (
             ("Price movement", "price_movement"),
             ("Fees", "fees"),
+            ("Dividends", "dividends"),
             ("Spread", "spread"),
             ("Simulated slippage", "slippage"),
-            ("Dividends", "dividends"),
             ("Cash interest", "cash_interest"),
         )
+        labels = tuple(policy.take_metrics(labels))
         em.add_field(
             name="Sources that reconcile to the result",
             value="\n".join(
@@ -2116,6 +2276,22 @@ def portfolio_attribution_embed(
             ),
             inline=False,
         )
+        if policy.beginner:
+            em.add_field(
+                name="Realized and remaining",
+                value=(
+                    f"Realized sales: **${float(attribution['realized_sales']):+,.2f}**\n"
+                    f"Remaining unrealized: **${float(attribution['remaining_unrealized']):+,.2f}**"
+                ),
+                inline=False,
+            )
+            em.add_field(
+                name="Guided example",
+                value=guided_example("portfolio", language),
+                inline=False,
+            )
+            em.set_footer(text="Core figures only • use Review after changing experience mode for deeper analysis")
+            return em
         realized = float(attribution["realized_sales"])
         remaining = float(attribution["remaining_unrealized"])
         em.add_field(
@@ -2175,6 +2351,7 @@ def portfolio_attribution_embed(
         source_line("เงินปันผล", attribution["dividends"]),
         source_line("ดอกเบี้ยเงินสด", attribution["cash_interest"]),
     ]
+    source_lines = policy.take_metrics(source_lines)
     if abs(float(attribution.get("rounding_adjustment", 0.0))) > 0.0001:
         source_lines.append(
             source_line("การปัดเศษเงินสด", attribution["rounding_adjustment"])
@@ -2184,6 +2361,22 @@ def portfolio_attribution_embed(
         value="\n".join(source_lines),
         inline=False,
     )
+    if policy.beginner:
+        em.add_field(
+            name="ผลที่ขายแล้วและที่ยังถือ",
+            value=(
+                f"ขายแล้ว: **${float(attribution['realized_sales']):+,.2f}**\n"
+                f"ยังไม่ขาย: **${float(attribution['remaining_unrealized']):+,.2f}**"
+            ),
+            inline=False,
+        )
+        em.add_field(
+            name="ตัวอย่างนำทาง",
+            value=guided_example("portfolio", language),
+            inline=False,
+        )
+        em.set_footer(text="แสดงเฉพาะตัวเลขหลัก • เปลี่ยนระดับประสบการณ์เพื่อเปิดการวิเคราะห์ลึกขึ้น")
+        return em
     realized = float(attribution["realized_sales"])
     realized_basis = float(attribution.get("realized_cost_basis", 0.0))
     remaining = float(attribution["remaining_unrealized"])
@@ -2256,8 +2449,10 @@ def monthly_portfolio_statement_embed(
     statement: dict,
     username: str,
     language: str = "english",
+    policy: PersonalizationPolicy | None = None,
 ) -> Embed:
     language = normalize_language(language)
+    policy = policy or personalization_policy("familiar", "standard")
     basis = max(1.0, float(statement["capital_base"]))
 
     if language == "english":
@@ -2276,6 +2471,7 @@ def monthly_portfolio_statement_embed(
             ("Spread", "spread"), ("Slippage", "slippage"),
             ("Dividends", "dividends"), ("Cash interest", "cash_interest"),
         )
+        rows = tuple(policy.take_metrics(rows))
         em.add_field(
             name="Sources of the monthly result",
             value="\n".join(
@@ -2284,6 +2480,9 @@ def monthly_portfolio_statement_embed(
             ),
             inline=False,
         )
+        if policy.beginner:
+            em.set_footer(text="Core monthly figures • simulated statement, not a real financial statement")
+            return em
         em.add_field(
             name="Sales and ending positions",
             value=(
@@ -2326,17 +2525,20 @@ def monthly_portfolio_statement_embed(
     em.add_field(
         name="ที่มาของผลประจำเดือน",
         value="\n".join(
-            [
+            policy.take_metrics([
                 line("ราคา", statement["gross_price_movement"]),
                 line("ค่าธรรมเนียม", statement["fees"]),
                 line("Spread", statement["spread"]),
                 line("Slippage", statement["slippage"]),
                 line("เงินปันผล", statement["dividends"]),
                 line("ดอกเบี้ยเงินสด", statement["cash_interest"]),
-            ]
+            ])
         ),
         inline=False,
     )
+    if policy.beginner:
+        em.set_footer(text="ตัวเลขรายเดือนหลัก • เป็นรายงานจำลอง ไม่ใช่ใบแจ้งยอดเงินจริง")
+        return em
     realized_pct = statement.get("realized_sales_pct")
     remaining_pct = statement.get("remaining_unrealized_pct")
     em.add_field(
@@ -2393,8 +2595,10 @@ def portfolio_risk_embed(
     username: str,
     market_date: str,
     language: str = "english",
+    policy: PersonalizationPolicy | None = None,
 ) -> Embed:
     language = normalize_language(language)
+    policy = policy or personalization_policy("familiar", "standard")
     if language == "english":
         em = Embed(
             title=f"🛡️ Portfolio risk check — {username}",
@@ -2421,8 +2625,77 @@ def portfolio_risk_embed(
                 else f"• {item}"
                 for item in analysis.get("warnings", [])
             ]
+            warning_lines = policy.take_metrics(warning_lines)
             if warning_lines:
                 em.add_field(name="Risk observations", value="\n".join(warning_lines)[:1024], inline=False)
+            if not policy.beginner:
+                em.add_field(
+                    name="Volatility and allocation depth",
+                    value=(
+                        f"Estimated volatility: **{analysis['weighted_volatility'] * 100.0:.1f}% annualized** • "
+                        f"tier: **{analysis['volatility_tier'].replace('_', ' ')}**\n"
+                        f"High-volatility exposure: **{analysis['high_volatility_weight_pct']:.1f}%** • "
+                        f"cash: **{analysis['cash_pct']:.1f}%**"
+                    ),
+                    inline=False,
+                )
+                behavior_lines = [
+                    (
+                        f"• **{item['name']} {item['weight_pct']:.1f}%** — "
+                        f"{', '.join(item['symbols'])}"
+                    )
+                    for item in analysis.get("behavior_groups", [])[:5]
+                ]
+                if behavior_lines:
+                    em.add_field(
+                        name="Different names, shared behavior",
+                        value=(
+                            "\n".join(behavior_lines)
+                            + "\nThese holdings may react to the same drivers, so names alone do not prove diversification."
+                        )[:1024],
+                        inline=False,
+                    )
+                stress = analysis.get("single_company_stress")
+                if stress:
+                    stress_lines = [
+                        (
+                            f"• Down {scenario['drop_pct']}% → account **-${scenario['loss']:,.2f} "
+                            f"({scenario['portfolio_impact_pct']:.2f}%)**"
+                        )
+                        for scenario in stress["scenarios"]
+                    ]
+                    em.add_field(
+                        name=f"If {stress['symbol']} falls",
+                        value=(
+                            f"Current exposure: **${stress['market_value']:,.2f} "
+                            f"({stress['account_pct']:.1f}% of the account)**\n"
+                            + "\n".join(stress_lines)
+                        )[:1024],
+                        inline=False,
+                    )
+                benchmark = analysis.get("benchmark_comparison", {})
+                em.add_field(
+                    name="Broad-market comparison",
+                    value=(
+                        f"Portfolio: **{float(benchmark.get('portfolio_return', 0.0)) * 100:+.2f}%** • "
+                        f"{benchmark.get('benchmark_symbol', 'SIMBROAD')}: "
+                        f"**{float(benchmark.get('benchmark_return', 0.0)) * 100:+.2f}%**\n"
+                        f"Difference: **${float(benchmark.get('relative_money', 0.0)):+,.2f} "
+                        f"({float(benchmark.get('relative_return', 0.0)) * 100:+.2f}%)**"
+                    ),
+                    inline=False,
+                )
+                if policy.show_deep_metrics:
+                    em.add_field(
+                        name="Evaluation lens",
+                        value=(
+                            "Compare concentration, shared behavior, volatility, and benchmark-relative results. "
+                            "Explain which metric changes your conclusion and which uncertainty remains."
+                        ),
+                        inline=False,
+                    )
+        if policy.guided_examples:
+            em.add_field(name="Guided example", value=guided_example("portfolio", language), inline=False)
         em.set_footer(text=f"Simulated data at {market_date} • educational explanation, not personal advice")
         return em
     if not analysis["has_positions"]:
@@ -2496,6 +2769,20 @@ def portfolio_risk_embed(
         ),
         inline=False,
     )
+    if policy.beginner:
+        warning_lines = [
+            f"• {item.get('message', str(item))}" if isinstance(item, dict) else f"• {item}"
+            for item in analysis.get("warnings", [])[:2]
+        ]
+        if warning_lines:
+            em.add_field(
+                name="จุดที่ควรสังเกต",
+                value="\n".join(warning_lines)[:1024],
+                inline=False,
+            )
+        em.add_field(name="ตัวอย่างนำทาง", value=guided_example("portfolio", language), inline=False)
+        em.set_footer(text=f"ข้อมูลจำลอง ณ {market_date} • คำอธิบายเพื่อการเรียน ไม่ใช่คำแนะนำส่วนบุคคล")
+        return em
     em.add_field(
         name="ตัวชี้วัดความผันผวน",
         value=(
@@ -3004,9 +3291,11 @@ def time_skip_result_embed(
     market_days: int = 1,
     time_result: dict | None = None,
     language: str = "english",
+    policy: PersonalizationPolicy | None = None,
 ) -> Embed:
     """Explain the portfolio outcome across the selected simulated period."""
     language = normalize_language(language)
+    policy = policy or personalization_policy("familiar", "standard")
     period_change = snapshot["net_worth"] - previous_snapshot["net_worth"]
     if language == "english":
         color = discord.Color.green() if period_change > 0.005 else discord.Color.red() if period_change < -0.005 else discord.Color.light_grey()
@@ -3048,7 +3337,7 @@ def time_skip_result_embed(
                 )[:1024],
                 inline=False,
             )
-        if analytics:
+        if analytics and not policy.beginner:
             risk_adjusted = analytics.get("risk_adjusted_return")
             risk_text = f"{float(risk_adjusted):+.2f}" if risk_adjusted is not None else "not available"
             em.add_field(
@@ -3062,6 +3351,9 @@ def time_skip_result_embed(
                 ),
                 inline=False,
             )
+        if policy.guided_examples:
+            em.add_field(name="Guided example", value=guided_example("portfolio", language), inline=False)
+        em.description = (em.description or "") + "\n\n" + personalization_note(policy, language)
         em.set_footer(text="Advancing time does not buy or sell assets • weekends are skipped automatically")
         return em
     if period_change > 0.005:
@@ -3126,7 +3418,7 @@ def time_skip_result_embed(
             f"({movement} {period_pct:+.2f}% ในช่วงนี้) • "
             f"คงค้าง ${position['unrealized_pnl']:+,.2f}"
         )
-    if position_lines:
+    if position_lines and not policy.beginner:
         em.add_field(
             name="การเคลื่อนไหวของสินทรัพย์",
             value="\n".join(position_lines),
@@ -3147,7 +3439,7 @@ def time_skip_result_embed(
         ),
         inline=False,
     )
-    if split_events:
+    if split_events and not policy.beginner:
         split_lines = [
             (
                 f"• **{event['symbol']} {event['ratio']:g}:1** — "
@@ -3165,7 +3457,7 @@ def time_skip_result_embed(
             )[:1024],
             inline=False,
         )
-    if analytics:
+    if analytics and not policy.beginner:
         risk_adjusted = analytics.get("risk_adjusted_return")
         risk_adjusted_text = (
             f"{float(risk_adjusted):+.2f}"
@@ -3187,7 +3479,7 @@ def time_skip_result_embed(
             ),
             inline=False,
         )
-    if analytics and int(market_days) >= 21:
+    if analytics and int(market_days) >= 21 and not policy.beginner:
         em.add_field(
             name="🧺 ผลหลังหักเงินเฟ้อ",
             value=(
@@ -3199,7 +3491,7 @@ def time_skip_result_embed(
             inline=False,
         )
     condition_counts = time_result.get("condition_counts", {})
-    if condition_counts:
+    if condition_counts and not policy.beginner:
         condition_text = " • ".join(
             f"{MARKET_CONDITIONS[key]['thai']} {days} วัน"
             for key, days in condition_counts.items()
@@ -3228,6 +3520,9 @@ def time_skip_result_embed(
         ),
         inline=False,
     )
+    if policy.guided_examples:
+        em.add_field(name="ตัวอย่างนำทาง", value=guided_example("portfolio", language), inline=False)
+    em.description = (em.description or "") + "\n\n" + personalization_note(policy, language)
     em.set_footer(
         text=(
             "เลือกช่วงเวลาเดิมหรือช่วงเวลาใหม่เพื่อจำลองต่อ • "
@@ -3929,11 +4224,7 @@ class CommandCenterView(OwnedView):
         button: discord.ui.Button,
     ):
         guild_name = interaction.guild.name if interaction.guild else None
-        preferences = get_user_preferences(
-            self.user_id,
-            self.username,
-            store_path,
-        )
+        preferences = personalized_preferences(self.user_id, self.username)
         await interaction.response.edit_message(
             embed=bot_introduction_embed(
                 guild_name,
@@ -3953,11 +4244,7 @@ class CommandCenterView(OwnedView):
         interaction: Interaction,
         button: discord.ui.Button,
     ):
-        preferences = get_user_preferences(
-            self.user_id,
-            self.username,
-            store_path,
-        )
+        preferences = personalized_preferences(self.user_id, self.username)
         await interaction.response.edit_message(
             embed=accessibility_settings_embed(preferences),
             view=AccessibilitySettingsView(
@@ -4026,6 +4313,11 @@ class AccessibilityPreferenceSelect(discord.ui.Select):
             self.preference_key,
             self.values[0],
         )
+        preferences["experience_level"] = get_learning_progress(
+            self.user_id,
+            self.username,
+            store_path,
+        ).get("experience_level", "beginner")
         await interaction.response.edit_message(
             embed=accessibility_settings_embed(preferences),
             view=AccessibilitySettingsView(
@@ -4118,6 +4410,10 @@ class AccessibilitySettingsView(OwnedView):
             recovery_command="settings",
         )
         self.username = username
+        self.experience_level = personalization_policy(
+            preferences.get("experience_level"),
+            preferences.get("reading_mode"),
+        ).experience_level
         for preference_key in PREFERENCE_DEFINITIONS:
             self.add_item(
                 AccessibilityPreferenceSelect(
@@ -4137,6 +4433,9 @@ class AccessibilitySettingsView(OwnedView):
         self.delete_data.label = (
             "ลบข้อมูลของฉัน" if language == "thai" else "Delete my data"
         )
+        self.change_experience.label = (
+            "เปลี่ยนระดับ" if language == "thai" else "Change experience"
+        )
         ranking_hidden = preferences.get("ranking_visibility", "shown") == "hidden"
         self.toggle_rankings.label = (
             ("แสดงในอันดับ" if ranking_hidden else "ซ่อนจากอันดับ")
@@ -4144,6 +4443,36 @@ class AccessibilitySettingsView(OwnedView):
             else ("Show in rankings" if ranking_hidden else "Hide from rankings")
         )
         self.toggle_rankings.emoji = "👁️" if ranking_hidden else "🙈"
+
+    @discord.ui.button(
+        label="Change experience",
+        emoji="🧭",
+        style=discord.ButtonStyle.primary,
+        custom_id="personalization-experience-change",
+    )
+    async def change_experience(
+        self,
+        interaction: Interaction,
+        button: discord.ui.Button,
+    ):
+        await interaction.response.edit_message(
+            embed=Embed(
+                title=(
+                    "เลือกระดับประสบการณ์" if self.language == "thai" else "Choose experience mode"
+                ),
+                description=(
+                    "ระดับนี้เปลี่ยนความลึก ตัวเลข ตัวอย่าง และความยากของแบบฝึกเท่านั้น ไม่ล็อกฟีเจอร์หรือเลือกการลงทุนแทนคุณ"
+                    if self.language == "thai"
+                    else "This changes depth, metric density, examples, and practice difficulty only. It never locks features or chooses investments for you."
+                ),
+                color=discord.Color.blurple(),
+            ),
+            view=ExperienceSettingsView(
+                self.user_id,
+                self.username,
+                self.language,
+            ),
+        )
 
     @discord.ui.button(
         label="คืนค่าเริ่มต้น",
@@ -4157,6 +4486,13 @@ class AccessibilitySettingsView(OwnedView):
             self.username,
             store_path,
         )
+        set_experience_level(
+            self.user_id,
+            self.username,
+            store_path,
+            "beginner",
+        )
+        preferences["experience_level"] = "beginner"
         await interaction.response.edit_message(
             embed=accessibility_settings_embed(preferences),
             view=AccessibilitySettingsView(
@@ -4193,6 +4529,11 @@ class AccessibilitySettingsView(OwnedView):
             store_path,
             visibility,
         )
+        preferences["experience_level"] = get_learning_progress(
+            self.user_id,
+            self.username,
+            store_path,
+        ).get("experience_level", "beginner")
         await interaction.response.edit_message(
             embed=accessibility_settings_embed(preferences),
             view=AccessibilitySettingsView(
@@ -4257,6 +4598,52 @@ class AccessibilitySettingsView(OwnedView):
         )
 
 
+class ExperienceSettingsView(OwnedView):
+    """Change presentation mode without replaying or reopening the tutorial."""
+
+    def __init__(self, user_id: int, username: str, language: str):
+        language = normalize_language(language)
+        super().__init__(
+            user_id,
+            timeout=300,
+            language=language,
+            recovery_command="settings",
+        )
+        self.username = username
+        self.beginner.label = experience_label("beginner", language)
+        self.familiar.label = experience_label("familiar", language)
+        self.experienced.label = experience_label("experienced", language)
+
+    async def _choose(self, interaction: Interaction, level: str):
+        set_experience_level(
+            self.user_id,
+            self.username,
+            store_path,
+            level,
+        )
+        preferences = personalized_preferences(self.user_id, self.username)
+        await interaction.response.edit_message(
+            embed=accessibility_settings_embed(preferences),
+            view=AccessibilitySettingsView(
+                self.user_id,
+                self.username,
+                preferences,
+            ),
+        )
+
+    @discord.ui.button(label="Beginner", style=discord.ButtonStyle.success)
+    async def beginner(self, interaction: Interaction, button: discord.ui.Button):
+        await self._choose(interaction, "beginner")
+
+    @discord.ui.button(label="Some experience", style=discord.ButtonStyle.primary)
+    async def familiar(self, interaction: Interaction, button: discord.ui.Button):
+        await self._choose(interaction, "familiar")
+
+    @discord.ui.button(label="Experienced", style=discord.ButtonStyle.secondary)
+    async def experienced(self, interaction: Interaction, button: discord.ui.Button):
+        await self._choose(interaction, "experienced")
+
+
 class GlossarySearchModal(ErrorHandledModal):
     def __init__(self, language: str = "english"):
         self.language = normalize_language(language)
@@ -4289,6 +4676,64 @@ class AskInvestModal(ErrorHandledModal):
 
     async def on_submit(self, interaction: Interaction):
         await askinvest(interaction, str(self.question.value))
+
+
+class PortfolioTradeConfirmView(OwnedView):
+    """Beginner-only review before a simulated portfolio transaction."""
+
+    def __init__(
+        self,
+        user_id: int,
+        username: str,
+        language: str,
+        action: str,
+        symbol: str,
+        amount: int | None,
+        reason: str | None,
+        risk_plan: str | None = None,
+    ):
+        super().__init__(
+            user_id,
+            timeout=120,
+            language=language,
+            recovery_command="portfolio",
+        )
+        self.username = username
+        self.action = action
+        self.symbol = symbol
+        self.amount = amount
+        self.reason = reason
+        self.risk_plan = risk_plan
+        self.confirm.label = (
+            "ยืนยันรายการจำลอง" if self.language == "thai" else "Confirm simulated trade"
+        )
+        self.cancel.label = "ยกเลิก" if self.language == "thai" else "Cancel"
+
+    @discord.ui.button(label="Confirm simulated trade", style=discord.ButtonStyle.danger)
+    async def confirm(self, interaction: Interaction, button: discord.ui.Button):
+        if self.action == "buy":
+            await paper_buy(
+                interaction,
+                self.symbol,
+                int(self.amount or 0),
+                self.reason,
+                self.risk_plan,
+            )
+        else:
+            await paper_sell(
+                interaction,
+                self.symbol,
+                self.amount,
+                self.reason,
+            )
+
+    @discord.ui.button(label="Cancel", style=discord.ButtonStyle.secondary)
+    async def cancel(self, interaction: Interaction, button: discord.ui.Button):
+        await interaction.response.edit_message(
+            content="ยกเลิกแล้ว ไม่มีการเปลี่ยนพอร์ต" if self.language == "thai" else "Cancelled. The portfolio was not changed.",
+            embed=None,
+            view=None,
+        )
 
 
 class BuyTradeModal(ErrorHandledModal):
@@ -4332,13 +4777,30 @@ class BuyTradeModal(ErrorHandledModal):
                 tr("error_amount_whole", self.language), ephemeral=True
             )
             return
-        await paper_buy(
-            interaction,
-            str(self.symbol.value).strip().upper(),
-            amount,
-            str(self.reason.value or "").strip() or None,
-            str(self.risk_plan.value or "").strip() or None,
-        )
+        symbol = str(self.symbol.value).strip().upper()
+        reason = str(self.reason.value or "").strip() or None
+        risk_plan = str(self.risk_plan.value or "").strip() or None
+        if user_personalization(interaction.user.id, interaction.user.name).beginner:
+            await interaction.response.send_message(
+                content=(
+                    f"ตรวจรายการก่อนซื้อจำลอง: **{symbol}** จำนวน **${amount:,}**\nเหตุผล: {reason}\nแผนความเสี่ยง: {risk_plan}"
+                    if self.language == "thai"
+                    else f"Review the simulated purchase: **{symbol}** for **${amount:,}**\nReason: {reason}\nRisk plan: {risk_plan}"
+                ),
+                view=PortfolioTradeConfirmView(
+                    interaction.user.id,
+                    interaction.user.name,
+                    self.language,
+                    "buy",
+                    symbol,
+                    amount,
+                    reason,
+                    risk_plan,
+                ),
+                ephemeral=True,
+            )
+            return
+        await paper_buy(interaction, symbol, amount, reason, risk_plan)
 
 
 class SellTradeModal(ErrorHandledModal):
@@ -4376,12 +4838,31 @@ class SellTradeModal(ErrorHandledModal):
                 tr("error_sale_amount_whole", self.language), ephemeral=True
             )
             return
-        await paper_sell(
-            interaction,
-            str(self.symbol.value).strip().upper(),
-            amount,
-            str(self.reason.value or "").strip() or None,
-        )
+        symbol = str(self.symbol.value).strip().upper()
+        reason = str(self.reason.value or "").strip() or None
+        if user_personalization(interaction.user.id, interaction.user.name).beginner:
+            amount_text = f"${amount:,}" if amount is not None else (
+                "ทั้งหมด" if self.language == "thai" else "all owned units"
+            )
+            await interaction.response.send_message(
+                content=(
+                    f"ตรวจรายการก่อนขายสินทรัพย์ที่ถืออยู่: **{symbol}** จำนวน **{amount_text}**\nเหตุผล: {reason}"
+                    if self.language == "thai"
+                    else f"Review the sale of an owned asset: **{symbol}**, amount **{amount_text}**\nReason: {reason}"
+                ),
+                view=PortfolioTradeConfirmView(
+                    interaction.user.id,
+                    interaction.user.name,
+                    self.language,
+                    "sell",
+                    symbol,
+                    amount,
+                    reason,
+                ),
+                ephemeral=True,
+            )
+            return
+        await paper_sell(interaction, symbol, amount, reason)
 
 
 class TradeReflectionModal(ErrorHandledModal):
@@ -4760,7 +5241,11 @@ class LeaderboardCategorySelect(discord.ui.Select):
             self.values[0],
         )
         await interaction.response.edit_message(
-            embed=learning_leaderboard_embed(board, language),
+            embed=learning_leaderboard_embed(
+                board,
+                language,
+                user_personalization(self.user_id, self.username),
+            ),
             view=LeaderboardView(
                 self.user_id,
                 self.username,
@@ -6443,6 +6928,7 @@ class PortfolioTimeSkipView(OwnedView):
                 time_result["market_days"],
                 time_result,
                 self.language,
+                user_personalization(self.user_id, self.username),
             ),
             view=self,
         )
@@ -6548,6 +7034,7 @@ class PortfolioTimeSkipView(OwnedView):
                 state["trade_count"],
                 state["realized_pnl"],
                 self.language,
+                user_personalization(self.user_id, self.username),
             ),
             view=PortfolioHubView(self.user_id, self.username),
         )
@@ -6630,6 +7117,7 @@ class PortfolioHubView(OwnedView):
                 state["realized_pnl"],
                 section="trade",
                 language=self.language,
+                policy=user_personalization(self.user_id, self.username),
             ),
             view=PortfolioTradeView(self.user_id, self.username),
         )
@@ -6666,6 +7154,7 @@ class PortfolioHubView(OwnedView):
                 state["realized_pnl"],
                 section="review",
                 language=self.language,
+                policy=user_personalization(self.user_id, self.username),
             ),
             view=PortfolioReviewView(self.user_id, self.username),
         )
@@ -6702,6 +7191,7 @@ class PortfolioHubView(OwnedView):
                 state["realized_pnl"],
                 section="time",
                 language=self.language,
+                policy=user_personalization(self.user_id, self.username),
             ),
             view=PortfolioTimeSkipView(self.user_id, self.username),
         )
@@ -6809,6 +7299,7 @@ class PortfolioMarketView(OwnedView):
                 state["realized_pnl"],
                 section="trade",
                 language=self.language,
+                policy=user_personalization(self.user_id, self.username),
             ),
             view=PortfolioTradeView(self.user_id, self.username),
         )
@@ -7079,6 +7570,7 @@ class PortfolioReviewView(OwnedView):
                 snapshot,
                 self.username,
                 self.language,
+                user_personalization(self.user_id, self.username),
             ),
             view=self,
         )
@@ -7115,6 +7607,7 @@ class PortfolioReviewView(OwnedView):
                 self.username,
                 state["market_date"],
                 self.language,
+                user_personalization(self.user_id, self.username),
             ),
             view=self,
         )
@@ -7211,6 +7704,7 @@ class PortfolioReviewView(OwnedView):
                 statement,
                 self.username,
                 self.language,
+                user_personalization(self.user_id, self.username),
             ),
             view=self,
         )
@@ -7331,6 +7825,7 @@ class PortfolioPostTradeView(OwnedView):
                 state["realized_pnl"],
                 section="time",
                 language=self.language,
+                policy=user_personalization(self.user_id, self.username),
             ),
             view=PortfolioTimeSkipView(self.user_id, self.username),
         )
@@ -7374,6 +7869,7 @@ async def show_portfolio_home(
             state["trade_count"],
             state["realized_pnl"],
             language,
+            user_personalization(user_id, username),
         ),
         view=PortfolioHubView(user_id, username),
     )
@@ -7417,9 +7913,19 @@ class ExperienceLevelView(OwnedView):
             self.username,
             level,
             self.language,
+            get_user_preferences(
+                self.user_id,
+                self.username,
+                store_path,
+            ).get("reading_mode", "simple"),
         )
         await interaction.response.edit_message(
-            embed=tutorial_embed(0, level, self.language),
+            embed=tutorial_embed(
+                0,
+                level,
+                self.language,
+                view.reading_mode,
+            ),
             view=view,
         )
 
@@ -7479,6 +7985,7 @@ class TutorialView(OwnedView):
         username: str,
         experience_level: str,
         language: str = "english",
+        reading_mode: str = "simple",
     ):
         language = normalize_language(language)
         super().__init__(
@@ -7490,6 +7997,7 @@ class TutorialView(OwnedView):
         self.username = username
         self.experience_level = experience_level
         self.language = language
+        self.reading_mode = reading_mode
         existing_progress = get_learning_progress(user_id, username, store_path)
         self.practice_complete = bool(existing_progress.get("onboarding_complete"))
         self.practice_feedback = ""
@@ -7554,6 +8062,7 @@ class TutorialView(OwnedView):
             self.page_index,
             self.experience_level,
             self.language,
+            self.reading_mode,
         )
         if self.page_index == 5 and self.practice_feedback:
             em.add_field(
@@ -8150,6 +8659,10 @@ class LessonQuizView(OwnedView):
         self.username = username
         self.lesson_number = lesson_number
         progress = get_learning_progress(user_id, username, store_path)
+        self.policy = personalization_policy(
+            progress.get("experience_level"),
+            progress.get("reading_mode"),
+        )
         state = progress.get("assessment_states", {}).get(str(lesson_number), "introduced")
         self.start_practice.label = tr(
             "button_delayed_review"
@@ -8176,7 +8689,8 @@ class LessonQuizView(OwnedView):
             questions=localized_assessment_questions(
                 lesson["question_bank"],
                 self.language,
-                3,
+                self.policy.lesson_question_count,
+                self.policy.experience_level,
             ),
             title=lesson_text(lesson, "title", self.language),
             lesson_number=self.lesson_number,
@@ -8198,6 +8712,18 @@ class LessonQuizView(OwnedView):
             f"• **{term}:** {definition}"
             for term, definition in lesson_terms(lesson, self.language).items()
         )
+        if self.policy.show_optional_advanced:
+            terms += (
+                "\n\n**มุมมองขั้นสูงแบบเลือกอ่าน:** เปรียบเทียบแนวคิดนี้กับทางเลือกอื่น แล้วระบุข้อแลกเปลี่ยนและหลักฐานที่ยังขาด"
+                if self.language == "thai"
+                else "\n\n**Optional advanced lens:** Compare this concept with an alternative, then identify the trade-off and the evidence still missing."
+            )
+        elif self.policy.experienced:
+            terms += (
+                "\n\n**คำถามประเมิน:** หลักฐานใดอาจหักล้างข้อสรุปนี้ และเกณฑ์เปรียบเทียบใดเหมาะที่สุด?"
+                if self.language == "thai"
+                else "\n\n**Evaluation question:** What evidence could falsify this conclusion, and which comparison standard is most appropriate?"
+            )
         await interaction.response.send_message(content=terms, ephemeral=True)
 
     @discord.ui.button(label="Back to curriculum", style=discord.ButtonStyle.secondary)
@@ -8247,7 +8773,13 @@ class CapstoneStartView(OwnedView):
 
     @discord.ui.button(label="Start 5-question capstone", style=discord.ButtonStyle.success)
     async def start_capstone(self, interaction: Interaction, button: discord.ui.Button):
-        questions = localized_assessment_questions(CAPSTONE_QUESTIONS, self.language, 5)
+        progress = get_learning_progress(self.user_id, self.username, store_path)
+        questions = localized_assessment_questions(
+            CAPSTONE_QUESTIONS,
+            self.language,
+            5,
+            progress.get("experience_level", "beginner"),
+        )
         session = AssessmentSession(
             user_id=self.user_id,
             username=self.username,
@@ -8792,6 +9324,38 @@ class LearningHomeView(OwnedView):
         )
 
 
+class SimulationChoiceConfirmView(OwnedView):
+    """One additional reversible check for beginner exposure decisions."""
+
+    def __init__(self, parent):
+        super().__init__(
+            parent.user_id,
+            timeout=120,
+            language=parent.language,
+            recovery_command="simulate",
+        )
+        self.parent = parent
+        self.confirm.label = "ยืนยันซื้อจำลอง" if self.language == "thai" else "Confirm simulated Buy"
+        self.cancel.label = "ยกเลิก" if self.language == "thai" else "Cancel"
+
+    @discord.ui.button(label="Confirm simulated Buy", style=discord.ButtonStyle.danger)
+    async def confirm(self, interaction: Interaction, button: discord.ui.Button):
+        await interaction.response.defer(ephemeral=self.parent.private, thinking=False)
+        await self.parent._handle_choice(interaction, "Buy")
+
+    @discord.ui.button(label="Cancel", style=discord.ButtonStyle.secondary)
+    async def cancel(self, interaction: Interaction, button: discord.ui.Button):
+        await interaction.response.edit_message(
+            content=(
+                "ยกเลิกแล้ว คุณยังเลือกพักเงินสดหรือขอข้อมูลเพิ่มได้"
+                if self.language == "thai"
+                else "Cancelled. You can still Stay in Cash or request more information."
+            ),
+            embed=None,
+            view=None,
+        )
+
+
 class InvestView(ErrorHandledView):
     def __init__(
         self,
@@ -8810,6 +9374,8 @@ class InvestView(ErrorHandledView):
         text_only: bool = False,
         private: bool = True,
         language: str = "english",
+        experience_level: str = "beginner",
+        reading_mode: str = "simple",
     ):
         language = normalize_language(language)
         super().__init__(
@@ -8832,6 +9398,7 @@ class InvestView(ErrorHandledView):
         self.text_only = bool(text_only)
         self.private = bool(private)
         self.language = language
+        self.policy = personalization_policy(experience_level, reading_mode)
         if self.language == "thai":
             self.buy.label = "ซื้อ"
             self.stay_in_cash.label = "พักเงินสด"
@@ -9086,15 +9653,16 @@ class InvestView(ErrorHandledView):
 
         event_labels = [
             (
-                f"วันที่ {int(event.get('day', 0))} "
-                f"[{event.get('scope', 'company')}]: {event.get('label', '')}"
+                f"{'วันที่' if self.language == 'thai' else 'Day'} {int(event.get('day', 0))} "
+                f"[{event.get('scope', 'company')}]: "
+                f"{event.get('label', '') if self.language == 'thai' else event.get('label_english', event.get('label', ''))}"
             )
             for event in meta.get("events", [])
         ]
         market_context = (
-            f"{meta.get('regime_label', 'ไม่ทราบสภาวะตลาด')}, "
-            f"ตลาดรวม {market_return * 100:+.2f}% ใน 5 วัน; "
-            f"ดัชนีตลาดกว้าง {float(meta.get('benchmark_return', 0.0)) * 100:+.2f}%; "
+            f"{meta.get('regime_label', 'ไม่ทราบสภาวะตลาด') if self.language == 'thai' else meta.get('regime_label_english', 'unknown market condition')}, "
+            f"{'ตลาดรวม' if self.language == 'thai' else 'company'} {market_return * 100:+.2f}% {'ใน 5 วัน' if self.language == 'thai' else 'over five days'}; "
+            f"{'ดัชนีตลาดกว้าง' if self.language == 'thai' else 'broad benchmark'} {float(meta.get('benchmark_return', 0.0)) * 100:+.2f}%; "
             + "; ".join(event_labels)
         )
         tip_reason = generate_tip_and_reason(
@@ -9121,10 +9689,11 @@ class InvestView(ErrorHandledView):
         gross_pnl = float(meta.get("gross_pnl", pnl))
         gross_sign = "+" if gross_pnl >= 0 else "-"
         gross_pnl_str = f"{gross_sign}${abs(gross_pnl):,.2f}"
-        position_labels = {
-            "Long": "Long (Buy)",
-            "Cash": "Cash (Stay in Cash)",
-        }
+        position_labels = (
+            {"Long": "สถานะซื้อ", "Cash": "เงินสด (พักเงินสด)"}
+            if self.language == "thai"
+            else {"Long": "Long (Buy)", "Cash": "Cash (Stay in Cash)"}
+        )
         position_label = position_labels.get(
             meta.get("position_side", ""),
             meta.get("position_side", "ไม่ทราบ"),
@@ -9133,35 +9702,42 @@ class InvestView(ErrorHandledView):
         day_path = " | ".join(
             f"D{day} {day_return * 100:+.2f}%"
             for day, day_return in enumerate(daily_returns, start=1)
-        ) or "ไม่มีข้อมูลเส้นทางรายวัน"
+        ) or ("ไม่มีข้อมูลเส้นทางรายวัน" if self.language == "thai" else "No daily path data")
         event_text = "\n".join(
             f"• {label}" for label in event_labels
-        ) or "• ไม่มีเหตุการณ์เฉพาะ"
+        ) or ("• ไม่มีเหตุการณ์เฉพาะ" if self.language == "thai" else "• No specific event")
 
         desc = [
             (
-                f"**แนวทางจากข้อมูลก่อนเห็นผล:** {self.scenario.correct_action}\n"
-                "ผลลัพธ์เงินจริงของรอบจำลองคำนวณจากเส้นทางตลาดและต้นทุน "
-                "โดยไม่มีโบนัสแอบแฝงจากตัวเลือกนี้"
+                f"**แนวทางจากข้อมูลก่อนเห็นผล:** {self.scenario.correct_action}\nผลลัพธ์ของรอบจำลองคำนวณจากเส้นทางตลาดและต้นทุน โดยไม่มีโบนัสแอบแฝงจากตัวเลือกนี้"
+                if self.language == "thai"
+                else f"**Evidence-based action before seeing the outcome:** {self.scenario.correct_action}\nThe simulated result comes from the market path and costs; the choice receives no hidden bonus."
             ),
             (
                 f"**เหตุการณ์สำคัญในตลาดจำลอง**\n{event_text}"
+                if self.language == "thai"
+                else f"**Important simulated events**\n{event_text}"
             ),
             tip_reason,
         ]
         if self.scenario.lesson:
-            desc.append(f"**บทเรียนรอบนี้:** {self.scenario.lesson}")
+            desc.append(
+                f"**{'บทเรียนรอบนี้' if self.language == 'thai' else 'Lesson lens'}:** {self.scenario.lesson}"
+            )
+        persistent_desc = []
         if new_badges:
             unlocked_text = "\n".join(
                 f"🏅 **{badge['emoji']} {badge['title']}**"
                 for badge in new_badges
             )
-            desc.append(f"**เหรียญที่ปลดล็อก**\n{unlocked_text}")
+            persistent_desc.append(
+                f"**{'เหรียญที่ปลดล็อก' if self.language == 'thai' else 'Badges unlocked'}**\n{unlocked_text}"
+            )
         if simulation_mission_text:
-            desc.append(simulation_mission_text)
+            persistent_desc.append(simulation_mission_text)
             
         if self.clamped_note:
-            desc.append(self.clamped_note)
+            persistent_desc.append(self.clamped_note)
 
         display_choice = (
             "พักเงินสด"
@@ -9171,8 +9747,15 @@ class InvestView(ErrorHandledView):
             else choice
         )
         embed = Embed(
-            title=f"📊 ผลจำลอง 5 วัน: {display_choice}",
-            description="\n\n".join(desc),
+            title=(
+                f"📊 ผลจำลอง 5 วัน: {display_choice}"
+                if self.language == "thai"
+                else f"📊 Five-day simulation result: {display_choice}"
+            ),
+            description=(
+                compact_text("\n\n".join(desc), self.policy, 3500)
+                + ("\n\n" + "\n\n".join(persistent_desc) if persistent_desc else "")
+            )[:4000],
             color=(
                 discord.Color.green()
                 if pnl > 0
@@ -9182,74 +9765,105 @@ class InvestView(ErrorHandledView):
             ),
         )
         embed.add_field(
-            name="P&L สุทธิ", value=f"{pnl_pct_str} ({pnl_abs_str})", inline=True
+            name="P&L สุทธิ" if self.language == "thai" else "Net P&L",
+            value=f"{pnl_pct_str} ({pnl_abs_str})",
+            inline=True,
         )
         embed.add_field(
-            name="ตลาด 5 วัน",
+            name="ตลาด 5 วัน" if self.language == "thai" else "Five-day market move",
             value=market_return_str,
             inline=True,
         )
         embed.add_field(
-            name="สถานะ",
+            name="สถานะ" if self.language == "thai" else "Position",
             value=position_label,
             inline=True,
         )
         embed.add_field(
-            name="P&L ก่อนต้นทุน",
-            value=gross_pnl_str,
+            name="ขนาดสถานะ" if self.language == "thai" else "Position size",
+            value=f"${size:,}",
             inline=True,
         )
-        embed.add_field(
-            name="ต้นทุนจำลอง",
-            value=f"-${total_cost:,.2f}",
-            inline=True,
-        )
-        embed.add_field(name="ขนาดสถานะ", value=f"${size:,}", inline=True)
-        embed.add_field(
-            name="สภาวะตลาด",
-            value=(
-                f"{meta.get('regime_label_english', meta.get('regime_label', 'ไม่ทราบ'))} • "
-                f"ความผันผวน{meta.get('volatility_label', 'ไม่ทราบ')}\n"
-                f"{MARKET_CONDITIONS.get(meta.get('regime'), {}).get('explanation_thai', meta.get('condition_explanation', ''))}"
-            ),
-            inline=False,
-        )
-        embed.add_field(
-            name="เทียบดัชนีตลาดกว้าง",
-            value=(
-                f"บริษัท: **{market_return * 100:+.2f}%**\n"
-                f"ดัชนี: **{float(meta.get('benchmark_return', 0.0)) * 100:+.2f}%**\n"
-                f"ผลต่าง: **{float(meta.get('benchmark_relative_return', 0.0)) * 100:+.2f}%**"
-            ),
-            inline=True,
-        )
+        if not self.policy.beginner:
+            embed.add_field(
+                name="P&L ก่อนต้นทุน" if self.language == "thai" else "P&L before costs",
+                value=gross_pnl_str,
+                inline=True,
+            )
+            embed.add_field(
+                name="ต้นทุนจำลอง" if self.language == "thai" else "Simulated costs",
+                value=f"-${total_cost:,.2f}",
+                inline=True,
+            )
+            condition = MARKET_CONDITIONS.get(meta.get("regime"), {})
+            embed.add_field(
+                name="สภาวะตลาด" if self.language == "thai" else "Market condition",
+                value=(
+                    f"{meta.get('regime_label', 'ไม่ทราบ')}\n{condition.get('explanation_thai', '')}"
+                    if self.language == "thai"
+                    else f"{meta.get('regime_label_english', 'Unknown')}\n{condition.get('explanation', '')}"
+                ),
+                inline=False,
+            )
+            embed.add_field(
+                name="เทียบดัชนีตลาดกว้าง" if self.language == "thai" else "Broad-market comparison",
+                value=(
+                    f"{'บริษัท' if self.language == 'thai' else 'Company'}: **{market_return * 100:+.2f}%**\n"
+                    f"{'ดัชนี' if self.language == 'thai' else 'Benchmark'}: **{float(meta.get('benchmark_return', 0.0)) * 100:+.2f}%**\n"
+                    f"{'ผลต่าง' if self.language == 'thai' else 'Difference'}: **{float(meta.get('benchmark_relative_return', 0.0)) * 100:+.2f}%**"
+                ),
+                inline=True,
+            )
         risk_adjusted = meta.get("risk_adjusted_return")
+        if self.policy.show_deep_metrics:
+            embed.add_field(
+                name=(
+                    "ความเสี่ยงของเส้นทาง 5 วัน"
+                    if self.language == "thai"
+                    else "Five-day path risk"
+                ),
+                value=(
+                    f"{'Drawdown สูงสุด' if self.language == 'thai' else 'Maximum drawdown'}: **{abs(float(meta.get('max_drawdown', 0.0))) * 100:.2f}%**\n"
+                    f"{'Volatility ต่อปี' if self.language == 'thai' else 'Annualized volatility'}: **{float(meta.get('annualized_volatility', 0.0)) * 100:.2f}%**\n"
+                    f"{'ผลตอบแทนปรับความเสี่ยง' if self.language == 'thai' else 'Risk-adjusted return'}: **{float(risk_adjusted):+.2f}**\n"
+                    f"{formula_explanation('risk_adjusted_return', self.policy, self.language)}"
+                    if risk_adjusted is not None
+                    else (
+                        f"{'Drawdown สูงสุด' if self.language == 'thai' else 'Maximum drawdown'}: **{abs(float(meta.get('max_drawdown', 0.0))) * 100:.2f}%**\n"
+                        + (
+                            "ผลตอบแทนปรับความเสี่ยง: **ยังคำนวณไม่ได้**"
+                            if self.language == "thai"
+                            else "Risk-adjusted return: **not available**"
+                        )
+                    )
+                ),
+                inline=False,
+            )
+            embed.add_field(
+                name="เมล็ดผลลัพธ์จำลอง" if self.language == "thai" else "Outcome seed",
+                value=(
+                    f"`{meta.get('simulation_seed')}` • "
+                    + (
+                        "ใช้เมล็ดเดียวกันเพื่อทำเส้นทางตลาดซ้ำ"
+                        if self.language == "thai"
+                        else "reuse this seed to reproduce the market path"
+                    )
+                ),
+                inline=False,
+            )
+            embed.add_field(
+                name=(
+                    "เส้นทางผลตอบแทนรายวัน"
+                    if self.language == "thai"
+                    else "Daily return path"
+                ),
+                value=day_path,
+                inline=False,
+            )
         embed.add_field(
-            name="ความเสี่ยงของเส้นทาง 5 วัน",
-            value=(
-                f"Drawdown สูงสุด: **{abs(float(meta.get('max_drawdown', 0.0))) * 100:.2f}%**\n"
-                f"Volatility ต่อปี: **{float(meta.get('annualized_volatility', 0.0)) * 100:.2f}%**\n"
-                f"ผลตอบแทนปรับความเสี่ยง: **{float(risk_adjusted):+.2f}**"
-                if risk_adjusted is not None
-                else (
-                    f"Drawdown สูงสุด: **{abs(float(meta.get('max_drawdown', 0.0))) * 100:.2f}%**\n"
-                    "ผลตอบแทนปรับความเสี่ยง: **ยังคำนวณไม่ได้**"
-                )
-            ),
-            inline=False,
-        )
-        embed.add_field(
-            name="เมล็ดผลลัพธ์จำลอง",
-            value=(
-                f"`{meta.get('simulation_seed')}` • ใช้เมล็ดเดียวกันเพื่อทำเส้นทางตลาดซ้ำ"
-            ),
-            inline=False,
-        )
-        embed.add_field(name="ยอดเงินใหม่", value=f"${new_money:,}", inline=True)
-        embed.add_field(
-            name="เส้นทางผลตอบแทนรายวัน",
-            value=day_path,
-            inline=False,
+            name="ยอดเงินใหม่" if self.language == "thai" else "New simulated cash",
+            value=f"${new_money:,}",
+            inline=True,
         )
         decision_matches_evidence = (
             str(choice).strip().lower()
@@ -9432,6 +10046,17 @@ class InvestView(ErrorHandledView):
 
     @discord.ui.button(label="Buy", style=discord.ButtonStyle.primary)
     async def buy(self, interaction: Interaction, button: discord.ui.Button):
+        if self.policy.requires_complex_confirmation:
+            await interaction.response.send_message(
+                content=(
+                    f"ตรวจอีกครั้ง: เปิดสถานะจำลอง **${self.requested_amount:,}** หรือไม่? ขนาดสถานะไม่ใช่ผลขาดทุนที่แน่นอน"
+                    if self.language == "thai"
+                    else f"Check once more: open a **${self.requested_amount:,}** simulated position? Position size is not a guaranteed loss amount."
+                ),
+                view=SimulationChoiceConfirmView(self),
+                ephemeral=True,
+            )
+            return
         if not interaction.response.is_done():
             await interaction.response.defer(
                 ephemeral=self.private,
@@ -9470,6 +10095,28 @@ class InvestView(ErrorHandledView):
         await self._handle_choice(interaction, "Hold")
 
 
+class PaidAnalysisConfirmView(OwnedView):
+    def __init__(self, parent):
+        super().__init__(
+            parent.user_id,
+            timeout=120,
+            language=parent.language,
+            recovery_command="simulate",
+        )
+        self.parent = parent
+        self.confirm.label = "ยืนยันค่าจำลอง" if self.language == "thai" else "Confirm simulated fee"
+        self.cancel.label = "ยกเลิก" if self.language == "thai" else "Cancel"
+
+    @discord.ui.button(label="Confirm simulated fee", style=discord.ButtonStyle.danger)
+    async def confirm(self, interaction: Interaction, button: discord.ui.Button):
+        await interaction.response.defer(ephemeral=self.parent.private, thinking=False)
+        await self.parent.run_paid_analysis(interaction)
+
+    @discord.ui.button(label="Cancel", style=discord.ButtonStyle.secondary)
+    async def cancel(self, interaction: Interaction, button: discord.ui.Button):
+        await interaction.response.edit_message(content="Cancelled." if self.language == "english" else "ยกเลิกแล้ว", view=None)
+
+
 class NewsAnalysisView(ErrorHandledView):
     def __init__(self, parent: InvestView):
         super().__init__(
@@ -9489,6 +10136,21 @@ class NewsAnalysisView(ErrorHandledView):
         style=discord.ButtonStyle.danger,
     )
     async def analyze(self, interaction: Interaction, button: discord.ui.Button):
+        if self.parent.policy.requires_complex_confirmation:
+            cost = _analysis_fee(
+                self.parent.scenario.difficulty,
+                self.parent.money,
+            )
+            await interaction.response.send_message(
+                content=(
+                    f"ยืนยันหักค่าบริการจำลอง **${cost:,}** เพื่อเปิดคำอธิบายเพิ่มหรือไม่? การยกเลิกไม่กระทบแบบฝึก"
+                    if self.parent.language == "thai"
+                    else f"Confirm the **${cost:,} simulated fee** to open more explanation? Cancelling does not affect the exercise."
+                ),
+                view=PaidAnalysisConfirmView(self.parent),
+                ephemeral=True,
+            )
+            return
         if not interaction.response.is_done():
             await interaction.response.defer(
                 ephemeral=self.parent.private,
@@ -9667,10 +10329,9 @@ async def about_bot(interaction: Interaction):
     ),
 )
 async def accessibility_settings(interaction: Interaction):
-    preferences = get_user_preferences(
+    preferences = personalized_preferences(
         interaction.user.id,
         interaction.user.name,
-        store_path,
     )
     await safe_followup(
         interaction,
@@ -10019,6 +10680,10 @@ async def paper_portfolio(
         interaction.user.name,
         store_path,
     )
+    viewer_policy = user_personalization(
+        interaction.user.id,
+        interaction.user.name,
+    )
     state = get_portfolio_state(target.id, target.name, store_path)
     snapshot = portfolio_snapshot(
         state["holdings"],
@@ -10038,6 +10703,7 @@ async def paper_portfolio(
             state["trade_count"],
             state["realized_pnl"],
             preferences["language"],
+            viewer_policy,
         )
     else:
         embed = portfolio_overview_embed(
@@ -10046,6 +10712,7 @@ async def paper_portfolio(
             state["trade_count"],
             state["realized_pnl"],
             preferences["language"],
+            viewer_policy,
         )
     await safe_followup(
         interaction,
@@ -10086,6 +10753,10 @@ async def portfolio_risk_check(interaction: Interaction):
             interaction.user.name,
             state["market_date"],
             preferences["language"],
+            user_personalization(
+                interaction.user.id,
+                interaction.user.name,
+            ),
         ),
         view=risk_view,
         ephemeral=prefers_private(preferences),
@@ -10280,6 +10951,10 @@ async def invest(
     
     stats = get_user_stats(user_id, username, store_path)
     progress = get_learning_progress(user_id, username, store_path)
+    policy = personalization_policy(
+        progress.get("experience_level"),
+        preferences.get("reading_mode"),
+    )
     if not progress["onboarding_complete"]:
         em = Embed(
             title=(
@@ -10322,6 +10997,7 @@ async def invest(
         requested_amount=amount,
         language=preferences["language"],
         scenario_seed=scenario_seed,
+        experience_level=policy.experience_level,
     )
     graph = prepared.graph
     business = graph["business"]
@@ -10343,7 +11019,7 @@ async def invest(
 
     em = Embed(
         title=f"📈 {scenario.name} — {scenario.sector}",
-        description=scenario.summary,
+        description=compact_text(scenario.summary, policy, 1800),
         color=discord.Color.blue(),
     )
     if scenario.generation_status == "service_unavailable":
@@ -10370,8 +11046,9 @@ async def invest(
         value=business,
         inline=False,
     )
-    em.add_field(name="ยอดเงิน" if is_thai else "Cash", value=f"${money:,}", inline=True)
-    em.add_field(name="เพดานลงทุน" if is_thai else "Position limit", value=f"${cap:,}", inline=True)
+    if not policy.beginner:
+        em.add_field(name="ยอดเงิน" if is_thai else "Cash", value=f"${money:,}", inline=True)
+        em.add_field(name="เพดานลงทุน" if is_thai else "Position limit", value=f"${cap:,}", inline=True)
     em.add_field(name="ขนาดสถานะ" if is_thai else "Position size", value=f"${invest_amount:,}", inline=True)
     em.add_field(
         name="ขนาดสถานะ ≠ ผลขาดทุน" if is_thai else "Position size ≠ possible loss",
@@ -10382,11 +11059,12 @@ async def invest(
         ),
         inline=False,
     )
-    em.add_field(
-        name="กรอบเวลาจำลอง" if is_thai else "Simulation period",
-        value="5 วันตลาด" if is_thai else "5 market days",
-        inline=True,
-    )
+    if not policy.beginner:
+        em.add_field(
+            name="กรอบเวลาจำลอง" if is_thai else "Simulation period",
+            value="5 วันตลาด" if is_thai else "5 market days",
+            inline=True,
+        )
     if scenario.scenario_seed is not None:
         condition = MARKET_CONDITIONS[scenario.market_condition]
         em.add_field(
@@ -10404,18 +11082,21 @@ async def invest(
             inline=True,
         )
     em.add_field(
-        name="คำอธิบายกราฟแบบข้อความ" if is_thai else "Chart in text",
-        value=(
-            (
-                f"แนวโน้มข้อมูลราคาก่อนเริ่มสถานการณ์: **{trend}**\n"
-                "หลังจบรอบ บอตจะแสดงผลตอบแทนของแต่ละวันเป็นข้อความ D1–D5"
-            )
+        name=("ตัวอย่างนำทาง" if is_thai else "Guided example")
+        if policy.guided_examples
+        else ("คำอธิบายกราฟแบบข้อความ" if is_thai else "Chart in text"),
+        value=guided_example("simulation", preferences["language"])
+        if policy.guided_examples
+        else (
+            f"แนวโน้มข้อมูลราคาก่อนเริ่มสถานการณ์: **{trend}**\nหลังจบรอบ บอตจะแสดงผลตอบแทนของแต่ละวันเป็นข้อความ D1–D5"
             if is_thai
-            else (
-                f"Price-data trend before the scenario: **{trend}**\n"
-                "After the round, daily returns will be shown as D1-D5."
-            )
+            else f"Price-data trend before the scenario: **{trend}**\nAfter the round, daily returns will be shown as D1-D5."
         ),
+        inline=False,
+    )
+    em.add_field(
+        name="มุมมอง" if is_thai else "Personalized view",
+        value=personalization_note(policy, preferences["language"]),
         inline=False,
     )
     em.set_footer(
@@ -10448,6 +11129,8 @@ async def invest(
         text_only=text_only,
         private=private,
         language=preferences["language"],
+        experience_level=policy.experience_level,
+        reading_mode=policy.reading_mode,
     )
 
     if file_obj:
@@ -10596,7 +11279,15 @@ async def learning_dashboard(
     interaction: Interaction,
     student: discord.Member | None = None,
 ):
-    language = interaction_language(interaction)
+    dashboard_preferences = personalized_preferences(
+        interaction.user.id,
+        interaction.user.name,
+    )
+    language = dashboard_preferences["language"]
+    dashboard_policy = personalization_policy(
+        dashboard_preferences.get("experience_level"),
+        dashboard_preferences.get("reading_mode"),
+    )
     is_thai = language == "thai"
     guild = interaction.guild
     if guild is None:
@@ -10703,6 +11394,8 @@ async def learning_dashboard(
                 metrics,
                 student.display_name,
                 language,
+                dashboard_policy.experience_level,
+                dashboard_policy.reading_mode,
             )
         await safe_followup(
             interaction,
@@ -10727,6 +11420,8 @@ async def learning_dashboard(
         snapshot,
         guild.name,
         language,
+        dashboard_policy.experience_level,
+        dashboard_policy.reading_mode,
     )
     if is_thai:
         admin_role_status = (
@@ -10819,6 +11514,15 @@ async def askinvest(interaction: Interaction, question: str):
     )
     private = prefers_private(preferences)
     is_thai = preferences["language"] == "thai"
+    progress = get_learning_progress(
+        interaction.user.id,
+        interaction.user.name,
+        store_path,
+    )
+    rag_policy = personalization_policy(
+        progress.get("experience_level", "beginner"),
+        preferences.get("reading_mode", "simple"),
+    )
     await interaction.response.defer(thinking=True, ephemeral=private)
     result = await asyncio.to_thread(
         answer_investing_question,
@@ -10828,6 +11532,7 @@ async def askinvest(interaction: Interaction, question: str):
         6,
         preferences["reading_mode"],
         preferences["language"],
+        rag_policy.experience_level,
     )
     answer = result["answer"]
     refs = result["refs"]
@@ -10932,6 +11637,11 @@ async def askinvest(interaction: Interaction, question: str):
         value=category_label(answer_category, preferences["language"]),
         inline=False,
     )
+    em.add_field(
+        name="มุมมองคำตอบ" if is_thai else "Answer view",
+        value=personalization_note(rag_policy, preferences["language"]),
+        inline=False,
+    )
     if answer_event is not None:
         em.add_field(
             name="ให้คะแนนคำตอบแบบส่วนตัว" if is_thai else "Private answer feedback",
@@ -11023,6 +11733,14 @@ async def profile(interaction: Interaction, user: discord.User | None = None):
     winrate = (wins / total_trades * 100.0) if total_trades > 0 else 0.0
     language = normalize_language(preferences.get("language"))
     is_thai = language == "thai"
+    profile_policy = personalization_policy(
+        get_learning_progress(
+            interaction.user.id,
+            interaction.user.name,
+            store_path,
+        ).get("experience_level", "beginner"),
+        preferences.get("reading_mode"),
+    )
     experience_label = (
         EXPERIENCE_LABELS.get(experience_level, "มือใหม่")
         if is_thai
@@ -11062,16 +11780,33 @@ async def profile(interaction: Interaction, user: discord.User | None = None):
             f"Mission days completed: **{mission_days}** | badges: **{badge_progress['unlocked']}/{badge_progress['total']}**",
         ]
 
+    if profile_policy.beginner:
+        desc_lines = [
+            desc_lines[0],
+            desc_lines[6],
+            desc_lines[7],
+        ]
+    elif profile_policy.familiar:
+        desc_lines = desc_lines[:8]
+
     em = Embed(
         title=tr("profile_title", language, name=target.name),
-        description="\n".join(desc_lines),
+        description="\n".join(desc_lines)
+        + "\n\n"
+        + personalization_note(profile_policy, language),
         color=discord.Color.gold(),
     )
     em.add_field(
         name="อธิบายอัตราชนะ" if is_thai else "Win-rate explanation",
-        value=tr("formula_win_rate", language),
+        value=formula_explanation("win_rate", profile_policy, language),
         inline=False,
     )
+    if profile_policy.guided_examples:
+        em.add_field(
+            name="อ่านโปรไฟล์อย่างไร" if is_thai else "How to read this profile",
+            value=guided_example("profile", language),
+            inline=False,
+        )
     append_recovery_footer(em, language, "profile")
     await safe_followup(
         interaction,
@@ -11207,7 +11942,12 @@ def _leaderboard_public_metric_text(
     return f"**{entry[field]:.1f}/100**"
 
 
-def learning_leaderboard_embed(board: dict, language: str = "english") -> Embed:
+def learning_leaderboard_embed(
+    board: dict,
+    language: str = "english",
+    policy: PersonalizationPolicy | None = None,
+) -> Embed:
+    policy = policy or personalization_policy("familiar", "standard")
     is_thai = language == "thai"
     category = board["category"]
     definition = board["definition"]
@@ -11291,7 +12031,7 @@ def learning_leaderboard_embed(board: dict, language: str = "english") -> Embed:
     if category == "learning":
         em.add_field(
             name="วิธีคิดคะแนนการเรียน" if is_thai else "How the learning score works",
-            value=tr("formula_learning_score", language),
+            value=formula_explanation("learning_score", policy, language),
             inline=False,
         )
     elif not entertainment:
@@ -11359,7 +12099,14 @@ async def leaderboard(interaction: Interaction, category: str = "learning"):
 
     await safe_followup(
         interaction,
-        embed=learning_leaderboard_embed(board, language),
+        embed=learning_leaderboard_embed(
+            board,
+            language,
+            user_personalization(
+                interaction.user.id,
+                interaction.user.name,
+            ),
+        ),
         view=LeaderboardView(
             interaction.user.id,
             interaction.user.name,

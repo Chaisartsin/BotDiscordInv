@@ -8,6 +8,7 @@ from openai import OpenAI
 
 from .RAG_Store import retrieve
 from .RAG_Quality import classify_question, is_personal_advice_request
+from .Personalization import personalization_policy
 
 
 NO_KNOWLEDGE_ANSWERS = {
@@ -51,8 +52,10 @@ def answer_investing_question(
     k: int = 6,
     reading_mode: str = "simple",
     language: str = "english",
+    experience_level: str = "beginner",
 ) -> Dict[str, Any]:
     language = "thai" if str(language).lower() == "thai" else "english"
+    policy = personalization_policy(experience_level, reading_mode)
     no_knowledge_answer = NO_KNOWLEDGE_ANSWERS[language]
     retrieved_hits = retrieve(question, k=k)
     hits = [hit for hit in retrieved_hits if not hit.get("source_outdated")]
@@ -107,8 +110,15 @@ def answer_investing_question(
     if language == "thai":
         reading_instruction = (
             "ใช้ประโยคสั้น ครั้งละหนึ่งแนวคิด อธิบายศัพท์เฉพาะทันที และยกตัวอย่างง่าย ๆ "
-            if reading_mode == "simple"
+            if policy.simple_reading or policy.beginner
             else "ใช้ภาษาไทยมาตรฐานและอธิบายรายละเอียดที่จำเป็นโดยนิยามศัพท์เฉพาะ "
+        )
+        experience_instruction = (
+            "เน้นคำจำกัดความ ตัวเลขหลัก และตัวอย่างนำทางหนึ่งตัวอย่าง "
+            if policy.beginner
+            else "เพิ่มรายละเอียดและปิดท้ายด้วยมุมมองขั้นสูงแบบเลือกศึกษา "
+            if policy.familiar
+            else "วิเคราะห์ข้อแลกเปลี่ยน เปรียบเทียบหลักฐาน และระบุความไม่แน่นอนโดยไม่สรุปแทนผู้ใช้ "
         )
         system_prompt = (
             "คุณเป็นครูสอนการลงทุนสำหรับมือใหม่และให้ความรู้ทั่วไปเท่านั้น "
@@ -117,7 +127,8 @@ def answer_investing_question(
             "ถ้าบริบทไม่รองรับคำตอบ ให้บอกว่าไม่พบข้อมูลเพียงพอ "
             "ห้ามรับประกันกำไร ห้ามให้คำแนะนำเฉพาะบุคคล และห้ามบอกให้ซื้อหรือขายสินทรัพย์ใด "
             f"{reading_instruction}"
-            "ตอบไม่เกิน 5 ข้อ และใส่เลขแหล่งอ้างอิง เช่น [1] หลังข้อความที่ใช้"
+            f"{experience_instruction}"
+            f"ตอบไม่เกิน {policy.rag_point_limit} ข้อ และใส่เลขแหล่งอ้างอิง เช่น [1] หลังข้อความที่ใช้"
         )
         user_prompt = (
             f"<knowledge>\n{_context(hits, language)}\n</knowledge>\n\n"
@@ -128,8 +139,15 @@ def answer_investing_question(
         reading_instruction = (
             "Use short sentences, explain one idea at a time, define technical terms "
             "immediately, and give simple examples. "
-            if reading_mode == "simple"
+            if policy.simple_reading or policy.beginner
             else "Use standard English with necessary detail and define technical terms. "
+        )
+        experience_instruction = (
+            "Focus on definitions, core numbers, and one guided example. "
+            if policy.beginner
+            else "Add detail and close with an optional advanced lens. "
+            if policy.familiar
+            else "Evaluate trade-offs, compare evidence, and identify uncertainty without deciding for the user. "
         )
         system_prompt = (
             "You teach investing to beginners and provide general education only. "
@@ -139,7 +157,8 @@ def answer_investing_question(
             "Never guarantee profit, give personalized financial advice, or tell the user to buy "
             "or sell an asset. "
             f"{reading_instruction}"
-            "Answer in English using no more than five points and add source numbers such as [1]."
+            f"{experience_instruction}"
+            f"Answer in English using no more than {policy.rag_point_limit} points and add source numbers such as [1]."
         )
         user_prompt = (
             f"<knowledge>\n{_context(hits, language)}\n</knowledge>\n\n"
@@ -155,7 +174,7 @@ def answer_investing_question(
                 {"role": "user", "content": user_prompt},
             ],
             temperature=0.15,
-            max_tokens=350,
+            max_tokens=policy.rag_token_limit,
         )
         answer = (response.choices[0].message.content or "").strip()
         if not answer:
