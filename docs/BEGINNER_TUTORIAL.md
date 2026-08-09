@@ -1,6 +1,6 @@
 # Beginner Tutorial Contract
 
-Version: 0.36.0-beta (tutorial introduced in 0.35.0-beta)
+Version: 0.37.0-beta (tutorial introduced in 0.35.0-beta)
 
 The onboarding tutorial establishes minimum understanding without prescribing a
 lesson order or giving personal financial advice. It contains nine bilingual

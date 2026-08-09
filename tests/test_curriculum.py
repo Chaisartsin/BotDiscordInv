@@ -54,6 +54,7 @@ class CurriculumContractTests(unittest.TestCase):
             "explanation",
             "explanation_en",
             "correct",
+            "question_bank",
         }
         self.assertEqual(len({lesson["slug"] for lesson in LESSONS}), len(LESSONS))
         for lesson in LESSONS:
@@ -62,6 +63,17 @@ class CurriculumContractTests(unittest.TestCase):
             self.assertEqual(len(lesson["options"]), 3)
             self.assertEqual(len(lesson["options_en"]), 3)
             self.assertIn(lesson["correct"], (0, 1, 2))
+            self.assertEqual(len(lesson["question_bank"]), 4)
+            self.assertGreaterEqual(
+                sum(bool(question["applied"]) for question in lesson["question_bank"]),
+                1,
+            )
+            for question in lesson["question_bank"]:
+                for language in ("english", "thai"):
+                    content = question[language]
+                    self.assertEqual(len(content["options"]), 3)
+                    self.assertEqual(len(content["explanations"]), 3)
+                    self.assertIn(content["correct"], (0, 1, 2))
             self.assertTrue(all(str(lesson[field]).strip() for field in required - {"terms", "terms_en", "options", "options_en", "correct"}))
 
     def test_groups_are_organization_not_unlock_rules(self):

@@ -1,6 +1,6 @@
 # Core Curriculum Contract
 
-Version: 0.36.0-beta
+Version: 0.37.0-beta (curriculum introduced in 0.36.0-beta)
 
 The bot contains 45 bilingual beginner lessons arranged into six browsing groups:
 
@@ -26,11 +26,12 @@ Every active lesson provides, separately in English and Thai:
 - a two-part concept and practical application explanation;
 - a decision check explaining how the concept changes behavior;
 - key-term definitions;
-- a three-choice knowledge check with a clear explanation; and
+- a randomized four-question bank with option-specific explanations; and
 - a visible reminder that replaying is allowed and lesson order is optional.
 
-Passing a lesson the first time awards the existing learning XP. An incorrect answer is
-retryable and does not permanently restrict the learner. Existing completed-lesson
+Completing a full three-question practice and reflection records lesson completion;
+Demonstrated understanding is tracked separately. An incorrect answer is retryable and
+does not permanently restrict the learner. Existing completed-lesson
 numbers, XP, and attempts remain stored; expanding the total does not delete or rewrite
 prior progress. The original seven numbered completion slots point to documented
 semantic successors in the new catalog (basics, evidence quality, measurement, risk,

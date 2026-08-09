@@ -57,6 +57,16 @@ Using a Discord account without the Student role:
 - [ ] Confirm group summaries and every lesson objective, explanation, key term, knowledge check, and completion response render in English and Thai.
 - [ ] Confirm changing groups only reorganizes the lesson menu and never changes completion, XP, learning purpose, or access.
 - [ ] Open a lesson, use Back to curriculum without answering, and confirm another group and lesson can be selected immediately.
+- [ ] For multiple lessons, confirm each attempt randomly draws three of four questions and changes answer order.
+- [ ] Confirm confidence is requested before every answer and never changes completion or XP.
+- [ ] Select every correct and incorrect option across sample questions; confirm each has an explanation and no incorrect answer blocks continuation.
+- [ ] Leave practice from confidence, question, and explanation screens; confirm no completion, XP, or assessment-state penalty and that other lessons remain selectable.
+- [ ] Finish a weak three-question attempt and reflection; confirm the lesson is completed but its state is Needs review rather than Demonstrated.
+- [ ] Finish a strong attempt with an applied answer and reflection; confirm the state becomes Demonstrated.
+- [ ] Confirm reflection and application XP each exceed first-practice completion XP, while individual clicks add no XP.
+- [ ] Advance or inject dates only in disposable data; confirm due topics appear in the private Topics to review list and successful review schedules a later date.
+- [ ] Repeat immediate and delayed reviews; confirm no XP, completion, or prior evidence is removed.
+- [ ] Complete all five capstone scenarios in both languages, including confidence, answer explanations, reflection, result state, and retry.
 - [ ] Open `/research`, ask a supported/unsupported/adversarial question, rate the answer, and open fictional news.
 - [ ] Open `/portfolio`, every market page, buy/sell modal, journal/reflection, analysis, stress test, time skip, and statement.
 - [ ] Open `/simulate`, submit invalid/valid position sizes, request more information, analyze fictional news, and complete Buy/Stay-in-Cash paths.

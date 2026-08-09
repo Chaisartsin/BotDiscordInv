@@ -64,19 +64,33 @@ class CompleteLearnerJourneyTests(unittest.TestCase):
                 self.store_path,
                 1,
             )
-            quiz = User_Data.record_quiz_attempt(
-                self.user_id,
-                self.username,
-                self.store_path,
-                lesson_number=1,
-                correct=True,
-            )
-            first_completion = User_Data.complete_lesson(
+            quiz = None
+            assessment_answers = []
+            for index in range(3):
+                quiz = User_Data.record_quiz_attempt(
+                    self.user_id,
+                    self.username,
+                    self.store_path,
+                    lesson_number=1,
+                    correct=True,
+                )
+                assessment_answers.append(
+                    {
+                        "question_id": f"journey-{index}",
+                        "correct": True,
+                        "applied": index == 0,
+                        "confidence": "medium",
+                    }
+                )
+            assessment = User_Data.record_lesson_assessment(
                 self.user_id,
                 self.username,
                 self.store_path,
                 1,
+                assessment_answers,
+                "The applied scenario changed how I connect the goal to risk.",
             )
+            first_completion = assessment["first_completion"]
             User_Data.record_learning_activity(
                 self.user_id,
                 self.username,
@@ -138,6 +152,7 @@ class CompleteLearnerJourneyTests(unittest.TestCase):
         self.assertEqual(selected_goal, "first_portfolio")
         self.assertTrue(first_completion)
         self.assertTrue(quiz["correct"])
+        self.assertEqual(assessment["state"], "demonstrated")
         self.assertIn(1, progress["completed_lessons"])
         self.assertEqual(progress["learning_goal"], "first_portfolio")
         self.assertEqual(purchase["symbol"], "SIMVALUE")

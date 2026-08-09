@@ -1,4 +1,4 @@
-import os, asyncio
+import os, asyncio, random
 from datetime import datetime, timezone
 from io import BytesIO
 from pathlib import Path
@@ -24,7 +24,6 @@ from .User_Data import (
     complete_onboarding,
     get_learning_progress,
     record_quiz_attempt,
-    complete_lesson,
     record_learning_activity,
     get_daily_missions,
     get_achievement_progress,
@@ -44,6 +43,8 @@ from .User_Data import (
     save_trade_reflection,
     record_lesson_open,
     set_learning_goal,
+    record_lesson_assessment,
+    record_capstone_assessment,
 )
 from .Invest_Logic import (
     generate_news,
@@ -151,6 +152,12 @@ from .Learning_Leaderboard import (
     LEADERBOARD_CATEGORIES,
     build_learning_leaderboard,
 )
+from .Learning_Assessment import (
+    CAPSTONE_QUESTIONS,
+    learning_state,
+    normalize_assessment_record,
+)
+from .Progression import bangkok_date_key
 from .Beta_Feedback import (
     FeedbackError,
     record_beta_feedback,
@@ -193,8 +200,8 @@ BOT_ADMIN_FILE = PROJECT_ROOT / "config" / "BOT_ADMINS.txt"
 
 # ------------------- bot identity -------------------
 BOT_NAME = "Invest Learning Bot"
-BOT_VERSION = "0.36.0-beta"
-BOT_RELEASE_NAME = "Expanded Core Curriculum"
+BOT_VERSION = "0.37.0-beta"
+BOT_RELEASE_NAME = "Evidence-Based Learning Assessment"
 QUANTITY_DISPLAY_EPSILON = 1e-8
 BOT_ADMIN_ROLE_NAME = "Invest Bot Admin"
 STUDENT_ROLE_NAME = "Invest Student"
@@ -634,21 +641,67 @@ def tutorial_embed(
     return em
 
 
+def assessment_state_label(state: str, language: str) -> str:
+    labels = {
+        "available": {"english": "Available", "thai": "เลือกได้"},
+        "introduced": {"english": "Introduced", "thai": "เริ่มเรียนแล้ว"},
+        "practiced": {"english": "Practiced", "thai": "ฝึกแล้ว"},
+        "demonstrated": {"english": "Demonstrated", "thai": "แสดงความเข้าใจแล้ว"},
+        "needs_review": {"english": "Needs review", "thai": "ควรทบทวน"},
+    }
+    language = "thai" if language == "thai" else "english"
+    return labels.get(state, labels["available"])[language]
+
+
+def localized_assessment_questions(
+    question_bank,
+    language: str,
+    count: int,
+) -> list[dict]:
+    """Choose questions and independently randomize their answer order."""
+    rng = random.SystemRandom()
+    source = list(question_bank)
+    selected = rng.sample(source, min(max(3, int(count)), 5, len(source)))
+    localized = []
+    locale = "thai" if language == "thai" else "english"
+    for raw_question in selected:
+        content = raw_question[locale]
+        choices = [
+            {
+                "text": option,
+                "explanation": content["explanations"][index],
+                "correct": index == int(content["correct"]),
+            }
+            for index, option in enumerate(content["options"])
+        ]
+        rng.shuffle(choices)
+        localized.append(
+            {
+                "id": raw_question["id"],
+                "applied": bool(raw_question.get("applied")),
+                "question": content["question"],
+                "options": tuple(choice["text"] for choice in choices),
+                "explanations": tuple(choice["explanation"] for choice in choices),
+                "correct": next(
+                    index for index, choice in enumerate(choices) if choice["correct"]
+                ),
+            }
+        )
+    rng.shuffle(localized)
+    return localized
+
+
 def lesson_embed(lesson_number: int, progress: dict | None = None) -> Embed:
     lesson = LESSONS[lesson_number - 1]
     progress = progress or {}
     language = progress.get("language", "english")
     is_thai = language == "thai"
-    options_source = lesson.get("options", ()) if is_thai else lesson.get("options_en", lesson.get("options", ()))
-    options = "\n".join(
-        f"**{label}.** {option}"
-        for label, option in zip(("A", "B", "C"), options_source)
-    )
     terms = "\n".join(
         f"**{term}:** {definition}"
         for term, definition in lesson_terms(lesson, language).items()
     )
     group_name = curriculum_group_text(lesson["group"], "title", language)
+    state = progress.get("assessment_states", {}).get(str(lesson_number), "available")
 
     em = Embed(
         title=(
@@ -700,19 +753,21 @@ def lesson_embed(lesson_number: int, progress: dict | None = None) -> Embed:
         inline=False,
     )
     em.add_field(
-        name=(
-            f"❓ แบบทดสอบ: {lesson_text(lesson, 'question', language)}"
+        name="การฝึกและหลักฐาน" if is_thai else "Practice and evidence",
+        value=(
+            f"สถานะส่วนตัว: **{assessment_state_label(state, language)}**\n"
+            "แต่ละครั้งสุ่ม **3 จาก 4 คำถาม** รวมสถานการณ์ประยุกต์ คุณจะให้คะแนนความมั่นใจก่อนตอบและอธิบายสิ่งที่เปลี่ยนความคิดหลังจบ"
             if is_thai
-            else f"❓ Knowledge check: {lesson_text(lesson, 'question', language)}"
+            else f"Private state: **{assessment_state_label(state, language)}**\n"
+            "Each attempt draws **3 of 4 questions**, including applied scenarios. You rate confidence before each answer and reflect on what changed your mind afterward."
         ),
-        value=options,
         inline=False,
     )
     em.set_footer(
         text=(
-            "ทุกบทเปิดให้เลือกเสมอ • ทำซ้ำได้โดยไม่รับ XP เพิ่ม"
+            "ทุกบทเปิดให้เลือกเสมอ • ทบทวนได้ไม่จำกัดและไม่มีการหัก XP"
             if is_thai
-            else "Every lesson is always selectable • Replays do not add XP"
+            else "Every lesson is always selectable • Unlimited review never removes XP"
         )
     )
     return em
@@ -728,6 +783,7 @@ def learning_path_embed(progress: dict, selected_group: str | None = None) -> Em
     }
     learning_goal = progress.get("learning_goal", "")
     related_lessons = set(goal_related_lessons(learning_goal))
+    assessment_states = progress.get("assessment_states", {})
     last_lesson = int(progress.get("last_learning_lesson", 0) or 0)
     if selected_group not in CURRICULUM_GROUPS:
         if 1 <= last_lesson <= len(LESSONS):
@@ -750,14 +806,12 @@ def learning_path_embed(progress: dict, selected_group: str | None = None) -> Em
     selected_lines = []
     for number in lesson_numbers_for_group(selected_group):
         lesson = LESSONS[number - 1]
-        if number in completed_lessons:
-            state = "เรียนจบ" if is_thai else "Completed"
-        elif number == last_lesson:
-            state = "จุดที่หยุดไว้" if is_thai else "Stopped here"
-        elif number in related_lessons:
-            state = "ตรงกับจุดประสงค์" if is_thai else "Purpose-related"
-        else:
-            state = "เลือกได้" if is_thai else "Available"
+        evidence_state = assessment_states.get(str(number), "available")
+        state = assessment_state_label(evidence_state, language)
+        if number == last_lesson:
+            state += " • " + ("จุดที่หยุดไว้" if is_thai else "Stopped here")
+        if number in related_lessons:
+            state += " • " + ("ตรงกับจุดประสงค์" if is_thai else "Purpose-related")
         selected_lines.append(
             f"**{number}. {lesson_text(lesson, 'title', language)}** — {state}"
         )
@@ -800,9 +854,13 @@ def learning_path_embed(progress: dict, selected_group: str | None = None) -> Em
     em.add_field(
         name="ความคืบหน้า" if is_thai else "Progress",
         value=(
-            f"เรียนจบ **{len(completed_lessons)}/{len(LESSONS)}** บท • Learning XP **{int(progress.get('learning_xp', 0))}**\nเลือกหมวดเพื่อจัดรายการ แล้วเลือกบทใดก็ได้"
+            f"เรียนจบ **{len(completed_lessons)}/{len(LESSONS)}** บท • Learning XP **{int(progress.get('learning_xp', 0))}**\n"
+            f"เริ่มเรียน {int(progress.get('assessment_counts', {}).get('introduced', 0))} • ฝึกแล้ว {int(progress.get('assessment_counts', {}).get('practiced', 0))} • "
+            f"แสดงความเข้าใจ {int(progress.get('assessment_counts', {}).get('demonstrated', 0))} • ควรทบทวน {int(progress.get('assessment_counts', {}).get('needs_review', 0))}"
             if is_thai
-            else f"Completed **{len(completed_lessons)}/{len(LESSONS)}** lessons • Learning XP **{int(progress.get('learning_xp', 0))}**\nChoose a group to organize the list, then select any lesson."
+            else f"Completed **{len(completed_lessons)}/{len(LESSONS)}** lessons • Learning XP **{int(progress.get('learning_xp', 0))}**\n"
+            f"Introduced {int(progress.get('assessment_counts', {}).get('introduced', 0))} • Practiced {int(progress.get('assessment_counts', {}).get('practiced', 0))} • "
+            f"Demonstrated {int(progress.get('assessment_counts', {}).get('demonstrated', 0))} • Needs review {int(progress.get('assessment_counts', {}).get('needs_review', 0))}"
         ),
         inline=False,
     )
@@ -974,6 +1032,18 @@ def learning_dashboard_overview_embed(
         ),
         inline=False,
     )
+    evidence = snapshot.get("assessment_counts", {})
+    em.add_field(
+        name="หลักฐานการเรียน" if is_thai else "Learning evidence",
+        value=(
+            f"เริ่มเรียน **{int(evidence.get('introduced', 0))}** • ฝึกแล้ว **{int(evidence.get('practiced', 0))}** • "
+            f"แสดงความเข้าใจ **{int(evidence.get('demonstrated', 0))}** • ควรทบทวน **{int(evidence.get('needs_review', 0))}**"
+            if is_thai
+            else f"Introduced **{int(evidence.get('introduced', 0))}** • Practiced **{int(evidence.get('practiced', 0))}** • "
+            f"Demonstrated **{int(evidence.get('demonstrated', 0))}** • Needs review **{int(evidence.get('needs_review', 0))}**"
+        ),
+        inline=False,
+    )
 
     funnel_lines = [
         (
@@ -1120,6 +1190,18 @@ def learning_student_dashboard_embed(
                 if metrics["last_mistake_lesson"]
                 else "No unresolved mistake is recorded"
             )
+        ),
+        inline=False,
+    )
+    evidence = metrics.get("assessment_counts", {})
+    em.add_field(
+        name="สถานะหลักฐาน" if is_thai else "Evidence states",
+        value=(
+            f"เริ่มเรียน **{int(evidence.get('introduced', 0))}** • ฝึกแล้ว **{int(evidence.get('practiced', 0))}**\n"
+            f"แสดงความเข้าใจ **{int(evidence.get('demonstrated', 0))}** • ควรทบทวน **{int(evidence.get('needs_review', 0))}**"
+            if is_thai
+            else f"Introduced **{int(evidence.get('introduced', 0))}** • Practiced **{int(evidence.get('practiced', 0))}**\n"
+            f"Demonstrated **{int(evidence.get('demonstrated', 0))}** • Needs review **{int(evidence.get('needs_review', 0))}**"
         ),
         inline=False,
     )
@@ -3364,7 +3446,7 @@ class BetaFeedbackModal(ErrorHandledModal):
             ),
             style=discord.TextStyle.paragraph,
             required=True,
-            min_length=3,
+            min_length=15,
             max_length=1000,
         )
         self.rating_input = discord.ui.TextInput(
@@ -7435,6 +7517,413 @@ class TutorialView(OwnedView):
         )
 
 
+class AssessmentSession:
+    def __init__(
+        self,
+        *,
+        user_id: int,
+        username: str,
+        language: str,
+        questions: list[dict],
+        title: str,
+        lesson_number: int | None = None,
+        selected_group: str | None = None,
+        capstone: bool = False,
+    ):
+        self.user_id = user_id
+        self.username = username
+        self.language = language
+        self.questions = questions
+        self.title = title
+        self.lesson_number = lesson_number
+        self.selected_group = selected_group
+        self.capstone = capstone
+        self.index = 0
+        self.confidence = "unsure"
+        self.answers: list[dict] = []
+
+    @property
+    def question(self) -> dict:
+        return self.questions[self.index]
+
+
+def assessment_confidence_embed(session: AssessmentSession) -> Embed:
+    is_thai = session.language == "thai"
+    return Embed(
+        title=(
+            f"ความมั่นใจก่อนตอบ • {session.index + 1}/{len(session.questions)}"
+            if is_thai
+            else f"Confidence before answering • {session.index + 1}/{len(session.questions)}"
+        ),
+        description=(
+            f"**{session.title}**\n\nก่อนเห็นตัวเลือก คุณมั่นใจกับหัวข้อนี้แค่ไหน? คะแนนนี้ไม่มีผลต่อการผ่านหรือ XP และช่วยให้เห็นความต่างระหว่างความมั่นใจกับความเข้าใจ"
+            if is_thai
+            else f"**{session.title}**\n\nBefore seeing the choices, how confident are you about this topic? This never affects completion or XP; it helps compare confidence with understanding."
+        ),
+        color=discord.Color.blurple(),
+    )
+
+
+def assessment_question_embed(session: AssessmentSession) -> Embed:
+    question = session.question
+    is_thai = session.language == "thai"
+    confidence_labels = {
+        "unsure": "ยังไม่แน่ใจ" if is_thai else "Not sure",
+        "low": "ต่ำ" if is_thai else "Low",
+        "medium": "ปานกลาง" if is_thai else "Medium",
+        "high": "สูง" if is_thai else "High",
+    }
+    options = "\n\n".join(
+        f"**{label}.** {option}"
+        for label, option in zip(("A", "B", "C"), question["options"])
+    )
+    em = Embed(
+        title=(
+            f"คำถาม {session.index + 1}/{len(session.questions)}"
+            if is_thai
+            else f"Question {session.index + 1}/{len(session.questions)}"
+        ),
+        description=f"**{question['question']}**\n\n{options}",
+        color=discord.Color.blue(),
+    )
+    em.set_footer(
+        text=(
+            f"ความมั่นใจก่อนตอบ: {confidence_labels[session.confidence]} • คำตอบผิดไม่มีโทษ"
+            if is_thai
+            else f"Confidence before answering: {confidence_labels[session.confidence]} • Wrong answers have no penalty"
+        )
+    )
+    return em
+
+
+def assessment_feedback_embed(
+    session: AssessmentSession,
+    answer_index: int,
+) -> Embed:
+    question = session.question
+    is_correct = answer_index == int(question["correct"])
+    is_thai = session.language == "thai"
+    em = Embed(
+        title=(
+            "คำตอบนี้ถูกต้อง" if is_thai and is_correct
+            else "คำตอบนี้ยังไม่ถูก" if is_thai
+            else "That answer is correct" if is_correct
+            else "That answer is not correct yet"
+        ),
+        description=question["explanations"][answer_index],
+        color=discord.Color.green() if is_correct else discord.Color.orange(),
+    )
+    em.add_field(
+        name="หลักฐานที่บันทึก" if is_thai else "Evidence recorded",
+        value=(
+            "คำถามประยุกต์ • ใช้เป็นส่วนหนึ่งของสถานะการเรียน แต่ไม่ตัดสินจากคำถามเดียว"
+            if is_thai and question["applied"]
+            else "คำถามแนวคิด • ใช้ร่วมกับคำถามอื่นและการสะท้อน ไม่ตัดสินจากคำถามเดียว"
+            if is_thai
+            else "Applied scenario • contributes to the learning state, but one answer never decides it alone"
+            if question["applied"]
+            else "Concept question • combined with other answers and reflection; one answer never decides the state"
+        ),
+        inline=False,
+    )
+    return em
+
+
+async def leave_assessment(
+    interaction: Interaction,
+    session: AssessmentSession,
+) -> None:
+    """Leave an unfinished practice without completion, XP, or a state penalty."""
+    progress = get_learning_progress(
+        session.user_id,
+        session.username,
+        store_path,
+    )
+    await interaction.response.edit_message(
+        embed=learning_path_embed(progress, session.selected_group),
+        view=LearningHomeView(
+            session.user_id,
+            session.username,
+            progress,
+            selected_group=session.selected_group,
+        ),
+    )
+
+
+class AssessmentConfidenceView(OwnedView):
+    def __init__(self, session: AssessmentSession):
+        super().__init__(
+            session.user_id,
+            timeout=600,
+            language=session.language,
+            recovery_command="learn",
+        )
+        self.session = session
+        labels = (
+            ("ยังไม่แน่ใจ", "ต่ำ", "ปานกลาง", "สูง")
+            if session.language == "thai"
+            else ("Not sure", "Low", "Medium", "High")
+        )
+        for button, label in zip(self.children, labels):
+            button.label = label
+        self.cancel.label = "ยกเลิกการฝึก" if session.language == "thai" else "Leave practice"
+
+    async def choose(self, interaction: Interaction, confidence: str):
+        self.session.confidence = confidence
+        await interaction.response.edit_message(
+            embed=assessment_question_embed(self.session),
+            view=AssessmentQuestionView(self.session),
+        )
+
+    @discord.ui.button(label="Not sure", style=discord.ButtonStyle.secondary)
+    async def unsure(self, interaction: Interaction, button: discord.ui.Button):
+        await self.choose(interaction, "unsure")
+
+    @discord.ui.button(label="Low", style=discord.ButtonStyle.secondary)
+    async def low(self, interaction: Interaction, button: discord.ui.Button):
+        await self.choose(interaction, "low")
+
+    @discord.ui.button(label="Medium", style=discord.ButtonStyle.primary)
+    async def medium(self, interaction: Interaction, button: discord.ui.Button):
+        await self.choose(interaction, "medium")
+
+    @discord.ui.button(label="High", style=discord.ButtonStyle.primary)
+    async def high(self, interaction: Interaction, button: discord.ui.Button):
+        await self.choose(interaction, "high")
+
+    @discord.ui.button(label="Leave practice", style=discord.ButtonStyle.secondary, row=1)
+    async def cancel(self, interaction: Interaction, button: discord.ui.Button):
+        await leave_assessment(interaction, self.session)
+
+
+class AssessmentQuestionView(OwnedView):
+    def __init__(self, session: AssessmentSession):
+        super().__init__(
+            session.user_id,
+            timeout=600,
+            language=session.language,
+            recovery_command="learn",
+        )
+        self.session = session
+        self.cancel.label = "ยกเลิกการฝึก" if session.language == "thai" else "Leave practice"
+
+    async def answer(self, interaction: Interaction, answer_index: int):
+        question = self.session.question
+        is_correct = answer_index == int(question["correct"])
+        self.session.answers.append(
+            {
+                "question_id": question["id"],
+                "correct": is_correct,
+                "applied": bool(question["applied"]),
+                "confidence": self.session.confidence,
+            }
+        )
+        if self.session.lesson_number is not None:
+            record_quiz_attempt(
+                self.session.user_id,
+                self.session.username,
+                store_path,
+                lesson_number=self.session.lesson_number,
+                correct=is_correct,
+            )
+        await interaction.response.edit_message(
+            embed=assessment_feedback_embed(self.session, answer_index),
+            view=AssessmentFeedbackView(self.session),
+        )
+
+    @discord.ui.button(label="A", style=discord.ButtonStyle.secondary)
+    async def answer_a(self, interaction: Interaction, button: discord.ui.Button):
+        await self.answer(interaction, 0)
+
+    @discord.ui.button(label="B", style=discord.ButtonStyle.secondary)
+    async def answer_b(self, interaction: Interaction, button: discord.ui.Button):
+        await self.answer(interaction, 1)
+
+    @discord.ui.button(label="C", style=discord.ButtonStyle.secondary)
+    async def answer_c(self, interaction: Interaction, button: discord.ui.Button):
+        await self.answer(interaction, 2)
+
+    @discord.ui.button(label="Leave practice", style=discord.ButtonStyle.secondary, row=1)
+    async def cancel(self, interaction: Interaction, button: discord.ui.Button):
+        await leave_assessment(interaction, self.session)
+
+
+class AssessmentFeedbackView(OwnedView):
+    def __init__(self, session: AssessmentSession):
+        super().__init__(
+            session.user_id,
+            timeout=600,
+            language=session.language,
+            recovery_command="learn",
+        )
+        self.session = session
+        is_last = session.index >= len(session.questions) - 1
+        self.continue_button.label = (
+            "สะท้อนและจบ" if session.language == "thai" and is_last
+            else "คำถามถัดไป" if session.language == "thai"
+            else "Reflect and finish" if is_last
+            else "Next question"
+        )
+        self.cancel.label = "ยกเลิกการฝึก" if session.language == "thai" else "Leave practice"
+
+    @discord.ui.button(label="Next question", style=discord.ButtonStyle.success)
+    async def continue_button(
+        self,
+        interaction: Interaction,
+        button: discord.ui.Button,
+    ):
+        if self.session.index < len(self.session.questions) - 1:
+            self.session.index += 1
+            self.session.confidence = "unsure"
+            await interaction.response.edit_message(
+                embed=assessment_confidence_embed(self.session),
+                view=AssessmentConfidenceView(self.session),
+            )
+            return
+        await interaction.response.send_modal(
+            AssessmentReflectionModal(self.session)
+        )
+
+    @discord.ui.button(label="Leave practice", style=discord.ButtonStyle.secondary, row=1)
+    async def cancel(self, interaction: Interaction, button: discord.ui.Button):
+        await leave_assessment(interaction, self.session)
+
+
+class AssessmentReflectionModal(ErrorHandledModal):
+    def __init__(self, session: AssessmentSession):
+        self.session = session
+        is_thai = session.language == "thai"
+        super().__init__(
+            title=("อะไรเปลี่ยนความคิดของคุณ?" if is_thai else "What changed your mind?")
+        )
+        self.reflection = discord.ui.TextInput(
+            label=("หลักฐานหรือเหตุผลที่คุณเห็นต่างไป" if is_thai else "Evidence or reasoning you see differently"),
+            placeholder=(
+                "ถ้าไม่เปลี่ยน ให้เขียนว่าเหตุผลใดยืนยันความคิดเดิม"
+                if is_thai
+                else "If nothing changed, explain what evidence confirmed your view"
+            ),
+            required=True,
+            min_length=15,
+            max_length=500,
+            style=discord.TextStyle.paragraph,
+        )
+        self.add_item(self.reflection)
+
+    async def on_submit(self, interaction: Interaction):
+        reflection = str(self.reflection.value or "").strip()
+        if self.session.capstone:
+            result = record_capstone_assessment(
+                self.session.user_id,
+                self.session.username,
+                store_path,
+                self.session.answers,
+                reflection,
+            )
+            mission_text = ""
+        else:
+            result = record_lesson_assessment(
+                self.session.user_id,
+                self.session.username,
+                store_path,
+                int(self.session.lesson_number),
+                self.session.answers,
+                reflection,
+            )
+            mission_update = record_learning_activity(
+                self.session.user_id,
+                self.session.username,
+                store_path,
+                "lesson",
+                lesson_goal=len(LESSONS),
+            )
+            mission_text = mission_reward_text(mission_update, self.session.language)
+        progress = get_learning_progress(
+            self.session.user_id,
+            self.session.username,
+            store_path,
+        )
+        is_thai = self.session.language == "thai"
+        status = assessment_state_label(result["state"], self.session.language)
+        xp_part_labels = {
+            "completed_practice": "จบการฝึก" if is_thai else "Completed practice",
+            "application": "คำถามประยุกต์" if is_thai else "Application evidence",
+            "reflection": "การสะท้อน" if is_thai else "Reflection",
+            "demonstrated": "แสดงความเข้าใจ" if is_thai else "Demonstrated understanding",
+            "delayed_review": "ทบทวนตามกำหนด" if is_thai else "Delayed review",
+        }
+        xp_lines = [
+            f"{xp_part_labels.get(label, label)}: +{xp} XP"
+            for label, xp in result.get("xp_parts", [])
+        ]
+        if result.get("capstone_bonus"):
+            xp_lines.append(
+                ("การสาธิตท้ายหลักสูตร" if is_thai else "Capstone demonstration")
+                + f": +{result['capstone_bonus']} XP"
+            )
+        if mission_text:
+            xp_lines.append(mission_text)
+        em = Embed(
+            title=("บันทึกการฝึกแล้ว" if is_thai else "Practice recorded"),
+            description=(
+                f"**{self.session.title}**\n\nตอบถูก **{result['correct']}/{result['total']}** • สถานะ **{status}**\n"
+                + (
+                    "การจบสถานการณ์และหลักฐานความเข้าใจถูกเก็บแยกกัน คุณทบทวนได้ไม่จำกัดโดยไม่มีการหัก XP"
+                    if self.session.capstone
+                    else "การจบบทและหลักฐานความเข้าใจถูกเก็บแยกกัน คุณทบทวนได้ไม่จำกัดโดยไม่มีการหัก XP"
+                )
+                if is_thai
+                else f"**{self.session.title}**\n\nCorrect **{result['correct']}/{result['total']}** • state **{status}**\n"
+                + (
+                    "Capstone completion and evidence of understanding are stored separately. Review is unlimited and never removes XP."
+                    if self.session.capstone
+                    else "Lesson completion and evidence of understanding are stored separately. Review is unlimited and never removes XP."
+                )
+            ),
+            color=discord.Color.green() if not result["needs_review"] else discord.Color.orange(),
+        )
+        em.add_field(
+            name="Learning XP",
+            value="\n".join(xp_lines) or ("ทบทวนครั้งนี้ไม่มี XP เพิ่ม แต่ไม่มีโทษ" if is_thai else "This review added no XP and applied no penalty."),
+            inline=False,
+        )
+        confidence_labels = {
+            "unsure": "ยังไม่แน่ใจ" if is_thai else "Not sure",
+            "low": "ต่ำ" if is_thai else "Low",
+            "medium": "ปานกลาง" if is_thai else "Medium",
+            "high": "สูง" if is_thai else "High",
+        }
+        confidence_lines = []
+        for key, values in result.get("confidence_summary", {}).items():
+            if values.get("answers"):
+                confidence_lines.append(
+                    f"**{confidence_labels[key]}:** {values.get('correct', 0)}/{values['answers']}"
+                )
+        em.add_field(
+            name="ความมั่นใจกับคำตอบ" if is_thai else "Confidence and answers",
+            value=" • ".join(confidence_lines) or "—",
+            inline=False,
+        )
+        em.add_field(
+            name="ทบทวนครั้งถัดไป" if is_thai else "Next delayed review",
+            value=(
+                f"**{result['next_review_on']}** • หากถึงวันดังกล่าว บทจะปรากฏในรายการส่วนตัว ‘หัวข้อที่ควรทบทวน’"
+                if is_thai
+                else f"**{result['next_review_on']}** • When due, this appears in your private Topics to review list."
+            ),
+            inline=False,
+        )
+        await interaction.response.edit_message(
+            embed=em,
+            view=LearningHomeView(
+                self.session.user_id,
+                self.session.username,
+                progress,
+                selected_group=self.session.selected_group,
+            ),
+        )
+
+
 class LessonQuizView(OwnedView):
     def __init__(
         self,
@@ -7450,136 +7939,51 @@ class LessonQuizView(OwnedView):
         )
         self.username = username
         self.lesson_number = lesson_number
+        progress = get_learning_progress(user_id, username, store_path)
+        state = progress.get("assessment_states", {}).get(str(lesson_number), "introduced")
         if self.language == "thai":
+            self.start_practice.label = (
+                "เริ่มทบทวนตามกำหนด" if state == "needs_review"
+                else "ทบทวน 3 คำถาม" if state in {"practiced", "demonstrated"}
+                else "เริ่มฝึก 3 คำถาม"
+            )
             self.show_terms.label = "ดูคำศัพท์"
             self.back_to_curriculum.label = "กลับไปเลือกบท"
         else:
+            self.start_practice.label = (
+                "Start delayed review" if state == "needs_review"
+                else "Review 3 questions" if state in {"practiced", "demonstrated"}
+                else "Start 3-question practice"
+            )
             self.show_terms.label = "View key terms"
             self.back_to_curriculum.label = "Back to curriculum"
 
-    async def _answer(self, interaction: Interaction, answer_index: int):
+    @discord.ui.button(label="Start practice", style=discord.ButtonStyle.success)
+    async def start_practice(
+        self,
+        interaction: Interaction,
+        button: discord.ui.Button,
+    ):
         lesson = LESSONS[self.lesson_number - 1]
-        is_correct = answer_index == int(lesson["correct"])
-        attempt = record_quiz_attempt(
-            self.user_id,
-            self.username,
-            store_path,
+        session = AssessmentSession(
+            user_id=self.user_id,
+            username=self.username,
+            language=self.language,
+            questions=localized_assessment_questions(
+                lesson["question_bank"],
+                self.language,
+                3,
+            ),
+            title=lesson_text(lesson, "title", self.language),
             lesson_number=self.lesson_number,
-            correct=is_correct,
-        )
-
-        if not is_correct:
-            hint = lesson_text(lesson, "why_it_matters", self.language)
-            await interaction.response.send_message(
-                content=(
-                    "ยังไม่ถูก ลองอ่านเป้าหมายและคำศัพท์อีกครั้งแล้วตอบใหม่\n\n"
-                    f"คำใบ้: {hint}\n\n"
-                    f"ระบบบันทึกจำนวนครั้งที่พลาดเพื่อให้คุณติดตามการทบทวน "
-                    f"(พลาดบทนี้ {attempt['lesson_mistakes']} ครั้ง)"
-                    if self.language == "thai"
-                    else "That answer is not correct yet. Review the objective, key terms, and why the topic matters, then try again.\n\n"
-                    f"Hint: {hint}\n\n"
-                    f"This lesson now has {attempt['lesson_mistakes']} recorded incorrect attempts so you can track review needs."
-                ),
-                ephemeral=True,
-            )
-            return
-
-        was_new = complete_lesson(
-            self.user_id,
-            self.username,
-            store_path,
-            self.lesson_number,
-            xp_reward=100,
-        )
-        mission_update = record_learning_activity(
-            self.user_id,
-            self.username,
-            store_path,
-            "lesson",
-            lesson_goal=len(LESSONS),
-        )
-        progress = get_learning_progress(
-            self.user_id,
-            self.username,
-            store_path,
-        )
-        if self.language == "thai":
-            reward_text = (
-                "🏅 ได้รับ **100 Learning XP** สำหรับการจบบทนี้ครั้งแรก"
-                if was_new
-                else "🔁 นี่คือการทบทวน จึงไม่มี XP เพิ่ม"
-            )
-        else:
-            reward_text = (
-                "🏅 Earned **100 Learning XP** for completing this lesson for the first time."
-                if was_new
-                else "🔁 This was a review, so no additional XP was awarded."
-            )
-        mission_text = mission_reward_text(mission_update, self.language)
-        if mission_text:
-            reward_text = f"{reward_text}\n{mission_text}"
-
-        remaining = max(0, len(LESSONS) - int(progress["lesson_progress"]))
-        if self.language == "thai":
-            next_text = (
-                "🎉 คุณเรียนครบหลักสูตรแล้ว ทบทวนบทใดก็ได้หรือใช้ `/simulate` เพื่อฝึกนำไปใช้"
-                if not remaining
-                else f"📚 ยังมีอีก **{remaining}** บทที่ยังไม่จบ ทุกบทยังเปิดให้คุณเลือกเองจากทุกหมวด"
-            )
-        else:
-            next_text = (
-                "🎉 You completed the curriculum. Review any lesson or use `/simulate` for applied practice."
-                if not remaining
-                else f"📚 **{remaining}** lessons remain. Every lesson in every group is still yours to choose."
-            )
-
-        em = Embed(
-            title=(
-                f"✅ ผ่านบทที่ {self.lesson_number}: {lesson_text(lesson, 'title', self.language)}"
-                if self.language == "thai"
-                else f"✅ Completed lesson {self.lesson_number}: {lesson_text(lesson, 'title', self.language)}"
-            ),
-            description=(
-                f"{lesson_text(lesson, 'explanation', self.language)}\n\n{reward_text}\n\n{next_text}"
-            ),
-            color=discord.Color.green(),
+            selected_group=lesson["group"],
         )
         await interaction.response.edit_message(
-            embed=em,
-            view=LearningHomeView(
-                self.user_id,
-                self.username,
-                progress,
-                selected_group=lesson["group"],
-            ),
+            embed=assessment_confidence_embed(session),
+            view=AssessmentConfidenceView(session),
         )
 
-    @discord.ui.button(label="A", style=discord.ButtonStyle.secondary)
-    async def answer_a(
-        self,
-        interaction: Interaction,
-        button: discord.ui.Button,
-    ):
-        await self._answer(interaction, 0)
-
-    @discord.ui.button(label="B", style=discord.ButtonStyle.secondary)
-    async def answer_b(
-        self,
-        interaction: Interaction,
-        button: discord.ui.Button,
-    ):
-        await self._answer(interaction, 1)
-
-    @discord.ui.button(label="C", style=discord.ButtonStyle.secondary)
-    async def answer_c(
-        self,
-        interaction: Interaction,
-        button: discord.ui.Button,
-    ):
-        await self._answer(interaction, 2)
-
-    @discord.ui.button(label="ดูคำศัพท์", style=discord.ButtonStyle.primary)
+    @discord.ui.button(label="View key terms", style=discord.ButtonStyle.primary)
     async def show_terms(
         self,
         interaction: Interaction,
@@ -7590,26 +7994,15 @@ class LessonQuizView(OwnedView):
             f"• **{term}:** {definition}"
             for term, definition in lesson_terms(lesson, self.language).items()
         )
-        await interaction.response.send_message(
-            content=terms,
-            ephemeral=True,
-        )
+        await interaction.response.send_message(content=terms, ephemeral=True)
 
-    @discord.ui.button(
-        label="Back to curriculum",
-        style=discord.ButtonStyle.secondary,
-        row=1,
-    )
+    @discord.ui.button(label="Back to curriculum", style=discord.ButtonStyle.secondary)
     async def back_to_curriculum(
         self,
         interaction: Interaction,
         button: discord.ui.Button,
     ):
-        progress = get_learning_progress(
-            self.user_id,
-            self.username,
-            store_path,
-        )
+        progress = get_learning_progress(self.user_id, self.username, store_path)
         selected_group = LESSONS[self.lesson_number - 1]["group"]
         await interaction.response.edit_message(
             embed=learning_path_embed(progress, selected_group),
@@ -7620,6 +8013,128 @@ class LessonQuizView(OwnedView):
                 selected_group=selected_group,
             ),
         )
+
+
+def capstone_intro_embed(progress: dict) -> Embed:
+    language = progress.get("language", "english")
+    is_thai = language == "thai"
+    record = normalize_assessment_record(progress.get("capstone_assessment", {}))
+    state = learning_state(record, bangkok_date_key()) if record["sessions"] else "available"
+    return Embed(
+        title="สถานการณ์สรุปท้ายหลักสูตร" if is_thai else "Curriculum capstone scenario",
+        description=(
+            "คำถามประยุกต์ 5 ข้อเชื่อมเป้าหมาย พอร์ต บริษัท กลโกง และกระบวนการตัดสินใจ คุณให้คะแนนความมั่นใจก่อนทุกข้อและสะท้อนสิ่งที่เปลี่ยนความคิดตอนจบ\n\n"
+            f"สถานะส่วนตัว: **{assessment_state_label(state, language)}** • เปิดทำได้ทุกเมื่อและทบทวนได้ไม่จำกัด"
+            if is_thai
+            else "Five applied questions connect goals, portfolios, companies, scams, and decision process. You rate confidence before every answer and reflect on what changed your mind at the end.\n\n"
+            f"Private state: **{assessment_state_label(state, language)}** • available at any time with unlimited review"
+        ),
+        color=discord.Color.dark_gold(),
+    )
+
+
+class CapstoneStartView(OwnedView):
+    def __init__(self, user_id: int, username: str, progress: dict):
+        language = progress.get("language", "english")
+        super().__init__(user_id, timeout=600, language=language, recovery_command="learn")
+        self.username = username
+        if language == "thai":
+            self.start_capstone.label = "เริ่มสถานการณ์ 5 ข้อ"
+            self.back_to_curriculum.label = "กลับหลักสูตร"
+
+    @discord.ui.button(label="Start 5-question capstone", style=discord.ButtonStyle.success)
+    async def start_capstone(self, interaction: Interaction, button: discord.ui.Button):
+        questions = localized_assessment_questions(CAPSTONE_QUESTIONS, self.language, 5)
+        session = AssessmentSession(
+            user_id=self.user_id,
+            username=self.username,
+            language=self.language,
+            questions=questions,
+            title="สถานการณ์สรุปท้ายหลักสูตร" if self.language == "thai" else "Curriculum capstone scenario",
+            selected_group=None,
+            capstone=True,
+        )
+        await interaction.response.edit_message(
+            embed=assessment_confidence_embed(session),
+            view=AssessmentConfidenceView(session),
+        )
+
+    @discord.ui.button(label="Back to curriculum", style=discord.ButtonStyle.secondary)
+    async def back_to_curriculum(self, interaction: Interaction, button: discord.ui.Button):
+        progress = get_learning_progress(self.user_id, self.username, store_path)
+        await interaction.response.edit_message(
+            embed=learning_path_embed(progress),
+            view=LearningHomeView(self.user_id, self.username, progress),
+        )
+
+
+def topics_to_review_embed(progress: dict) -> Embed:
+    language = progress.get("language", "english")
+    is_thai = language == "thai"
+    topics = list(progress.get("topics_to_review", []))
+    capstone_record = normalize_assessment_record(
+        progress.get("capstone_assessment", {})
+    )
+    capstone_state = (
+        learning_state(capstone_record, bangkok_date_key())
+        if capstone_record["sessions"]
+        else "available"
+    )
+    em = Embed(
+        title="หัวข้อที่ควรทบทวน (ส่วนตัว)" if is_thai else "Topics to review (private)",
+        description=(
+            "รายการนี้ใช้คำตอบและกำหนดทบทวนของคุณเท่านั้น ไม่ใช่การลงโทษหรือการจัดอันดับ"
+            if is_thai
+            else "This list uses only your answers and review dates. It is not a penalty or ranking."
+        ),
+        color=discord.Color.orange(),
+    )
+    if not topics and capstone_state != "needs_review":
+        em.add_field(
+            name="สถานะ" if is_thai else "Status",
+            value=(
+                "ยังไม่มีหัวข้อครบกำหนด คุณยังเปิดทบทวนบทใดก็ได้ทุกเมื่อ"
+                if is_thai
+                else "Nothing is currently due. You may still review any lesson at any time."
+            ),
+            inline=False,
+        )
+    for item in topics[:20]:
+        number = int(item["lesson_number"])
+        lesson = LESSONS[number - 1]
+        score = (
+            f"{item['best_correct']}/{item['best_total']}"
+            if item.get("best_total")
+            else "—"
+        )
+        em.add_field(
+            name=f"{number}. {lesson_text(lesson, 'title', language)}"[:256],
+            value=(
+                f"ผลดีที่สุด {score} • กำหนด {item.get('next_review_on') or 'ตอนนี้'} • เปิด `/learn` แล้วเลือกบทนี้"
+                if is_thai
+                else f"Best result {score} • due {item.get('next_review_on') or 'now'} • open `/learn` and select this lesson"
+            ),
+            inline=False,
+        )
+    if capstone_state == "needs_review":
+        score = (
+            f"{capstone_record['best_correct']}/{capstone_record['best_total']}"
+            if capstone_record["best_total"]
+            else "—"
+        )
+        em.add_field(
+            name="สถานการณ์สรุปท้ายหลักสูตร" if is_thai else "Curriculum capstone scenario",
+            value=(
+                f"ผลดีที่สุด {score} • กำหนด {capstone_record['next_review_on'] or 'ตอนนี้'} • เปิดจากปุ่มสถานการณ์สรุป"
+                if is_thai
+                else f"Best result {score} • due {capstone_record['next_review_on'] or 'now'} • open from the Capstone scenario button"
+            ),
+            inline=False,
+        )
+    em.set_footer(
+        text="แสดงสูงสุด 20 หัวข้อ • รายการนี้เห็นเฉพาะคุณ" if is_thai else "Up to 20 topics shown • only you can see this list"
+    )
+    return em
 
 
 class CurriculumGroupSelect(discord.ui.Select):
@@ -7702,14 +8217,10 @@ class LessonSelect(discord.ui.Select):
         self.selected_group = selected_group
         language = progress.get("language", "english")
         is_thai = language == "thai"
-        completed_lessons = {
-            int(number)
-            for number in progress.get("completed_lessons", [])
-            if str(number).isdigit() and 1 <= int(number) <= len(LESSONS)
-        }
         related_lessons = set(
             goal_related_lessons(progress.get("learning_goal", ""))
         )
+        assessment_states = progress.get("assessment_states", {})
         options = [
             discord.SelectOption(
                 label=(
@@ -7724,13 +8235,19 @@ class LessonSelect(discord.ui.Select):
                         if number in related_lessons
                         else ""
                     )
+                    + assessment_state_label(
+                        assessment_states.get(str(number), "available"),
+                        language,
+                    )
+                    + " • "
                     + lesson_text(LESSONS[number - 1], "objective", language)
                 )[:100],
                 emoji=(
-                    "✅"
-                    if number in completed_lessons
-                    else "🎯"
-                    if number in related_lessons
+                    "🔄" if assessment_states.get(str(number)) == "needs_review"
+                    else "✅" if assessment_states.get(str(number)) == "demonstrated"
+                    else "🧩" if assessment_states.get(str(number)) == "practiced"
+                    else "📖" if assessment_states.get(str(number)) == "introduced"
+                    else "🎯" if number in related_lessons
                     else "📘"
                 ),
             )
@@ -7908,12 +8425,16 @@ class LearningHomeView(OwnedView):
             self.daily_missions.label = "ภารกิจวันนี้"
             self.achievements.label = "เหรียญ"
             self.glossary_search.label = "คำศัพท์"
+            self.capstone.label = "สถานการณ์สรุป"
+            self.topics_to_review.label = "หัวข้อที่ควรทบทวน"
         else:
             self.continue_lesson_button.label = "Continue where I stopped"
             self.show_path.label = "View curriculum"
             self.daily_missions.label = "Today's missions"
             self.achievements.label = "Achievements"
             self.glossary_search.label = "Glossary"
+            self.capstone.label = "Capstone scenario"
+            self.topics_to_review.label = "Topics to review"
 
     @discord.ui.button(
         label="Continue where I stopped",
@@ -7978,6 +8499,27 @@ class LearningHomeView(OwnedView):
         )
 
     @discord.ui.button(
+        label="Capstone scenario",
+        style=discord.ButtonStyle.primary,
+        custom_id="learning-capstone",
+        row=3,
+    )
+    async def capstone(
+        self,
+        interaction: Interaction,
+        button: discord.ui.Button,
+    ):
+        progress = get_learning_progress(
+            self.user_id,
+            self.username,
+            store_path,
+        )
+        await interaction.response.edit_message(
+            embed=capstone_intro_embed(progress),
+            view=CapstoneStartView(self.user_id, self.username, progress),
+        )
+
+    @discord.ui.button(
         label="ภารกิจวันนี้",
         emoji="🎯",
         style=discord.ButtonStyle.secondary,
@@ -8035,6 +8577,27 @@ class LearningHomeView(OwnedView):
         button: discord.ui.Button,
     ):
         await interaction.response.send_modal(GlossarySearchModal())
+
+    @discord.ui.button(
+        label="Topics to review",
+        style=discord.ButtonStyle.secondary,
+        custom_id="learning-topics-review",
+        row=4,
+    )
+    async def topics_to_review(
+        self,
+        interaction: Interaction,
+        button: discord.ui.Button,
+    ):
+        progress = get_learning_progress(
+            self.user_id,
+            self.username,
+            store_path,
+        )
+        await interaction.response.send_message(
+            embed=topics_to_review_embed(progress),
+            ephemeral=True,
+        )
 
 
 class InvestView(ErrorHandledView):
@@ -10254,6 +10817,12 @@ async def profile(interaction: Interaction, user: discord.User | None = None):
     )
     _ = get_user_money(target.id, target.name, store_path)
     stats = get_user_stats(target.id, target.name, store_path)
+    learning_evidence = get_learning_progress(
+        target.id,
+        target.name,
+        store_path,
+    )
+    evidence_counts = learning_evidence.get("assessment_counts", {})
 
     money = int(stats.get("money", 0))
     rounds = int(stats.get("rounds", 0))
@@ -10310,6 +10879,7 @@ async def profile(interaction: Interaction, user: discord.User | None = None):
             f"กำไรรวมจากดีลบวก: **${gain:,}** | ขาดทุนรวมจากดีลลบ: **${loss:,}**",
             f"ผลลัพธ์สุทธิ (กำไรลบขาดทุน): **${net:,}** | อัตราชนะ **{winrate:.1f}%**",
             f"เส้นทางการเรียน: **{lesson_progress}/{len(LESSONS)} บท** | **{learning_xp} XP**",
+            f"หลักฐานการเรียน: เริ่มเรียน **{int(evidence_counts.get('introduced', 0))}** | ฝึกแล้ว **{int(evidence_counts.get('practiced', 0))}** | แสดงความเข้าใจ **{int(evidence_counts.get('demonstrated', 0))}** | ควรทบทวน **{int(evidence_counts.get('needs_review', 0))}**",
             f"ระดับประสบการณ์: **{experience_label}**",
             f"สถานการณ์จำลอง 5 วัน: **{rounds}** | คำถามจากคลังความรู้: **{rag_questions}**",
             f"ทำภารกิจครบ: **{mission_days} วัน** | เหรียญ: **{badge_progress['unlocked']}/{badge_progress['total']}**",
@@ -10323,6 +10893,7 @@ async def profile(interaction: Interaction, user: discord.User | None = None):
             f"Total from positive trades: **${gain:,}** | total from negative trades: **${loss:,}**",
             f"Net result (gains minus losses): **${net:,}** | win rate **{winrate:.1f}%**",
             f"Learning path: **{lesson_progress}/{len(LESSONS)} lessons** | **{learning_xp} XP**",
+            f"Learning evidence: Introduced **{int(evidence_counts.get('introduced', 0))}** | Practiced **{int(evidence_counts.get('practiced', 0))}** | Demonstrated **{int(evidence_counts.get('demonstrated', 0))}** | Needs review **{int(evidence_counts.get('needs_review', 0))}**",
             f"Experience level: **{experience_label}**",
             f"Five-day simulations: **{rounds}** | sourced knowledge questions: **{rag_questions}**",
             f"Mission days completed: **{mission_days}** | badges: **{badge_progress['unlocked']}/{badge_progress['total']}**",

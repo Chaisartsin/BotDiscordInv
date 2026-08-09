@@ -1,7 +1,7 @@
 # Technical Architecture and Operations
 
-Version: 0.36.0-beta
-Release: Expanded Core Curriculum
+Version: 0.37.0-beta
+Release: Evidence-Based Learning Assessment
 
 ## Module boundaries
 
@@ -23,6 +23,7 @@ focused modules:
 | `bot/Log_Storage.py` | Bounded JSONL rotation and storage-size reporting |
 | `bot/Config.py` | Side-effect-light startup configuration loading and validation |
 | `bot/Curriculum.py` | Bilingual 45-lesson catalog, group metadata, and selection helpers |
+| `bot/Learning_Assessment.py` | Question banks, capstone scenarios, evidence states, delayed review, and XP calculations |
 
 Modules do not import `bot/Main.py`. This one-way dependency keeps business
 services usable by integration tests without starting Discord or constructing an
@@ -97,11 +98,12 @@ py -3.13 -m unittest tests.test_user_journeys
 py -3.13 -m unittest tests.test_database_migrations
 py -3.13 -m unittest tests.test_release_stability
 py -3.13 -m unittest tests.test_curriculum
+py -3.13 -m unittest tests.test_learning_assessment
 py -3.13 tools/run_release_audit.py
 ```
 
 The journey suite uses a temporary real SQLite database and covers language,
-onboarding, optional goals, lesson and quiz progress, portfolio buy/sell, a seeded
-simulation, restart persistence, and catalog completeness. The migration suite
+onboarding, optional goals, multi-question assessment evidence, reflection-weighted XP,
+portfolio buy/sell, a seeded simulation, restart persistence, and catalog completeness. The migration suite
 covers a fresh store, an upgrade from schema version 1, user preservation, and
 idempotent repeated migration.

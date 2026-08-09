@@ -10,6 +10,10 @@ from .Learning_Recommendations import (
 )
 from .Progression import bangkok_date_key
 from .Localization import normalize_language
+from .Learning_Assessment import (
+    assessment_overview,
+    normalize_assessment_records,
+)
 
 
 def _safe_int(value: Any, default: int = 0) -> int:
@@ -48,6 +52,12 @@ def student_learning_metrics(
     today = date_key or bangkok_date_key()
     completed_lessons = completed_lesson_numbers(row, lesson_count)
     lesson_progress = len(completed_lessons)
+    assessment = assessment_overview(
+        normalize_assessment_records(row.get("lesson_assessments", {})),
+        completed_lessons,
+        lesson_count,
+        today,
+    )
     attempts = _safe_int(row.get("quiz_attempts"))
     mistakes_by_lesson = normalize_lesson_counts(
         row.get("lesson_mistakes", {})
@@ -90,6 +100,13 @@ def student_learning_metrics(
             if is_thai
             else f"Review lesson {last_mistake_lesson}"
         )
+    due_reviews = len(assessment["topics_to_review"])
+    if due_reviews:
+        support_reasons.append(
+            f"มี {due_reviews} หัวข้อครบกำหนดทบทวน"
+            if is_thai
+            else f"{due_reviews} topics are due for review"
+        )
     if attempts >= 3 and accuracy is not None and accuracy < 60:
         support_reasons.append(
             f"ความแม่นยำแบบทดสอบ {accuracy:.0f}%"
@@ -106,6 +123,12 @@ def student_learning_metrics(
             "ใช้ `/start` เพื่อจบบทแนะนำ"
             if is_thai
             else "Use `/start` to finish the tutorial"
+        )
+    elif due_reviews:
+        next_action = (
+            "เปิด `/learn` แล้วเลือก ‘หัวข้อที่ควรทบทวน’"
+            if is_thai
+            else "Open `/learn` and choose Topics to review"
         )
     elif last_mistake_lesson:
         next_action = (
@@ -152,6 +175,8 @@ def student_learning_metrics(
         "quiz_accuracy": accuracy,
         "lesson_mistakes": mistakes_by_lesson,
         "last_mistake_lesson": last_mistake_lesson,
+        "assessment_counts": assessment["counts"],
+        "topics_to_review_count": due_reviews,
         "simulation_rounds": _safe_int(row.get("rounds")),
         "rag_questions": _safe_int(row.get("rag_questions")),
         "mission_days_completed": _safe_int(
@@ -282,6 +307,18 @@ def build_learning_dashboard(
             item["mission_days_completed"] for item in students
         ),
         "learning_xp": sum(item["learning_xp"] for item in students),
+        "assessment_counts": {
+            state: sum(
+                item["assessment_counts"].get(state, 0)
+                for item in students
+            )
+            for state in (
+                "introduced",
+                "practiced",
+                "demonstrated",
+                "needs_review",
+            )
+        },
         "lesson_funnel": lesson_funnel,
         "review_topics": review_topics,
         "support_queue": support_queue,

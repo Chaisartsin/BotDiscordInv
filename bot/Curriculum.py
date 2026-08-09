@@ -98,6 +98,136 @@ def _lesson(
     options_th = list(wrong_th)
     options_en.insert(correct, correct_statement_en)
     options_th.insert(correct, correct_statement_th)
+    question_bank = (
+        {
+            "id": f"{slug}-concept",
+            "applied": False,
+            "english": {
+                "question": f"Which statement accurately summarizes {title_en.lower()}?",
+                "options": (
+                    concept_en,
+                    "Only the latest outcome matters; the original purpose can be ignored.",
+                    "Understanding this topic guarantees that an investment will be profitable.",
+                ),
+                "correct": 0,
+                "explanations": (
+                    f"Correct. {concept_en}",
+                    "This is incorrect because a recent outcome cannot replace the goal, evidence, and original decision context.",
+                    "This is incorrect because education improves a process but never removes uncertainty or guarantees profit.",
+                ),
+            },
+            "thai": {
+                "question": f"ข้อใดสรุปเรื่อง{title_th}ได้ถูกต้อง?",
+                "options": (
+                    concept_th,
+                    "ดูเฉพาะผลล่าสุดก็พอ และไม่ต้องสนใจจุดประสงค์เดิม",
+                    "เมื่อเข้าใจเรื่องนี้แล้ว การลงทุนจะมีกำไรแน่นอน",
+                ),
+                "correct": 0,
+                "explanations": (
+                    f"ถูกต้อง {concept_th}",
+                    "ยังไม่ถูก เพราะผลล่าสุดไม่สามารถแทนเป้าหมาย หลักฐาน และบริบทตอนตัดสินใจได้",
+                    "ยังไม่ถูก เพราะความรู้ช่วยให้กระบวนการดีขึ้น แต่ไม่ขจัดความไม่แน่นอนหรือรับประกันกำไร",
+                ),
+            },
+        },
+        {
+            "id": f"{slug}-decision",
+            "applied": True,
+            "english": {
+                "question": f"A beginner is making a decision involving {title_en.lower()}. What is the strongest next step?",
+                "options": (
+                    practice_en,
+                    "Act immediately because waiting means the opportunity is certainly lost.",
+                    "Copy the most profitable-looking person without checking whether their goal and risks differ.",
+                ),
+                "correct": 0,
+                "explanations": (
+                    f"Correct. {practice_en}",
+                    "Urgency is not evidence. A sound process leaves room to check the purpose, risks, and missing information.",
+                    "Another person's outcome does not establish that the same choice fits this learner's goal, horizon, or capacity.",
+                ),
+            },
+            "thai": {
+                "question": f"ผู้เริ่มต้นกำลังตัดสินใจเกี่ยวกับ{title_th} ขั้นตอนใดเหมาะสมที่สุด?",
+                "options": (
+                    practice_th,
+                    "ลงมือทันที เพราะการรอหมายถึงพลาดโอกาสแน่นอน",
+                    "ทำตามคนที่ดูมีกำไรมากที่สุดโดยไม่ตรวจว่าเป้าหมายและความเสี่ยงต่างกันหรือไม่",
+                ),
+                "correct": 0,
+                "explanations": (
+                    f"ถูกต้อง {practice_th}",
+                    "ความเร่งไม่ใช่หลักฐาน กระบวนการที่ดีต้องเหลือเวลาให้ตรวจเป้าหมาย ความเสี่ยง และข้อมูลที่ขาด",
+                    "ผลของคนอื่นไม่ได้พิสูจน์ว่าทางเลือกเดียวกันเหมาะกับเป้าหมาย กรอบเวลา หรือความสามารถรับความเสี่ยงของผู้เรียน",
+                ),
+            },
+        },
+        {
+            "id": f"{slug}-term",
+            "applied": False,
+            "english": {
+                "question": f"In this lesson, what does “{term_en}” mean?",
+                "options": (
+                    definition_en,
+                    "A promise that the investment cannot lose money.",
+                    "A label for whichever asset rose most recently.",
+                ),
+                "correct": 0,
+                "explanations": (
+                    f"Correct. {term_en} means: {definition_en}",
+                    "No key term in this curriculum promises safety or a guaranteed return.",
+                    "A recent price move does not define this term or establish future value.",
+                ),
+            },
+            "thai": {
+                "question": f"ในบทนี้ “{term_th}” หมายถึงอะไร?",
+                "options": (
+                    definition_th,
+                    "คำสัญญาว่าการลงทุนจะไม่ขาดทุน",
+                    "ชื่อเรียกสินทรัพย์ใดก็ตามที่เพิ่งขึ้นมากที่สุด",
+                ),
+                "correct": 0,
+                "explanations": (
+                    f"ถูกต้อง {term_th} หมายถึง: {definition_th}",
+                    "คำศัพท์สำคัญในหลักสูตรนี้ไม่มีคำใดรับประกันความปลอดภัยหรือผลตอบแทน",
+                    "การเปลี่ยนราคาล่าสุดไม่ได้กำหนดความหมายของคำนี้หรือพิสูจน์มูลค่าอนาคต",
+                ),
+            },
+        },
+        {
+            "id": f"{slug}-scenario",
+            "applied": True,
+            "english": {
+                "question": f"A fictional market event creates uncertainty around {title_en.lower()}. Which response best protects the quality of the decision?",
+                "options": (
+                    f"Pause and apply this check: {practice_en}",
+                    "Increase the position until a previous loss has been recovered.",
+                    "Treat a lucky gain as proof that no further review is needed.",
+                ),
+                "correct": 0,
+                "explanations": (
+                    f"Correct. The scenario should be handled through a repeatable check: {practice_en}",
+                    "Increasing exposure to recover a loss changes risk without improving the evidence.",
+                    "A lucky result does not prove that the process was sound or that the risk disappeared.",
+                ),
+            },
+            "thai": {
+                "question": f"เหตุการณ์ตลาดสมมติสร้างความไม่แน่นอนเกี่ยวกับ{title_th} การตอบสนองใดรักษาคุณภาพการตัดสินใจได้ดีที่สุด?",
+                "options": (
+                    f"หยุดและใช้จุดตรวจนี้: {practice_th}",
+                    "เพิ่มขนาดสถานะจนกว่าจะเอาขาดทุนครั้งก่อนคืนมาได้",
+                    "ถือว่ากำไรจากโชคพิสูจน์แล้วว่าไม่ต้องทบทวนอีก",
+                ),
+                "correct": 0,
+                "explanations": (
+                    f"ถูกต้อง ควรรับมือสถานการณ์ด้วยจุดตรวจที่ทำซ้ำได้: {practice_th}",
+                    "การเพิ่มความเสี่ยงเพื่อเอาขาดทุนคืนเปลี่ยนระดับความเสี่ยงโดยไม่ได้ทำให้หลักฐานดีขึ้น",
+                    "ผลกำไรจากโชคไม่ได้พิสูจน์ว่ากระบวนการดีหรือความเสี่ยงหายไป",
+                ),
+            },
+        },
+    )
     objective_en = f"Explain {title_en.lower()} and use it in a beginner investment decision."
     objective_th = f"อธิบายเรื่อง{title_th}และนำไปใช้กับการตัดสินใจลงทุนระดับเริ่มต้น"
     return {
@@ -127,6 +257,7 @@ def _lesson(
         "correct": correct,
         "explanation": f"ถูกต้อง — {practice_th}",
         "explanation_en": f"Correct — {practice_en}",
+        "question_bank": question_bank,
     }
 
 

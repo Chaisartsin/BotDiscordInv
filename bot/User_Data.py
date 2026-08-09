@@ -46,6 +46,14 @@ from .Learning_Recommendations import (
     normalize_completed_lessons,
     normalize_lesson_counts,
 )
+from .Learning_Assessment import (
+    apply_assessment_result,
+    assessment_overview,
+    mark_introduced,
+    normalize_assessment_record,
+    normalize_assessment_records,
+)
+from .Curriculum import LESSONS
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 DATA_DIR.mkdir(parents=True, exist_ok=True)
@@ -89,6 +97,8 @@ HEADER = [
     "lesson_attempts",
     "lesson_mistakes",
     "last_mistake_lesson",
+    "lesson_assessments",
+    "capstone_assessment",
     "practice_rounds",
     "rag_questions",
     "mission_date",
@@ -587,6 +597,12 @@ def _normalize_database_payload(data: dict) -> dict:
             "last_mistake_lesson",
             0,
         ),
+        "lesson_assessments": normalize_assessment_records(
+            data.get("lesson_assessments", {})
+        ),
+        "capstone_assessment": normalize_assessment_record(
+            data.get("capstone_assessment", {})
+        ),
         "practice_rounds": _int_value(data, "practice_rounds", 0),
         "rag_questions": _int_value(data, "rag_questions", 0),
         "mission_date": str(data.get("mission_date", "") or ""),
@@ -813,6 +829,8 @@ def _ensure_row(rows: dict[int, dict], user_id: int, username: str) -> dict:
             "lesson_attempts": {},
             "lesson_mistakes": {},
             "last_mistake_lesson": 0,
+            "lesson_assessments": {},
+            "capstone_assessment": {},
             "practice_rounds": 0,
             "rag_questions": 0,
             "mission_date": "",
@@ -906,6 +924,8 @@ def get_user_stats(user_id: int, username: str, _store_path: str) -> dict:
             "lesson_attempts": {},
             "lesson_mistakes": {},
             "last_mistake_lesson": 0,
+            "lesson_assessments": {},
+            "capstone_assessment": {},
             "practice_rounds": 0,
             "rag_questions": 0,
             "mission_date": "",
@@ -1066,6 +1086,8 @@ def set_student_learning_state(
     normalized_progress = max(0, min(goal, int(lesson_progress)))
     row["completed_lessons"] = list(range(1, normalized_progress + 1))
     row["lesson_progress"] = normalized_progress
+    row["lesson_assessments"] = {}
+    row["capstone_assessment"] = {}
     if int(row.get("last_learning_lesson", 0)) in row["completed_lessons"]:
         row["last_learning_lesson"] = 0
     row["learning_xp"] = max(0, min(10_000_000, int(learning_xp)))
@@ -1108,6 +1130,8 @@ def reset_student_learning(
             "lesson_attempts": {},
             "lesson_mistakes": {},
             "last_mistake_lesson": 0,
+            "lesson_assessments": {},
+            "capstone_assessment": {},
             "practice_rounds": 0,
             "rag_questions": 0,
             "mission_date": "",
@@ -1599,14 +1623,25 @@ def get_learning_progress(
     row = _ensure_row(rows, user_id, username)
     rows[user_id] = row
     _write_all(rows)
+    completed_lessons = normalize_completed_lessons(
+        row.get("completed_lessons", [])
+    )
+    lesson_assessments = normalize_assessment_records(
+        row.get("lesson_assessments", {})
+    )
+    today = bangkok_date_key()
+    assessment = assessment_overview(
+        lesson_assessments,
+        completed_lessons,
+        len(LESSONS),
+        today,
+    )
     return {
         "experience_level": row.get("experience_level", "beginner"),
         "language": row.get("language", "english"),
         "onboarding_complete": bool(int(row.get("onboarding_complete", 0))),
         "lesson_progress": int(row.get("lesson_progress", 0)),
-        "completed_lessons": normalize_completed_lessons(
-            row.get("completed_lessons", [])
-        ),
+        "completed_lessons": completed_lessons,
         "learning_goal": normalize_learning_goal(row.get("learning_goal", "")),
         "last_learning_lesson": int(row.get("last_learning_lesson", 0)),
         "learning_xp": int(row.get("learning_xp", 0)),
@@ -1620,6 +1655,13 @@ def get_learning_progress(
         "last_mistake_lesson": int(
             row.get("last_mistake_lesson", 0)
         ),
+        "lesson_assessments": lesson_assessments,
+        "capstone_assessment": normalize_assessment_record(
+            row.get("capstone_assessment", {})
+        ),
+        "assessment_states": assessment["states"],
+        "assessment_counts": assessment["counts"],
+        "topics_to_review": assessment["topics_to_review"],
         "practice_rounds": int(row.get("practice_rounds", 0)),
         "rag_questions": int(row.get("rag_questions", 0)),
         "mission_days_completed": int(row.get("mission_days_completed", 0)),
@@ -1688,13 +1730,13 @@ def complete_lesson(
     username: str,
     _store_path: str,
     lesson_number: int,
-    xp_reward: int = 100,
+    xp_reward: int = 0,
 ) -> bool:
     """
-    Complete any lesson the learner selected.
+    Legacy low-level completion helper for migrations and administrator tooling.
 
-    Returns True for a first completion. Replaying a lesson remains allowed and
-    never awards the same XP twice.
+    Interactive learning must use record_lesson_assessment so completion is based
+    on a full practice and reflection. This helper awards no XP by default.
     """
     rows = _read_all()
     row = _ensure_row(rows, user_id, username)
@@ -1732,9 +1774,123 @@ def record_lesson_open(
     rows = _read_all()
     row = _ensure_row(rows, user_id, username)
     row["last_learning_lesson"] = normalized
+    row["lesson_assessments"] = mark_introduced(
+        row.get("lesson_assessments", {}),
+        normalized,
+        bangkok_date_key(),
+    )
     rows[user_id] = row
     _write_all(rows)
     return normalized
+
+
+@_serialized_store_operation
+def record_lesson_assessment(
+    user_id: int,
+    username: str,
+    _store_path: str,
+    lesson_number: int,
+    answers: list[dict],
+    reflection: str,
+) -> dict:
+    """Persist one completed lesson practice without penalizing later reviews."""
+    if not 3 <= len(answers) <= 5:
+        raise ValueError("A lesson assessment requires three to five answers")
+    if len(str(reflection or "").strip()) < 15:
+        raise ValueError("A lesson assessment requires a meaningful reflection")
+    lesson_number = int(lesson_number)
+    if not 1 <= lesson_number <= len(LESSONS):
+        raise ValueError("Invalid lesson number")
+    rows = _read_all()
+    row = _ensure_row(rows, user_id, username)
+    records = normalize_assessment_records(row.get("lesson_assessments", {}))
+    key = str(lesson_number)
+    completed_lessons = set(
+        normalize_completed_lessons(row.get("completed_lessons", []))
+    )
+    starting_record = records.get(key, {})
+    if lesson_number in completed_lessons and not starting_record:
+        starting_record = {
+            "introduced_at": "",
+            "practiced_at": "",
+            "sessions": 1,
+        }
+    record, result = apply_assessment_result(
+        starting_record,
+        answers,
+        reflection,
+        bangkok_date_key(),
+    )
+    records[key] = record
+    first_completion = lesson_number not in completed_lessons
+    completed_lessons.add(lesson_number)
+    row["lesson_assessments"] = records
+    row["completed_lessons"] = sorted(completed_lessons)
+    row["lesson_progress"] = len(completed_lessons)
+    row["learning_xp"] = int(row.get("learning_xp", 0)) + int(result["xp_awarded"])
+    if int(row.get("last_learning_lesson", 0)) == lesson_number:
+        row["last_learning_lesson"] = 0
+    rows[user_id] = row
+    _write_all(rows)
+    return {
+        **result,
+        "lesson_number": lesson_number,
+        "first_completion": first_completion,
+        "learning_xp": int(row["learning_xp"]),
+        "state": (
+            "needs_review"
+            if result["needs_review"]
+            else "demonstrated"
+            if result["demonstrated"]
+            else "practiced"
+        ),
+    }
+
+
+@_serialized_store_operation
+def record_capstone_assessment(
+    user_id: int,
+    username: str,
+    _store_path: str,
+    answers: list[dict],
+    reflection: str,
+) -> dict:
+    """Persist a private capstone attempt; retries never remove XP or evidence."""
+    if len(answers) != 5:
+        raise ValueError("The capstone requires five answers")
+    if len(str(reflection or "").strip()) < 15:
+        raise ValueError("The capstone requires a meaningful reflection")
+    rows = _read_all()
+    row = _ensure_row(rows, user_id, username)
+    record, result = apply_assessment_result(
+        row.get("capstone_assessment", {}),
+        answers,
+        reflection,
+        bangkok_date_key(),
+    )
+    capstone_bonus = 100 if result["demonstrated"] and not normalize_assessment_record(
+        row.get("capstone_assessment", {})
+    )["demonstrated_at"] else 0
+    row["capstone_assessment"] = record
+    row["learning_xp"] = (
+        int(row.get("learning_xp", 0))
+        + int(result["xp_awarded"])
+        + capstone_bonus
+    )
+    rows[user_id] = row
+    _write_all(rows)
+    return {
+        **result,
+        "capstone_bonus": capstone_bonus,
+        "learning_xp": int(row["learning_xp"]),
+        "state": (
+            "needs_review"
+            if result["needs_review"]
+            else "demonstrated"
+            if result["demonstrated"]
+            else "practiced"
+        ),
+    }
 
 
 @_serialized_store_operation

@@ -1,7 +1,7 @@
 """Curated beginner curriculum used by the Discord learning flow.
 
 The lesson text is intentionally short enough for Discord embeds. Every lesson
-has one objective, a compact explanation, a glossary, and one knowledge check.
+has one objective, a compact explanation, a glossary, and a randomized question bank.
 """
 
 from .Curriculum import (
