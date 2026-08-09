@@ -9,8 +9,14 @@ from types import SimpleNamespace
 
 from bot.Commands import enforce_onboarding_gate
 from bot.Config import load_startup_config
-from bot.Invest_Logic import generate_scenario
+from bot.Invest_Logic import Scenario, generate_scenario, simulate_outcome
+from bot.Learning_Content import (
+    TUTORIAL_CHECKPOINTS,
+    TUTORIAL_PAGES,
+    TUTORIAL_PAGES_EN,
+)
 from bot.Log_Storage import rotate_file_if_needed
+from bot.Paper_Portfolio import PortfolioError, sell_asset
 
 
 class OnboardingGateTests(unittest.IsolatedAsyncioTestCase):
@@ -78,6 +84,57 @@ class DegradedModeTests(unittest.TestCase):
         )
         self.assertEqual(scenario.generation_status, "service_unavailable")
         self.assertTrue(scenario.summary)
+
+
+class BeginnerTutorialTests(unittest.TestCase):
+    def test_both_languages_have_nine_tutorial_stages(self):
+        self.assertEqual(len(TUTORIAL_PAGES_EN), 9)
+        self.assertEqual(len(TUTORIAL_PAGES), 9)
+
+    def test_checkpoint_has_three_retryable_questions_per_language(self):
+        for language in ("english", "thai"):
+            questions = TUTORIAL_CHECKPOINTS[language]
+            self.assertEqual(len(questions), 3)
+            for question in questions:
+                self.assertEqual(len(question["options"]), 3)
+                self.assertIn(question["correct"], (0, 1, 2))
+                self.assertTrue(question["explanation"])
+
+    def test_generated_beginner_scenarios_never_require_short_selling(self):
+        for seed in range(20):
+            scenario = generate_scenario(
+                None,
+                "Example Company",
+                "Technology",
+                10_000,
+                model_id="unavailable",
+                language="english",
+                scenario_seed=seed,
+            )
+            self.assertIn(scenario.correct_action, {"Buy", "Hold"})
+
+    def test_short_selling_is_rejected_by_the_beginner_engine(self):
+        scenario = Scenario(
+            name="Example Company",
+            sector="Technology",
+            difficulty=1,
+            stars="★☆☆☆☆",
+            tone="mixed",
+            summary="A fictional scenario.",
+            correct_action="Hold",
+            scenario_seed=13,
+        )
+        with self.assertRaises(ValueError):
+            simulate_outcome(
+                "Sell",
+                scenario,
+                10_000,
+                requested_amount=1_000,
+            )
+
+    def test_portfolio_sale_requires_an_owned_position(self):
+        with self.assertRaises(PortfolioError):
+            sell_asset({}, 10_000, "SIMVALUE", 100)
 
 
 class LogStorageTests(unittest.TestCase):

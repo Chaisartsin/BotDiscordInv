@@ -1,7 +1,7 @@
 # Invest Learning Bot — Roadmap to v1.0
 
 Last updated: 2026-08-09  
-Current construction release: 0.34.0-beta — Release Stability & Recovery
+Current construction release: 0.35.0-beta — Beginner Understanding Tutorial
 
 ## Product Goal
 
@@ -49,7 +49,7 @@ identify correctness or reliability problems before adding more complexity.
 - [x] Add an optional first-simulation survey
 - [x] Add safe interaction-error IDs that users can include in feedback
 - [x] Run ten automated beginner personas: five English and five Thai
-- [x] Cover private/public, visual/text-only, simple/standard, and Buy/Sell/Hold paths
+- [x] Cover private/public, visual/text-only, simple/standard, and the historical Buy/Sell/Hold paths (short-selling path superseded in v0.35.0-beta)
 - [x] Exercise start, lesson, RAG research, simulation, fractional buy, and time skip
 - [x] Record automated findings and prioritize the next work
 - [x] Fix the transient Windows CSV replacement lock discovered by the persona run
@@ -295,13 +295,20 @@ The suites were added but not executed during construction at the project owner'
 - [x] Allow `/help`, `/about`, and `/settings` before Student-role enrollment
 - [x] Keep learning, portfolio trading, and simulation behind tutorial completion
 - [x] Add bounded operational logs and graceful AI-degraded operation
+- [x] Rebuild onboarding as nine bilingual understanding stages
+- [x] Add guided misinformation practice and a retry-friendly three-question checkpoint
+- [x] Persist onboarding only after demonstrated checkpoint understanding
+- [x] Replace scenario short selling with Stay in Cash and Need More Information
+- [x] Reject short selling in the beginner engine and keep portfolio sales ownership-only
+- [x] Add tutorial contract documentation and owner-run regression definitions
 - [ ] Run the owner-led Priority 12 release checklist
-- [ ] Restart the bot with v0.34.0-beta
+- [ ] Run the owner-led Priority 13 tutorial and scenario checks
+- [ ] Restart the bot with v0.35.0-beta
 
 ## Next Construction Slice
 
-Priority 12 implementation is complete and awaiting the owner-run static, journey,
-migration, English/Thai Discord-client, degraded-AI, and rollback checks documented in
-`RELEASE_CHECKLIST.md`. The classroom/cohort work from the interrupted Priority 10 pass
-remains removed, so Phase 7 remains open. Options, leverage, margin, and cryptocurrency
-mechanics remain deliberately postponed until the basic learning system has been validated.
+Priority 13 implementation is complete and awaiting the owner-run static, journey,
+migration, bilingual tutorial/checkpoint, Discord-client, degraded-AI, and rollback checks
+documented in `RELEASE_CHECKLIST.md` and `BEGINNER_TUTORIAL.md`. The classroom/cohort work
+from the interrupted Priority 10 pass remains removed, so Phase 7 remains open. Options,
+short selling, leverage, margin, and cryptocurrency mechanics remain deliberately postponed.

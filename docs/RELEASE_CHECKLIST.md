@@ -40,14 +40,24 @@ Using a Discord account without the Student role:
 
 ## 4. Complete the English learner journey
 
-- [ ] Finish `/start` and confirm role enrollment and tutorial completion are shown separately.
+- [ ] Open all nine `/start` stages and confirm Back, Next, and progress indicators remain accurate.
+- [ ] Confirm Invest now in guided practice explains the problem privately and allows an immediate retry.
+- [ ] Confirm Stay in Cash and Need More Information both explain the process and unlock Next.
+- [ ] Answer each checkpoint question incorrectly once; confirm there is no penalty or permanent lock.
+- [ ] Confirm tutorial completion remains false before the third correct checkpoint answer.
+- [ ] Confirm completion persists immediately after all three correct answers, including after controls expire.
+- [ ] Confirm the final page opens free choice without assigning a mandatory lesson.
+- [ ] Run `/start` again and review the complete tutorial without losing progress.
+- [ ] Confirm role enrollment and tutorial completion are shown separately.
 - [ ] Open `/help`, every category, command guide, feedback modal, and confirmation.
 - [ ] Open `/about` and every information view.
 - [ ] Change every `/settings` preference and verify export/delete confirmations on disposable data.
 - [ ] Open `/learn`, select every lesson, answer wrong and correct, change/remove a goal, and continue where stopped.
 - [ ] Open `/research`, ask a supported/unsupported/adversarial question, rate the answer, and open fictional news.
 - [ ] Open `/portfolio`, every market page, buy/sell modal, journal/reflection, analysis, stress test, time skip, and statement.
-- [ ] Open `/simulate`, submit invalid/valid amounts, read news, analyze it, and complete Buy/Sell/Hold paths.
+- [ ] Open `/simulate`, submit invalid/valid position sizes, request more information, analyze fictional news, and complete Buy/Stay-in-Cash paths.
+- [ ] Confirm no beginner scenario offers or accepts short selling.
+- [ ] Confirm portfolio Sell rejects an unowned asset and accepts only an existing holding.
 - [ ] Open `/profile`, each ranking, visibility setting, and page control.
 - [ ] Open `/dashboard` as unauthorized, Discord-role admin only, and file-authorized admin; exercise every confirmation on disposable data.
 - [ ] Let at least one view expire and confirm its recovery message names the correct command.

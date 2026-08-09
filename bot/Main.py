@@ -95,6 +95,7 @@ from .Learning_Content import (
     GLOSSARY,
     TUTORIAL_PAGES,
     TUTORIAL_PAGES_EN,
+    TUTORIAL_CHECKPOINTS,
     LEARNING_GOALS,
     goal_related_lessons,
     learning_goal_label,
@@ -186,8 +187,8 @@ BOT_ADMIN_FILE = PROJECT_ROOT / "config" / "BOT_ADMINS.txt"
 
 # ------------------- bot identity -------------------
 BOT_NAME = "Invest Learning Bot"
-BOT_VERSION = "0.34.0-beta"
-BOT_RELEASE_NAME = "Release Stability & Recovery"
+BOT_VERSION = "0.35.0-beta"
+BOT_RELEASE_NAME = "Beginner Understanding Tutorial"
 QUANTITY_DISPLAY_EPSILON = 1e-8
 BOT_ADMIN_ROLE_NAME = "Invest Bot Admin"
 STUDENT_ROLE_NAME = "Invest Student"
@@ -236,7 +237,7 @@ COMMAND_ENGLISH_COPY = {
     "start": ("Join as an Invest Student", "Receive the Student role and complete the five-step beginner tutorial."),
     "learn": ("Open lessons and progress", "Choose any lesson, optionally mark a learning purpose, resume an unfinished lesson, or open ℹ️ Info for a private guide."),
     "portfolio": ("Manage a simulated portfolio", "Trade fractional units, review risk, fast-forward time, or open ℹ️ Info for P&L details."),
-    "simulate": ("Run a five-day scenario", "Practice Buy, Sell, or Hold and use ℹ️ Info to understand exposure and outcomes."),
+    "simulate": ("Run a five-day scenario", "Practice Buy, Stay in Cash, or Need More Information and use ℹ️ Info to understand exposure and outcomes."),
     "research": ("Open the Research Center", "Ask versioned, reviewed questions, inspect source status, privately rate answers, or open clearly separated fictional AI practice news."),
     "dashboard": ("Administer students and data", "File-authorized admins can manage student data, inspect RAG weak areas and unanswered categories, validate citations, and review safety guidance."),
     "profile": ("View learning progress", "Review lessons, reflections, risk planning, diversification, participation, and the learning-first leaderboard. Simulated net worth is an optional entertainment view."),
@@ -247,7 +248,7 @@ COMMAND_ENGLISH_COPY["portfolio"] = (
 )
 COMMAND_ENGLISH_COPY["simulate"] = (
     "Run a five-day decision scenario",
-    "Practice Buy, Sell, or Hold with market, sector, and company events; an optional seed gives every learner the same exercise.",
+    "Practice Buy, Stay in Cash, or Need More Information with market, sector, and company events; an optional seed gives every learner the same exercise.",
 )
 
 # ------------------- discord -------------------
@@ -1428,8 +1429,8 @@ COMPLEX_COMMAND_GUIDES = {
             "fields": (
                 (
                     "Your three choices",
-                    "**Buy** creates temporary long exposure, **Sell** creates temporary short exposure, "
-                    "and **Hold** stays in cash. None of these creates a saved portfolio holding.",
+                    "**Buy** creates temporary long exposure, **Stay in Cash** takes no market position, "
+                    "and **Need More Information** opens fictional evidence before deciding. None of these creates a saved portfolio holding.",
                 ),
                 (
                     "Amount and result",
@@ -1456,7 +1457,7 @@ COMPLEX_COMMAND_GUIDES = {
             "fields": (
                 (
                     "สามตัวเลือก",
-                    "**Buy** คือสถานะ Long ชั่วคราว **Sell** คือสถานะ Short ชั่วคราว และ **Hold** คือถือเงินสด ตัวเลือกเหล่านี้ไม่สร้างสินทรัพย์ในพอร์ต",
+                    "**Buy** คือสถานะ Long ชั่วคราว **พักเงินสด** คือไม่เปิดสถานะตลาด และ **ขอข้อมูลเพิ่ม** เปิดหลักฐานสมมติก่อนตัดสินใจ ตัวเลือกเหล่านี้ไม่สร้างสินทรัพย์ในพอร์ต",
                 ),
                 (
                     "จำนวนเงินและผลลัพธ์",
@@ -2898,7 +2899,7 @@ def bot_introduction_embed(
             value=(
                 "• Complete a guided tutorial and beginner lessons\n"
                 "• Practice five-day scenarios with the companies in the simulated market\n"
-                "• Choose Buy, Sell, or Hold and inspect daily returns\n"
+                "• Choose Buy, Stay in Cash, or Need More Information and inspect daily returns\n"
                 "• Build a persistent simulated portfolio with fractional units\n"
                 "• Fast-forward from one day to one year and inspect income, benchmark, inflation, and risk\n"
                 "• Record trade reasons and risk plans\n"
@@ -2965,7 +2966,7 @@ def bot_introduction_embed(
         value=(
             "• เรียนบทแนะนำและหลักสูตรแบบทีละขั้น\n"
             "• เล่นสถานการณ์ 5 วันกับบริษัทเดียวกับที่อยู่ในตลาดจำลอง\n"
-            "• เลือก Buy, Sell หรือ Hold แล้วดูผลตอบแทนรายวัน\n"
+            "• เลือก Buy, พักเงินสด หรือขอข้อมูลเพิ่ม แล้วดูผลตอบแทนรายวัน\n"
             "• ทำภารกิจรายวัน สะสม XP และปลดล็อกเหรียญ\n"
             "• ถามเรื่องลงทุน รวมถึง SET และ ก.ล.ต. จากคลังความรู้พร้อมแหล่งอ้างอิง\n"
             "• สร้างพอร์ตสินทรัพย์จำลองที่เก็บสถานะต่อเนื่อง\n"
@@ -2988,7 +2989,7 @@ def bot_introduction_embed(
             "3. ใช้ `/learn` เพื่อดูเส้นทางการเรียน\n"
             "4. เปิด `/learn` แล้วกด **ภารกิจวันนี้** เพื่อดูเป้าหมายฝึก\n"
             "5. ใช้ `/simulate` เพื่อเปิดสถานการณ์จำลอง 5 วันโดยตรง\n"
-            "6. กำหนดจำนวนเงินจำลอง แล้วเลือก Buy, Sell หรือ Hold"
+            "6. กำหนดขนาดสถานะ แล้วเลือก Buy พักเงินสด หรือขอข้อมูลเพิ่ม"
         ),
         inline=False,
     )
@@ -4090,7 +4091,7 @@ class TradeReflectionModal(ErrorHandledModal):
 
 class InvestAmountModal(ErrorHandledModal, title="สถานการณ์จำลองห้าวัน"):
     amount = discord.ui.TextInput(
-        label="จำนวนเงินจำลองที่จะใช้",
+        label="ขนาดสถานะจำลอง",
         placeholder="เช่น 1000",
         required=True,
         max_length=12,
@@ -4107,7 +4108,7 @@ class InvestAmountModal(ErrorHandledModal, title="สถานการณ์จ
         self.language = "thai" if language == "thai" else "english"
         if self.language == "english":
             self.title = "Five-day simulation"
-            self.amount._underlying.label = "Simulated amount to use"
+            self.amount._underlying.label = "Simulated position size"
             self.amount.placeholder = "For example: 1000"
             self.scenario_seed._underlying.label = "Class scenario seed (optional)"
             self.scenario_seed.placeholder = "For example: class-a-week-1 or 4821"
@@ -6450,23 +6451,43 @@ class PortfolioMarketView(OwnedView):
 class PortfolioTradeActionSelect(discord.ui.Select):
     """Choose a trade direction before opening its tailored questions."""
 
-    def __init__(self):
+    def __init__(self, can_sell: bool, language: str = "english"):
+        is_thai = language == "thai"
         options = [
             discord.SelectOption(
-                label="ซื้อสินทรัพย์",
+                label="ซื้อสินทรัพย์" if is_thai else "Buy an asset",
                 value="buy",
                 emoji="➕",
-                description="ถามจำนวนเงิน เหตุผลซื้อ และแผนความเสี่ยง",
-            ),
-            discord.SelectOption(
-                label="ขายสินทรัพย์",
-                value="sell",
-                emoji="➖",
-                description="ถามมูลค่าที่ขายและเหตุผลที่ขายตอนนี้",
+                description=(
+                    "ถามจำนวนเงิน เหตุผลซื้อ และแผนความเสี่ยง"
+                    if is_thai
+                    else "Enter an amount, reason, and risk plan"
+                ),
             ),
         ]
+        if can_sell:
+            options.append(
+                discord.SelectOption(
+                    label="ขายสินทรัพย์ที่ถืออยู่" if is_thai else "Sell an owned asset",
+                    value="sell",
+                    emoji="➖",
+                    description=(
+                        "ใช้ได้เฉพาะสินทรัพย์ที่มีอยู่ในพอร์ต"
+                        if is_thai
+                        else "Available only for a current portfolio holding"
+                    ),
+                )
+            )
         super().__init__(
-            placeholder="เลือกว่าจะซื้อหรือขาย",
+            placeholder=(
+                "เลือกซื้อหรือขายสินทรัพย์ที่ถืออยู่"
+                if is_thai and can_sell
+                else "เลือกซื้อสินทรัพย์"
+                if is_thai
+                else "Choose Buy or sell an owned asset"
+                if can_sell
+                else "Choose Buy; no positions are available to sell"
+            ),
             min_values=1,
             max_values=1,
             options=options,
@@ -6487,14 +6508,17 @@ class PortfolioTradeView(OwnedView):
     """Focused adaptive Buy/Sell selector."""
 
     def __init__(self, user_id: int, username: str):
+        language = stored_user_language(user_id, username)
         super().__init__(
             user_id,
             timeout=840,
-            language=stored_user_language(user_id, username),
+            language=language,
             recovery_command="portfolio",
         )
         self.username = username
-        self.add_item(PortfolioTradeActionSelect())
+        state = PORTFOLIO_INTERACTIONS.state(user_id, username)
+        can_sell = bool(state.get("holdings"))
+        self.add_item(PortfolioTradeActionSelect(can_sell, language))
 
     @discord.ui.button(
         label="กลับ Portfolio Center",
@@ -7018,6 +7042,42 @@ class ExperienceLevelView(OwnedView):
         await self._choose(interaction, "experienced")
 
 
+class TutorialPracticeButton(discord.ui.Button):
+    """One guided tutorial decision; this never changes simulated money."""
+
+    def __init__(self, action: str, label: str, style: discord.ButtonStyle):
+        super().__init__(
+            label=label,
+            style=style,
+            custom_id=f"tutorial-practice-{action}",
+            row=1,
+        )
+        self.action = action
+
+    async def callback(self, interaction: Interaction):
+        view = self.view
+        if isinstance(view, TutorialView):
+            await view.handle_practice(interaction, self.action)
+
+
+class TutorialCheckpointButton(discord.ui.Button):
+    """Answer one retry-friendly checkpoint question."""
+
+    def __init__(self, answer_index: int):
+        super().__init__(
+            label=("A", "B", "C")[answer_index],
+            style=discord.ButtonStyle.primary,
+            custom_id=f"tutorial-checkpoint-{answer_index}",
+            row=1,
+        )
+        self.answer_index = answer_index
+
+    async def callback(self, interaction: Interaction):
+        view = self.view
+        if isinstance(view, TutorialView):
+            await view.handle_checkpoint_answer(interaction, self.answer_index)
+
+
 class TutorialView(OwnedView):
     def __init__(
         self,
@@ -7036,6 +7096,36 @@ class TutorialView(OwnedView):
         self.username = username
         self.experience_level = experience_level
         self.language = language
+        existing_progress = get_learning_progress(user_id, username, store_path)
+        self.practice_complete = bool(existing_progress.get("onboarding_complete"))
+        self.practice_feedback = ""
+        self.checkpoint_index = 0
+        self.checkpoint_passed = bool(existing_progress.get("onboarding_complete"))
+        practice_labels = (
+            ("ลงทุนตอนนี้", "พักเงินสด", "ขอข้อมูลเพิ่ม")
+            if self.language == "thai"
+            else ("Invest now", "Stay in cash", "Need more information")
+        )
+        self.practice_buttons = [
+            TutorialPracticeButton(
+                "invest_now",
+                practice_labels[0],
+                discord.ButtonStyle.danger,
+            ),
+            TutorialPracticeButton(
+                "stay_in_cash",
+                practice_labels[1],
+                discord.ButtonStyle.secondary,
+            ),
+            TutorialPracticeButton(
+                "need_more_information",
+                practice_labels[2],
+                discord.ButtonStyle.success,
+            ),
+        ]
+        self.checkpoint_buttons = [
+            TutorialCheckpointButton(index) for index in range(3)
+        ]
         if self.language == "english":
             self.back_button.label = "Back"
             self.next_button.label = "Next"
@@ -7044,20 +7134,132 @@ class TutorialView(OwnedView):
         self._sync_buttons()
 
     def _sync_buttons(self):
+        page_count = len(TUTORIAL_PAGES_EN if self.language == "english" else TUTORIAL_PAGES)
         self.back_button.disabled = self.page_index == 0
-        self.next_button.disabled = self.page_index >= len(TUTORIAL_PAGES) - 1
-        self.finish_button.disabled = self.page_index != len(TUTORIAL_PAGES) - 1
+        self.next_button.disabled = self.page_index >= page_count - 1
+        if self.page_index == 5 and not self.practice_complete:
+            self.next_button.disabled = True
+        if self.page_index == 7 and not self.checkpoint_passed:
+            self.next_button.disabled = True
+        self.finish_button.disabled = not (
+            self.page_index == page_count - 1 and self.checkpoint_passed
+        )
+
+        contextual = self.practice_buttons + self.checkpoint_buttons
+        for item in contextual:
+            if item in self.children:
+                self.remove_item(item)
+        if self.page_index == 5:
+            for item in self.practice_buttons:
+                self.add_item(item)
+        elif self.page_index == 7 and not self.checkpoint_passed:
+            for item in self.checkpoint_buttons:
+                self.add_item(item)
+
+    def _current_embed(self) -> Embed:
+        em = tutorial_embed(
+            self.page_index,
+            self.experience_level,
+            self.language,
+        )
+        if self.page_index == 5 and self.practice_feedback:
+            em.add_field(
+                name="ผลการฝึก" if self.language == "thai" else "Practice feedback",
+                value=self.practice_feedback,
+                inline=False,
+            )
+        if self.page_index == 7:
+            checkpoints = TUTORIAL_CHECKPOINTS[self.language]
+            if self.checkpoint_passed:
+                em.add_field(
+                    name="ผ่านจุดตรวจแล้ว" if self.language == "thai" else "Checkpoint complete",
+                    value=(
+                        "คุณตอบครบทั้ง 3 ข้อแล้ว กด ถัดไป เพื่อเลือกกิจกรรมด้วยตัวเอง"
+                        if self.language == "thai"
+                        else "You completed all three questions. Select Next to choose your own activity."
+                    ),
+                    inline=False,
+                )
+            else:
+                item = checkpoints[self.checkpoint_index]
+                options = "\n".join(
+                    f"**{label}.** {option}"
+                    for label, option in zip(("A", "B", "C"), item["options"])
+                )
+                em.add_field(
+                    name=(
+                        f"คำถาม {self.checkpoint_index + 1}/3: {item['question']}"
+                        if self.language == "thai"
+                        else f"Question {self.checkpoint_index + 1}/3: {item['question']}"
+                    ),
+                    value=options,
+                    inline=False,
+                )
+        return em
 
     async def _show_page(self, interaction: Interaction):
         self._sync_buttons()
         await interaction.response.edit_message(
-            embed=tutorial_embed(
-                self.page_index,
-                self.experience_level,
-                self.language,
-            ),
+            embed=self._current_embed(),
             view=self,
         )
+
+    async def handle_practice(self, interaction: Interaction, action: str):
+        if self.page_index != 5:
+            return
+        if action == "invest_now":
+            await interaction.response.send_message(
+                content=(
+                    "โพสต์นี้ไม่มีแหล่งที่มาและใช้คำรับประกัน ลองพักเงินสดหรือขอข้อมูลเพิ่มก่อน การตอบใหม่ไม่มีโทษ"
+                    if self.language == "thai"
+                    else "The post is unsourced and uses a guarantee. Try staying in cash or requesting more information first; retrying has no penalty."
+                ),
+                ephemeral=True,
+            )
+            return
+        self.practice_complete = True
+        self.practice_feedback = (
+            (
+                "การพักเงินสดเป็นการตัดสินใจที่ถูกต้องได้เมื่อหลักฐานยังไม่พอ คุณหลีกเลี่ยงการลงมือเพราะแรงกดดัน และยังกลับมาประเมินใหม่ได้"
+                if action == "stay_in_cash"
+                else "การขอข้อมูลเพิ่มช่วยตรวจแหล่งข่าว พื้นฐานบริษัท ค่าธรรมเนียม และความเสี่ยงก่อนเปิดรับผลลัพธ์"
+            )
+            if self.language == "thai"
+            else (
+                "Staying in cash can be a sound decision when evidence is insufficient. You avoid acting under pressure and can reassess later."
+                if action == "stay_in_cash"
+                else "Requesting more information lets you check the source, company fundamentals, fees, and risks before taking exposure."
+            )
+        )
+        await self._show_page(interaction)
+
+    async def handle_checkpoint_answer(
+        self,
+        interaction: Interaction,
+        answer_index: int,
+    ):
+        if self.page_index != 7 or self.checkpoint_passed:
+            return
+        checkpoints = TUTORIAL_CHECKPOINTS[self.language]
+        item = checkpoints[self.checkpoint_index]
+        if answer_index != int(item["correct"]):
+            await interaction.response.send_message(
+                content=(
+                    f"ยังไม่ถูก แต่ไม่มีโทษ ลองใหม่ได้ทันที\n\nคำอธิบาย: {item['explanation']}"
+                    if self.language == "thai"
+                    else f"Not quite, but there is no penalty. Try again now.\n\nExplanation: {item['explanation']}"
+                ),
+                ephemeral=True,
+            )
+            return
+        self.checkpoint_index += 1
+        if self.checkpoint_index >= len(checkpoints):
+            self.checkpoint_passed = True
+            # Persist immediately after demonstrated understanding so an
+            # expired Discord view never forces the learner to repeat the
+            # checkpoint. The final page remains available as orientation.
+            complete_onboarding(self.user_id, self.username, store_path)
+        await self._show_page(interaction)
 
     @discord.ui.button(label="ย้อนกลับ", style=discord.ButtonStyle.secondary)
     async def back_button(
@@ -7074,7 +7276,12 @@ class TutorialView(OwnedView):
         interaction: Interaction,
         button: discord.ui.Button,
     ):
-        self.page_index = min(len(TUTORIAL_PAGES) - 1, self.page_index + 1)
+        if self.page_index == 5 and not self.practice_complete:
+            return
+        if self.page_index == 7 and not self.checkpoint_passed:
+            return
+        page_count = len(TUTORIAL_PAGES_EN if self.language == "english" else TUTORIAL_PAGES)
+        self.page_index = min(page_count - 1, self.page_index + 1)
         await self._show_page(interaction)
 
     @discord.ui.button(
@@ -7087,6 +7294,16 @@ class TutorialView(OwnedView):
         interaction: Interaction,
         button: discord.ui.Button,
     ):
+        if not self.checkpoint_passed:
+            await interaction.response.send_message(
+                content=(
+                    "กรุณาตอบจุดตรวจสั้น ๆ ให้ครบก่อน ไม่มีโทษสำหรับการลองใหม่"
+                    if self.language == "thai"
+                    else "Complete the short checkpoint first. Retrying has no penalty."
+                ),
+                ephemeral=True,
+            )
+            return
         complete_onboarding(self.user_id, self.username, store_path)
         progress = get_learning_progress(
             self.user_id,
@@ -7612,6 +7829,10 @@ class InvestView(ErrorHandledView):
         self.text_only = bool(text_only)
         self.private = bool(private)
         self.language = language
+        if self.language == "thai":
+            self.buy.label = "ซื้อ"
+            self.stay_in_cash.label = "พักเงินสด"
+            self.need_more_information.label = "ขอข้อมูลเพิ่ม"
         self.add_item(
             ComplexCommandInfoButton("simulate", user_id, row=1)
         )
@@ -7899,8 +8120,7 @@ class InvestView(ErrorHandledView):
         gross_pnl_str = f"{gross_sign}${abs(gross_pnl):,.2f}"
         position_labels = {
             "Long": "Long (Buy)",
-            "Short": "Short (Sell)",
-            "Cash": "Cash (Hold)",
+            "Cash": "Cash (Stay in Cash)",
         }
         position_label = position_labels.get(
             meta.get("position_side", ""),
@@ -7940,8 +8160,15 @@ class InvestView(ErrorHandledView):
         if self.clamped_note:
             desc.append(self.clamped_note)
 
+        display_choice = (
+            "พักเงินสด"
+            if self.language == "thai" and choice == "Hold"
+            else "Stay in Cash"
+            if choice == "Hold"
+            else choice
+        )
         embed = Embed(
-            title=f"📊 ผลจำลอง 5 วัน: {choice}",
+            title=f"📊 ผลจำลอง 5 วัน: {display_choice}",
             description="\n\n".join(desc),
             color=(
                 discord.Color.green()
@@ -8049,7 +8276,9 @@ class InvestView(ErrorHandledView):
         embed.set_footer(
             text=(
                 "บริษัท เหตุการณ์ ราคา และต้นทุนทั้งหมดเป็นการจำลองเพื่อการศึกษา "
-                "• Sell จำลองสถานะ Short"
+                "• การขายทำได้ในพอร์ตเมื่อถือสินทรัพย์นั้นอยู่เท่านั้น"
+                if self.language == "thai"
+                else "Companies, events, prices, and costs are educational simulations • Selling is available in the portfolio only for assets already owned"
             )
         )
 
@@ -8149,8 +8378,8 @@ class InvestView(ErrorHandledView):
 
         rec_hint = {
             "bullish": "แนวโน้มข่าวเอียงเชิงบวก: ฝึกพิจารณา Buy หรือรอจังหวะย่อที่ยืนยันด้วยปริมาณ",
-            "bearish": "แนวโน้มข่าวเอียงเชิงลบ: ฝึกพิจารณา Sell/หลีกเลี่ยง จนกว่าจะมีสัญญาณกลับตัวชัด",
-            "mixed": "แนวโน้มผสม: ฝึก Hold/ลดขนาดสถานะ รอสัญญาณชัดขึ้น",
+            "bearish": "แนวโน้มข่าวเอียงเชิงลบ: ฝึกพักเงินสดหรือขอข้อมูลเพิ่มจนกว่าจะมีหลักฐานชัดขึ้น",
+            "mixed": "แนวโน้มผสม: ฝึกพักเงินสด ลดขนาดสถานะ หรือขอข้อมูลเพิ่ม",
         }.get(bias, "แนวโน้มไม่ชัด: ฝึกรอการยืนยันจากราคา/ปริมาณเพิ่มเติม")
 
         sections = [
@@ -8207,36 +8436,35 @@ class InvestView(ErrorHandledView):
             )
         await self._handle_choice(interaction, "Buy")
 
-    @discord.ui.button(label="Sell", style=discord.ButtonStyle.primary)
-    async def sell(self, interaction: Interaction, button: discord.ui.Button):
-        if not interaction.response.is_done():
-            await interaction.response.defer(
-                ephemeral=self.private,
-                thinking=False,
-            )
-        await self._handle_choice(interaction, "Sell")
-
-    @discord.ui.button(label="Hold", style=discord.ButtonStyle.secondary)
-    async def hold(self, interaction: Interaction, button: discord.ui.Button):
-        if not interaction.response.is_done():
-            await interaction.response.defer(
-                ephemeral=self.private,
-                thinking=False,
-            )
-        await self._handle_choice(interaction, "Hold")
-
     @discord.ui.button(
-        label="Read News",
+        label="Need More Information",
         style=discord.ButtonStyle.success,
         custom_id="read_news",
     )
-    async def news(self, interaction: Interaction, button: discord.ui.Button):
+    async def need_more_information(
+        self,
+        interaction: Interaction,
+        button: discord.ui.Button,
+    ):
         if not interaction.response.is_done():
             await interaction.response.defer(
                 ephemeral=self.private,
                 thinking=False,
             )
         await self._handle_choice(interaction, "Read News")
+
+    @discord.ui.button(label="Stay in Cash", style=discord.ButtonStyle.secondary)
+    async def stay_in_cash(
+        self,
+        interaction: Interaction,
+        button: discord.ui.Button,
+    ):
+        if not interaction.response.is_done():
+            await interaction.response.defer(
+                ephemeral=self.private,
+                thinking=False,
+            )
+        await self._handle_choice(interaction, "Hold")
 
 
 class NewsAnalysisView(ErrorHandledView):
@@ -8545,14 +8773,14 @@ async def start_learning(interaction: Interaction):
                 f"{role_status}\nคำสั่งช่วยเหลือ ข้อมูลบอต และการตั้งค่าใช้ได้แล้ว ส่วนบทเรียน พอร์ต และแบบจำลองจะเปิดหลังจบบทแนะนำ\n\n"
                 f"{status}\n\n"
                 f"ยอดเงินจำลองของคุณคือ **${money:,}** โดยบัญชีใหม่เริ่มที่ **$10,000** "
-                "และไม่มีเงินจริงเกี่ยวข้อง บทแนะนำมี 5 ขั้นและใช้เวลาเพียงไม่กี่นาที"
+                "และไม่มีเงินจริงเกี่ยวข้อง บทแนะนำมี 9 ช่วง พร้อมแบบฝึกและจุดตรวจสั้น ๆ ที่ลองใหม่ได้"
             )
             if is_thai
             else (
                 f"{role_status}\nHelp, bot information, and settings are available now. Lessons, portfolio tools, and simulations unlock after the tutorial.\n\n"
                 f"{status}\n\nYour simulated cash is **${money:,}**. New accounts begin "
-                "with **$10,000**, and no real money is involved. The tutorial has five "
-                "short steps."
+                "with **$10,000**, and no real money is involved. The tutorial has nine "
+                "short stages, guided practice, and a retry-friendly checkpoint."
             )
         ),
         color=discord.Color.blurple(),
@@ -8577,13 +8805,13 @@ async def start_learning(interaction: Interaction):
         value=(
             (
                 "• **มือใหม่:** ยังไม่รู้คำศัพท์พื้นฐาน\n"
-                "• **เคยลองมาบ้าง:** เข้าใจ Buy/Sell/Hold\n"
+                "• **เคยลองมาบ้าง:** เข้าใจ Buy การพักเงินสด และการขายสินทรัพย์ที่ถืออยู่\n"
                 "• **มีประสบการณ์:** ต้องการทบทวนเส้นทางอย่างรวดเร็ว"
             )
             if is_thai
             else (
                 "• **Beginner:** New to basic terms\n"
-                "• **Some experience:** Understands Buy/Sell/Hold\n"
+                "• **Some experience:** Understands buying, staying in cash, and selling owned assets\n"
                 "• **Experienced:** Wants a quick refresher"
             )
         ),
@@ -9012,11 +9240,29 @@ async def paper_sell(
         )
         return
 
+    normalized_symbol = str(symbol or "").strip().upper()
+    portfolio_state = PORTFOLIO_INTERACTIONS.state(
+        interaction.user.id,
+        interaction.user.name,
+    )
+    held_position = portfolio_state.get("holdings", {}).get(normalized_symbol)
+    if not held_position or float(held_position.get("quantity", 0.0)) <= 0:
+        await safe_followup(
+            interaction,
+            content=(
+                f"คุณขาย **{normalized_symbol or 'สินทรัพย์นี้'}** ไม่ได้ เพราะยังไม่ได้ถืออยู่ในพอร์ตจำลอง การขายเปิดให้เฉพาะสินทรัพย์ที่ถืออยู่เท่านั้น"
+                if language == "thai"
+                else f"You cannot sell **{normalized_symbol or 'this asset'}** because it is not currently owned in your simulated portfolio. Selling is available only for an existing holding."
+            ),
+            ephemeral=True,
+        )
+        return
+
     try:
         receipt = PORTFOLIO_INTERACTIONS.sell(
             interaction.user.id,
             interaction.user.name,
-            symbol,
+            normalized_symbol,
             amount,
             reason,
         )
@@ -9076,11 +9322,11 @@ async def invest(
             description=(
                 (
                     "ก่อนเข้าสถานการณ์เต็มรูปแบบ โปรดจบบทแนะนำสั้น ๆ เพื่อเรียนรู้ "
-                    "Buy/Sell/Hold การอ่านข้อมูล และการควบคุมความเสี่ยง"
+                    "การซื้อ การพักเงินสด การขอข้อมูลเพิ่ม และการควบคุมความเสี่ยง"
                 )
                 if is_thai
                 else (
-                    "Finish the short tutorial to learn Buy/Sell/Hold, reading evidence, "
+                    "Finish the tutorial to learn Buy, staying in cash, requesting evidence, "
                     "and controlling risk before entering a full scenario."
                 )
             ),
@@ -9158,7 +9404,16 @@ async def invest(
     )
     em.add_field(name="ยอดเงิน" if is_thai else "Cash", value=f"${money:,}", inline=True)
     em.add_field(name="เพดานลงทุน" if is_thai else "Position limit", value=f"${cap:,}", inline=True)
-    em.add_field(name="ลงทุนรอบนี้" if is_thai else "This position", value=f"${invest_amount:,}", inline=True)
+    em.add_field(name="ขนาดสถานะ" if is_thai else "Position size", value=f"${invest_amount:,}", inline=True)
+    em.add_field(
+        name="ขนาดสถานะ ≠ ผลขาดทุน" if is_thai else "Position size ≠ possible loss",
+        value=(
+            "ขนาดสถานะคือมูลค่าที่เปิดรับ ไม่ใช่จำนวนที่ต้องขาดทุนแน่นอน ผลขาดทุนขึ้นกับเส้นทางราคา ต้นทุน และแผนความเสี่ยง"
+            if is_thai
+            else "Position size is the amount exposed, not a guaranteed loss amount. Possible loss depends on the price path, costs, and risk plan."
+        ),
+        inline=False,
+    )
     em.add_field(
         name="กรอบเวลาจำลอง" if is_thai else "Simulation period",
         value="5 วันตลาด" if is_thai else "5 market days",

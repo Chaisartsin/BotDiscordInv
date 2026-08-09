@@ -16,6 +16,8 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 MAIN_PATH = PROJECT_ROOT / "bot" / "Main.py"
 COMMANDS_PATH = PROJECT_ROOT / "bot" / "Commands.py"
 SIMULATION_PATH = PROJECT_ROOT / "bot" / "Simulation_Interactions.py"
+INVEST_LOGIC_PATH = PROJECT_ROOT / "bot" / "Invest_Logic.py"
+LEARNING_CONTENT_PATH = PROJECT_ROOT / "bot" / "Learning_Content.py"
 
 EXPECTED_COMMANDS = {
     "about",
@@ -123,6 +125,8 @@ def main() -> int:
         filename=str(COMMANDS_PATH),
     )
     simulation_source = SIMULATION_PATH.read_text(encoding="utf-8")
+    invest_logic_source = INVEST_LOGIC_PATH.read_text(encoding="utf-8")
+    learning_content_source = LEARNING_CONTENT_PATH.read_text(encoding="utf-8")
 
     findings: list[str] = []
     commands = _slash_commands(main_tree)
@@ -149,12 +153,21 @@ def main() -> int:
         "tutorial lesson gate": 'if not progress["onboarding_complete"]',
         "prepared simulation position limit": "cap = prepared.position_limit",
         "AI startup degradation": 'STRUCTURED_LOGGER.exception("ai_startup_degraded"',
+        "guided tutorial practice": "handle_practice",
+        "tutorial checkpoint": "handle_checkpoint_answer",
+        "checkpoint completion persistence": "complete_onboarding(self.user_id, self.username, store_path)",
     }
     for label, marker in required_source_contracts.items():
         if marker not in main_source:
             findings.append(f"ERROR missing {label} contract.")
     if "position_limit=cap" not in simulation_source:
         findings.append("ERROR prepared simulation does not expose its position limit.")
+    if "TUTORIAL_CHECKPOINTS" not in learning_content_source:
+        findings.append("ERROR tutorial checkpoint content is missing.")
+    if 'choice_upper not in {"BUY", "HOLD"}' not in invest_logic_source:
+        findings.append("ERROR beginner engine does not reject short-selling actions.")
+    if 'label="Sell"' in main_source:
+        findings.append("ERROR a beginner scenario Sell button is still registered.")
 
     components, component_findings = _component_inventory(main_tree)
     findings.extend(component_findings)
@@ -176,7 +189,7 @@ def main() -> int:
         print("  No static release-contract errors found.")
 
     print("Manual Discord checks still required")
-    print("  Follow docs/RELEASE_CHECKLIST.md in English and Thai.")
+    print("  Follow docs/RELEASE_CHECKLIST.md and docs/BEGINNER_TUTORIAL.md in English and Thai.")
     print("  Static analysis cannot prove that Discord accepted or rendered an interaction.")
     return 1 if any(item.startswith("ERROR") for item in findings) else 0
 

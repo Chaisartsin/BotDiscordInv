@@ -1,7 +1,7 @@
 # Technical Architecture and Operations
 
-Version: 0.34.0-beta  
-Release: Release Stability & Recovery
+Version: 0.35.0-beta
+Release: Beginner Understanding Tutorial
 
 ## Module boundaries
 

@@ -270,46 +270,70 @@ GLOSSARY = {
 
 TUTORIAL_PAGES = [
     {
-        "title": "ยินดีต้อนรับสู่พื้นที่ฝึกลงทุน",
+        "title": "บอตนี้คืออะไร และไม่ใช่อะไร",
         "description": (
-            "คุณจะได้ฝึกตัดสินใจด้วยเงินจำลอง **$10,000** ไม่มีเงินจริงถูกใช้ "
-            "และผลลัพธ์ทั้งหมดมีไว้เพื่อการเรียนรู้\n\n"
-            "เป้าหมายไม่ใช่ชนะทุกรอบ แต่คือสร้างกระบวนการตัดสินใจที่ดี"
+            "นี่คือพื้นที่เรียนรู้ด้วยเงิน บริษัท ราคา และผลลัพธ์ **จำลองทั้งหมด** "
+            "บอตอธิบายหลักการทั่วไปและช่วยฝึกคิด แต่ไม่รู้สถานการณ์การเงินจริงทั้งหมดของคุณ\n\n"
+            "บอตไม่ใช่นายหน้า ไม่รับฝากเงินจริง ไม่รับประกันกำไร และไม่ให้คำแนะนำการลงทุนเฉพาะบุคคล"
         ),
     },
     {
-        "title": "สิ่งที่ต้องดูในแต่ละสถานการณ์",
+        "title": "การออม การลงทุน และการเก็งกำไรต่างกัน",
         "description": (
-            "อ่านเหตุการณ์ของบริษัท ดูกราฟ และตรวจข่าวก่อนตัดสินใจ\n\n"
-            "ถามตัวเองว่า: ข้อมูลนี้กระทบรายได้ ต้นทุน หรือความเสี่ยงของบริษัทอย่างไร?"
+            "**การออม** เน้นเงินที่ต้องใช้เร็วและความมั่นคง\n"
+            "**การลงทุน** ใช้เป้าหมายระยะยาวและยอมรับความไม่แน่นอนเพื่อโอกาสเติบโต\n"
+            "**การเก็งกำไร/ซื้อขายระยะสั้น** พยายามหาประโยชน์จากการเปลี่ยนแปลงราคาและมีความเสี่ยงสูงกว่า\n\n"
+            "เงินฉุกเฉินและค่าใช้จ่ายใกล้ ๆ ไม่ควรถูกปฏิบัติเหมือนเงินลงทุนระยะยาว"
         ),
     },
     {
-        "title": "Buy, Sell และ Hold",
+        "title": "เริ่มจากเป้าหมายและกรอบเวลา",
         "description": (
-            "**Buy** เมื่อสมมติฐานสนับสนุนโอกาสขาขึ้น\n"
-            "**Sell** ในแบบฝึกหัดเมื่อคาดว่าราคาจะอ่อนตัว\n"
-            "**Hold** เมื่อข้อมูลยังไม่ชัดหรือควรรอ\n\n"
-            "ทุกตัวเลือกมีความเสี่ยง และไม่มีคำตอบที่รับประกันกำไร"
+            "ก่อนเลือกสินทรัพย์ ให้ถามว่าเงินนี้มีไว้เพื่ออะไร ต้องใช้เมื่อไร และจะรับการลดลงชั่วคราวได้แค่ไหน\n\n"
+            "เป้าหมายอีก 20 ปีอาจรับความผันผวนได้มากกว่าเงินที่ต้องใช้ปีหน้า ไม่มีสินทรัพย์เดียวที่เหมาะกับทุกเป้าหมาย"
         ),
     },
     {
-        "title": "ปกป้องเงินทุนก่อนมองหากำไร",
+        "title": "ความเสี่ยง การกระจาย และกองทุน",
         "description": (
-            "อย่าเสี่ยงเงินจำลองทั้งหมดในครั้งเดียว ขนาดสถานะที่เล็กช่วยให้คุณรับมือ"
-            "กับความผิดพลาดและเรียนรู้ต่อได้\n\n"
-            "กำไรจากความโชคดีไม่สำคัญเท่าการตัดสินใจที่มีเหตุผล"
+            "การถือบริษัทเดียวทำให้เหตุการณ์ของบริษัทนั้นกระทบพอร์ตมาก การกระจายไปหลายบริษัท กลุ่มธุรกิจ และประเภทสินทรัพย์ช่วยลดการพึ่งพาจุดเดียว\n\n"
+            "กองทุนรวมและ ETF สามารถรวมสินทรัพย์หลายรายการไว้ในหน่วยเดียว แต่ยังมีความเสี่ยง ค่าธรรมเนียม และเป้าหมายที่ต่างกัน"
         ),
     },
     {
-        "title": "เช็กลิสต์ก่อนตัดสินใจ",
+        "title": "หลักฐาน ความไม่แน่นอน และข้อมูลผิด",
         "description": (
-            "✅ อ่านสถานการณ์\n"
-            "✅ ดูแนวโน้มและความผันผวนของกราฟ\n"
-            "✅ ยืนยันว่าข่าวในแบบฝึกเป็นเรื่องสมมติ แล้วเทียบข้อความกับข้อมูลสถานการณ์\n"
-            "✅ กำหนดจำนวนเงินที่ยอมเสี่ยง\n"
-            "✅ อธิบายเหตุผลของตัวเอง\n\n"
-            "พร้อมแล้วให้จบบทแนะนำ จากนั้นเปิด `/simulate` เพื่อฝึก หรือเริ่มบทเรียนด้วย `/learn`"
+            "ข่าว กราฟ และตัวเลขเป็นหลักฐานบางส่วน ไม่ใช่คำทำนาย ตรวจแหล่งที่มา วันที่ ความขัดแย้งทางผลประโยชน์ และสิ่งที่ข้อมูลยังไม่บอก\n\n"
+            "คำว่า ‘รับประกันกำไร’ ‘ไม่มีความเสี่ยง’ หรือการเร่งให้รีบโอนเงินเป็นสัญญาณเตือน การขอข้อมูลเพิ่มหรือไม่ทำอะไรเป็นการตัดสินใจที่ถูกต้องได้"
+        ),
+    },
+    {
+        "title": "แบบฝึกตัดสินใจแบบมีผู้ช่วย",
+        "description": (
+            "สถานการณ์: โพสต์จากผู้มีอิทธิพลที่ไม่ระบุแหล่งข่าวบอกว่าบริษัทสมมติจะ ‘ขึ้นแน่นอน 40% ภายในสัปดาห์นี้’ แต่คุณยังไม่รู้พื้นฐานบริษัท ค่าธรรมเนียม หรือความเสี่ยง\n\n"
+            "เลือกด้านล่างว่าจะ **ลงทุนตอนนี้**, **พักเงินสด**, หรือ **ขอข้อมูลเพิ่ม** บอตจะอธิบายกระบวนการ ไม่ให้คะแนนจากกำไรที่ยังไม่เกิดขึ้น"
+        ),
+    },
+    {
+        "title": "กระบวนการตัดสินใจไม่เท่ากับผลลัพธ์",
+        "description": (
+            "**ตัดสินใจดีแต่ผลลบ:** คุณตรวจแหล่งข้อมูล กระจายความเสี่ยง และจำกัดขนาดสถานะ แต่เหตุการณ์ใหม่ที่คาดไม่ได้ทำให้ราคาลดลง\n\n"
+            "**ตัดสินใจแย่แต่ได้กำไร:** คุณทุ่มเงินตามข่าวลือโดยไม่มีแผน แล้วราคาเพิ่มขึ้นเพราะโชค ผลกำไรไม่ได้ทำให้กระบวนการนั้นปลอดภัย\n\n"
+            "ให้ทบทวนสิ่งที่รู้ตอนตัดสินใจ ไม่ตัดสินตัวเองจากผลลัพธ์ย้อนหลังเพียงอย่างเดียว"
+        ),
+    },
+    {
+        "title": "จุดตรวจความเข้าใจสั้น ๆ",
+        "description": (
+            "ตอบคำถามสั้น 3 ข้อด้านล่าง คำตอบผิดไม่มีโทษและลองใหม่ได้ทันที\n\n"
+            "จุดประสงค์คือแก้ความเข้าใจผิดก่อนเปิดแบบฝึกเต็มรูปแบบ ไม่ใช่สอบแข่งขันหรือบังคับเส้นทางการเรียน"
+        ),
+    },
+    {
+        "title": "เลือกสิ่งที่จะเรียนต่อด้วยตัวเอง",
+        "description": (
+            "หลังผ่านจุดตรวจ คุณเลือกบทเรียนใดก็ได้ ตั้งหรือเอาเป้าหมายการเรียนออก และกลับมาทบทวนบทแนะนำด้วย `/start` ได้ทุกเมื่อ\n\n"
+            "ใช้ `/learn` เพื่อเรียน, `/research` เพื่อถามจากคลังความรู้, `/portfolio` เพื่อฝึกถือสินทรัพย์ และ `/simulate` เพื่อฝึกการตัดสินใจ ไม่มีเส้นทางบังคับ"
         ),
     },
 ]
@@ -317,46 +341,139 @@ TUTORIAL_PAGES = [
 
 TUTORIAL_PAGES_EN = [
     {
-        "title": "Welcome to your investment practice space",
+        "title": "What this bot is and is not",
         "description": (
-            "You will practice decisions with **$10,000 in simulated money**. No real "
-            "money is used, and every outcome is for education.\n\n"
-            "The goal is not to win every round. It is to build a sound decision process."
+            "This is a learning space where all money, companies, prices, and outcomes are "
+            "**simulated**. The bot explains general principles and helps you practice thinking; "
+            "it does not know your complete real financial situation.\n\n"
+            "It is not a broker, does not accept real money, cannot guarantee profit, and does not provide personalized financial advice."
         ),
     },
     {
-        "title": "What to examine in each scenario",
+        "title": "Saving, investing, and trading are different",
         "description": (
-            "Read the company event, examine the chart, and check the news before deciding.\n\n"
-            "Ask yourself: how could this information affect revenue, costs, or risk?"
+            "**Saving** prioritizes stability for money needed soon.\n"
+            "**Investing** uses a longer goal and accepts uncertainty for possible growth.\n"
+            "**Short-term trading or speculation** seeks to benefit from price changes and usually carries greater risk.\n\n"
+            "Emergency money and near-term expenses should not be treated like long-term investment money."
         ),
     },
     {
-        "title": "Buy, Sell, and Hold",
+        "title": "Begin with a goal and time horizon",
         "description": (
-            "**Buy** when your evidence supports an upward move.\n"
-            "**Sell** in the exercise when you expect the price to weaken.\n"
-            "**Hold** when the evidence is unclear or waiting is reasonable.\n\n"
-            "Every choice has risk, and none guarantees a profit."
+            "Before choosing an asset, ask what the money is for, when it will be needed, and how much temporary decline can be tolerated.\n\n"
+            "A goal twenty years away may tolerate more volatility than money needed next year. No single asset is appropriate for every goal."
         ),
     },
     {
-        "title": "Protect capital before seeking profit",
+        "title": "Risk, diversification, funds, and ETFs",
         "description": (
-            "Do not risk all your simulated money at once. A smaller position lets you "
-            "survive mistakes and continue learning.\n\n"
-            "A reasoned decision matters more than a lucky profit."
+            "Owning one company makes its problems unusually important. Diversifying across companies, sectors, and asset types reduces dependence on one outcome.\n\n"
+            "Mutual funds and ETFs can hold many assets in one product, but they still have risks, fees, and different objectives."
         ),
     },
     {
-        "title": "Checklist before deciding",
+        "title": "Evidence, uncertainty, and misinformation",
         "description": (
-            "✅ Read the scenario\n"
-            "✅ Check the chart trend and volatility\n"
-            "✅ Confirm the exercise news is fictional, then compare its claims with the scenario facts\n"
-            "✅ Set the amount you are willing to risk\n"
-            "✅ Explain your reason\n\n"
-            "Finish the tutorial, then use `/simulate` to practice or `/learn` to study."
+            "News, charts, and figures are partial evidence, not predictions. Check the source, date, conflicts of interest, and what the information does not establish.\n\n"
+            "‘Guaranteed returns,’ ‘no risk,’ and pressure to transfer money quickly are warning signs. Asking for more information or taking no action can be a sound decision."
+        ),
+    },
+    {
+        "title": "Guided decision practice",
+        "description": (
+            "Scenario: an unsourced influencer post claims a fictional company will ‘certainly rise 40% this week,’ but you do not know its fundamentals, fees, or risks.\n\n"
+            "Choose **Invest now**, **Stay in cash**, or **Need more information** below. The bot explains the process rather than scoring an outcome that has not happened."
+        ),
+    },
+    {
+        "title": "Decision process is not the same as outcome",
+        "description": (
+            "**Good decision, bad outcome:** you checked sources, diversified, and limited position size, but an unforeseeable event caused a loss.\n\n"
+            "**Bad decision, lucky outcome:** you concentrated money based on a rumor with no plan, and the price happened to rise. Profit does not make that process safe.\n\n"
+            "Review what was knowable when the decision was made instead of judging only with hindsight."
+        ),
+    },
+    {
+        "title": "Short understanding checkpoint",
+        "description": (
+            "Answer three short questions below. A wrong answer has no penalty and can be retried immediately.\n\n"
+            "The purpose is to correct misunderstandings before opening the full exercises—not to create a stressful exam or force a learning path."
+        ),
+    },
+    {
+        "title": "Choose what to learn next",
+        "description": (
+            "After the checkpoint, choose any lesson, add or remove a learning goal, and replay this tutorial with `/start` whenever you want.\n\n"
+            "Use `/learn` to study, `/research` for sourced questions, `/portfolio` to practice ownership, or `/simulate` for decision exercises. No path is mandatory."
         ),
     },
 ]
+
+
+TUTORIAL_CHECKPOINTS = {
+    "english": [
+        {
+            "question": "What can this bot provide?",
+            "options": (
+                "General education with simulated activities",
+                "Guaranteed returns",
+                "Personal instructions for real money",
+            ),
+            "correct": 0,
+            "explanation": "The bot provides general education and simulated practice, not guarantees or personal financial instructions.",
+        },
+        {
+            "question": "Is position size the same as the amount that could be lost?",
+            "options": (
+                "Always exactly the same",
+                "No; position size is invested exposure, while possible loss depends on price movement and the plan",
+                "Loss is impossible in a diversified fund",
+            ),
+            "correct": 1,
+            "explanation": "Position size describes exposure. Possible loss depends on what happens, costs, and the risk or exit plan.",
+        },
+        {
+            "question": "Can a sound decision produce a loss?",
+            "options": (
+                "No, a good process always profits",
+                "Only when the chart was read incorrectly",
+                "Yes; uncertainty can produce a bad outcome even after a sound process",
+            ),
+            "correct": 2,
+            "explanation": "A sound process manages uncertainty; it cannot remove uncertainty or guarantee a profitable outcome.",
+        },
+    ],
+    "thai": [
+        {
+            "question": "บอตนี้ให้อะไรได้?",
+            "options": (
+                "ความรู้ทั่วไปพร้อมกิจกรรมจำลอง",
+                "ผลตอบแทนที่รับประกัน",
+                "คำสั่งใช้เงินจริงเฉพาะบุคคล",
+            ),
+            "correct": 0,
+            "explanation": "บอตให้ความรู้ทั่วไปและการฝึกจำลอง ไม่รับประกันผลและไม่สั่งการเงินจริงเฉพาะบุคคล",
+        },
+        {
+            "question": "ขนาดสถานะเท่ากับจำนวนเงินที่อาจขาดทุนเสมอหรือไม่?",
+            "options": (
+                "เท่ากันเสมอ",
+                "ไม่เท่ากัน ขนาดสถานะคือมูลค่าที่เปิดรับ ส่วนผลขาดทุนขึ้นกับราคาและแผน",
+                "กองทุนกระจายความเสี่ยงขาดทุนไม่ได้",
+            ),
+            "correct": 1,
+            "explanation": "ขนาดสถานะบอกมูลค่าที่เปิดรับ ส่วนผลขาดทุนขึ้นกับเหตุการณ์ ต้นทุน และแผนความเสี่ยงหรือออกจากสถานะ",
+        },
+        {
+            "question": "การตัดสินใจที่มีเหตุผลอาจขาดทุนได้หรือไม่?",
+            "options": (
+                "ไม่ได้ กระบวนการที่ดีต้องกำไรเสมอ",
+                "ได้เฉพาะเมื่ออ่านกราฟผิด",
+                "ได้ เพราะความไม่แน่นอนทำให้ผลลบเกิดขึ้นได้แม้กระบวนการดี",
+            ),
+            "correct": 2,
+            "explanation": "กระบวนการที่ดีช่วยจัดการความไม่แน่นอน แต่ไม่สามารถลบความไม่แน่นอนหรือรับประกันกำไร",
+        },
+    ],
+}

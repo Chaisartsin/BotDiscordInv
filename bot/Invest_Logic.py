@@ -21,7 +21,7 @@ class Scenario:
     stars: str            # "★☆☆☆☆"
     tone: str             # bullish/bearish/mixed
     summary: str
-    correct_action: str   # Buy/Sell/Hold
+    correct_action: str   # Buy/Hold (Hold means staying in simulated cash)
     lesson: str | None = None # Curriculum lesson tag
     business: str | None = None
     market_condition: str | None = None
@@ -156,16 +156,10 @@ def generate_scenario(
                 f"a {condition_label} condition. Company and market effects can point in "
                 "different directions, and related sectors can move together without moving identically."
             )
-        actions = (
-            ["Buy", "Hold", "Sell"]
-            if tone == "bullish"
-            else ["Sell", "Hold", "Buy"]
-            if tone == "bearish"
-            else ["Hold", "Buy", "Sell"]
-        )
+        actions = ["Buy", "Hold"] if tone == "bullish" else ["Hold", "Buy"]
         correct_action = seeded_rng.choices(
             actions,
-            weights=[0.60, 0.30, 0.10] if tone != "mixed" else [0.50, 0.25, 0.25],
+            weights=[0.60, 0.40] if tone == "bullish" else [0.70, 0.30],
             k=1,
         )[0]
         return Scenario(
@@ -190,7 +184,7 @@ def generate_scenario(
             f"บริษัท: {company}; กลุ่ม: {sector}; ธุรกิจ: {business or 'ไม่ระบุ'}; "
             f"ความยาก: {difficulty}/5\n"
             "ใช้เหตุการณ์เฉพาะเจาะจงและตัวเลขสมจริง พร้อมบริบทของคู่แข่ง เศรษฐกิจ "
-            "หรือนโยบายรัฐ ห้ามบอกตรงๆ ว่าควร Buy/Sell/Hold และเขียนแบบข่าวที่มือใหม่อ่านง่าย\n"
+            "หรือนโยบายรัฐ ห้ามบอกตรงๆ ว่าควร Buy หรือพักเงินสด และเขียนแบบข่าวที่มือใหม่อ่านง่าย\n"
         )
         if lesson:
             user += f"ผูกเรื่องราวกับบทเรียนนี้: '{lesson}'\n"
@@ -205,7 +199,7 @@ def generate_scenario(
             f"Company: {company}; sector: {sector}; main business: "
             f"{business or 'not specified'}; difficulty: {difficulty}/5.\n"
             "Use a specific event and realistic figures with relevant competitor, economic, "
-            "or policy context. Do not reveal whether to Buy, Sell, or Hold. Use a "
+            "or policy context. Do not reveal whether to Buy or stay in cash. Use a "
             "beginner-friendly news style.\n"
         )
         if lesson:
@@ -244,17 +238,14 @@ def generate_scenario(
     except Exception:
         pass
 
-    # Derive correct action from tone + randomness (so it’s not always Buy)
+    # Derive a beginner-safe action without introducing short selling.
     tone_key = tone.lower()
     if "bull" in tone_key:
-        actions = ["Buy", "Hold", "Sell"]
-        weights = [0.6, 0.3, 0.1]
-    elif "bear" in tone_key:
-        actions = ["Sell", "Hold", "Buy"]
-        weights = [0.6, 0.3, 0.1]
-    else:  # mixed / sideways
-        actions = ["Hold", "Buy", "Sell"]
-        weights = [0.5, 0.25, 0.25]
+        actions = ["Buy", "Hold"]
+        weights = [0.6, 0.4]
+    else:  # bearish, mixed, or sideways
+        actions = ["Hold", "Buy"]
+        weights = [0.7, 0.3]
 
     correct_action = random.choices(actions, weights=weights, k=1)[0]
 
@@ -483,9 +474,10 @@ def simulate_outcome(
     situations can break either way. A fixed seed can be supplied for tests or
     repeatable educational replays.
 
-    Buy takes long exposure. Sell is treated as a short position and includes a
-    small borrow fee. Hold means staying in cash, so it has no market P&L or
-    transaction cost.
+    Buy takes temporary long exposure. Hold means staying in simulated cash, so
+    it has no market P&L or transaction cost. Short selling is deliberately not
+    part of the beginner scenario; ordinary portfolio sales are handled only
+    when the learner already owns the asset.
     """
     base = max(1, int(requested_amount))
     difficulty = max(1, min(5, int(scenario.difficulty)))
@@ -631,12 +623,13 @@ def simulate_outcome(
     market_return = cumulative_factor - 1.0
     benchmark_return = benchmark_factor - 1.0
     choice_upper = choice.upper()
+    if choice_upper not in {"BUY", "HOLD"}:
+        raise ValueError(
+            "Beginner scenarios support Buy or Stay in Cash only; short selling is unavailable."
+        )
     if choice_upper == "BUY":
         position_side = "Long"
         gross_pnl = base * market_return
-    elif choice_upper == "SELL":
-        position_side = "Short"
-        gross_pnl = base * -market_return
     else:
         position_side = "Cash"
         gross_pnl = 0.0
@@ -655,7 +648,7 @@ def simulate_outcome(
             0.0004 + difficulty * 0.00012,
         )
         slippage = base * slippage_rate
-        borrow_fee = base * 0.0005 if position_side == "Short" else 0.0
+        borrow_fee = 0.0
 
     total_cost = commission + spread_cost + slippage + borrow_fee
     pnl = int(round(gross_pnl - total_cost))
@@ -725,7 +718,7 @@ def generate_tip_and_reason(
             f"ผู้เล่นเลือก: {action} | P&L: {pnl} จากขนาด {size}\n"
             f"ผลตลาดจำลอง: {market_context or 'ยังไม่มีผลเส้นทางตลาด'}\n"
             "อธิบายว่าทำไมราคาขึ้น ลง หรือแกว่ง แยกการเคลื่อนไหวตลาดจากผลของสถานะ "
-            f"Buy/Sell/Hold แล้วให้ TIP 1-2 ข้อ{lesson_instruction}\nตอบเป็นไทย 3-5 บรรทัด"
+            f"Buy/พักเงินสด แล้วให้ TIP 1-2 ข้อ{lesson_instruction}\nตอบเป็นไทย 3-5 บรรทัด"
         )
     else:
         sys = (
@@ -742,7 +735,7 @@ def generate_tip_and_reason(
             f"Player action: {action} | P&L: {pnl} on position size {size}\n"
             f"Simulated market result: {market_context or 'no path details available'}\n"
             "Briefly explain why the price rose, fell, or moved sideways. Separate the market "
-            "move from the Buy/Sell/Hold position result and give one or two tips."
+            "move from the Buy/stay-in-cash result and give one or two tips."
             f"{lesson_instruction} Answer in English in 3-5 lines."
         )
     try:
