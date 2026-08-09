@@ -1926,7 +1926,11 @@ def _refresh_badges(row: dict, lesson_goal: int | None = None) -> list[dict]:
     stored = _stored_badges(row)
     unlocked = [
         badge
-        for badge in achievement_catalog(row, lesson_goal)
+        for badge in achievement_catalog(
+            row,
+            lesson_goal,
+            str(row.get("language", "english")),
+        )
         if badge["unlocked"]
     ]
     unlocked_ids = {badge["id"] for badge in unlocked}
@@ -1978,7 +1982,8 @@ def record_learning_activity(
         row[mission["field"]] = 1
         earned_xp += MISSION_XP
 
-    snapshot = mission_snapshot(row)
+    language = str(row.get("language", "english"))
+    snapshot = mission_snapshot(row, language)
     daily_bonus_awarded = False
     if snapshot["all_completed"] and not snapshot["bonus_claimed"]:
         row["mission_bonus_claimed"] = 1
@@ -1994,7 +1999,7 @@ def record_learning_activity(
     _write_all(rows)
 
     return {
-        **mission_snapshot(row),
+        **mission_snapshot(row, language),
         "activity_completed": activity_completed,
         "earned_xp": earned_xp,
         "daily_bonus_awarded": daily_bonus_awarded,
@@ -2016,7 +2021,7 @@ def get_daily_missions(
     rows[user_id] = row
     _write_all(rows)
     return {
-        **mission_snapshot(row),
+        **mission_snapshot(row, str(row.get("language", "english"))),
         "learning_xp": int(row.get("learning_xp", 0)),
     }
 
@@ -2033,10 +2038,12 @@ def get_achievement_progress(
     newly_unlocked = _refresh_badges(row, lesson_goal)
     rows[user_id] = row
     _write_all(rows)
-    achievements = achievement_catalog(row, lesson_goal)
+    language = str(row.get("language", "english"))
+    achievements = achievement_catalog(row, lesson_goal, language)
     return {
         "achievements": achievements,
         "unlocked": sum(item["unlocked"] for item in achievements),
         "total": len(achievements),
         "new_badges": newly_unlocked,
+        "language": language,
     }

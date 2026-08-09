@@ -22,6 +22,7 @@ from .Market_Realism import (
     path_risk_metrics,
     sector_group,
 )
+from .Market_Content import asset_content
 
 
 BANGKOK_TIMEZONE = ZoneInfo("Asia/Bangkok")
@@ -471,6 +472,10 @@ def quote_asset(
         market_date,
     )
     condition = market_condition(market_date)
+    localized = {
+        language: asset_content(asset, language)
+        for language in ("english", "thai")
+    }
     return {
         "symbol": asset.symbol,
         "name": asset.name,
@@ -494,6 +499,7 @@ def quote_asset(
             "company": components["company"],
         },
         "company_event": components["event"],
+        "localized": localized,
     }
 
 
@@ -943,15 +949,36 @@ def portfolio_snapshot(
 
     sector_totals: Dict[str, float] = {}
     asset_type_totals: Dict[str, float] = {}
+    localized_sector_totals: Dict[str, Dict[str, float]] = {
+        "english": {},
+        "thai": {},
+    }
+    localized_asset_type_totals: Dict[str, Dict[str, float]] = {
+        "english": {},
+        "thai": {},
+    }
     for position in positions:
+        market_value = float(position["market_value"])
         sector_totals[position["sector"]] = (
             sector_totals.get(position["sector"], 0.0)
-            + float(position["market_value"])
+            + market_value
         )
         asset_type_totals[position["asset_class"]] = (
             asset_type_totals.get(position["asset_class"], 0.0)
-            + float(position["market_value"])
+            + market_value
         )
+        for language in ("english", "thai"):
+            content = position["localized"][language]
+            sector_name = content["sector"]
+            asset_type_name = content["asset_class"]
+            localized_sector_totals[language][sector_name] = (
+                localized_sector_totals[language].get(sector_name, 0.0)
+                + market_value
+            )
+            localized_asset_type_totals[language][asset_type_name] = (
+                localized_asset_type_totals[language].get(asset_type_name, 0.0)
+                + market_value
+            )
 
     def allocation_rows(totals: Dict[str, float]) -> list[Dict[str, float | str]]:
         return sorted(
@@ -1007,6 +1034,15 @@ def portfolio_snapshot(
         ),
         "sector_allocation": allocation_rows(sector_totals),
         "asset_type_allocation": allocation_rows(asset_type_totals),
+        "localized_allocations": {
+            language: {
+                "sector": allocation_rows(localized_sector_totals[language]),
+                "asset_type": allocation_rows(
+                    localized_asset_type_totals[language]
+                ),
+            }
+            for language in ("english", "thai")
+        },
         "pnl_attribution": {
             "basis": attribution_basis,
             "price_movement": gross_price_movement,

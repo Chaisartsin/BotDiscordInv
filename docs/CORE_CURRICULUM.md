@@ -1,6 +1,6 @@
 # Core Curriculum Contract
 
-Version: 0.37.0-beta (curriculum introduced in 0.36.0-beta)
+Version: 0.38.0-beta (curriculum introduced in 0.36.0-beta)
 
 The bot contains 45 bilingual beginner lessons arranged into six browsing groups:
 

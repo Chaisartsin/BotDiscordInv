@@ -19,7 +19,8 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from bot.Accessibility_Audit import is_emoji_only, source_has_chart_text_alternative
-from bot.Localization import COPY, SUPPORTED_LANGUAGES, catalog_gaps
+from bot.Localization import COPY, SUPPORTED_LANGUAGES
+from bot.Localization_Audit import developer_localization_report
 
 
 MAIN_PATH = PROJECT_ROOT / "bot" / "Main.py"
@@ -91,12 +92,21 @@ def main() -> int:
     source = MAIN_PATH.read_text(encoding="utf-8")
     tree = ast.parse(source, filename=str(MAIN_PATH))
     findings = []
-    findings.extend(f"ERROR Localization.py: {gap} is missing." for gap in catalog_gaps())
+    localization = developer_localization_report()
+    findings.extend(
+        f"ERROR localization: {finding}"
+        for finding in localization["findings"]
+    )
     findings.extend(_button_findings(tree))
     findings.extend(_chart_findings(tree, source))
 
     print("Localization catalog")
     print(f"  {len(COPY)} keys × {len(SUPPORTED_LANGUAGES)} languages")
+    print(f"  {localization['lesson_count']} bilingual lessons checked")
+    print(f"  {localization['asset_count']} bilingual market assets checked")
+    print(
+        f"  {localization['market_event_count']} bilingual company-event labels checked"
+    )
     print("Static findings")
     if findings:
         for finding in findings:

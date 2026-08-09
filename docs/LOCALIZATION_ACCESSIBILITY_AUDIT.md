@@ -1,5 +1,7 @@
 # Localization and Accessibility Audit
 
+Release: `0.38.0-beta`
+
 This release provides the implementation and repeatable audit procedure for English,
 Thai, mobile Discord, text-only charts, expired controls, and assistive navigation.
 The project owner performs the client tests; they were intentionally not executed while
@@ -9,6 +11,12 @@ the feature was built.
 
 - Shared profile, leaderboard, dashboard, access-error, confirmation, and expired-control
   copy is available in English and Thai through `bot/Localization.py`.
+- Missions, achievements, lesson assessment controls, learning-purpose controls, research
+  modals, trade modals, and slash-command descriptions now use that same central catalog.
+- Curriculum helpers never substitute content from the other language. Development shows
+  an explicit `⟦MISSING key:language⟧` marker; production uses global error handling.
+- `bot/Localization_Audit.py` validates every lesson, question bank, tutorial, checkpoint,
+  learning goal, central placeholder set, and configured Discord text limit.
 - Profile and administrator dashboard fields use a single-column layout so related labels
   and values remain together on narrow screens.
 - Interactive views can retain their sent Discord message. When a retained view expires,
@@ -31,6 +39,8 @@ From the project root, run:
 ```powershell
 python tools/run_accessibility_audit.py
 ```
+
+For the focused missing-key report, run `python tools/report_localization.py`.
 
 The command reads source files only. It checks:
 
@@ -91,4 +101,3 @@ Record device, OS, Discord version, language, date, surface, and result. Attach 
 only when they do not expose private learner data. The implementation should be considered
 fully accepted only after every row passes in English and Thai and the owner has recorded
 the screen-reader and expired-menu checks.
-

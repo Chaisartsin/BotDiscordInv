@@ -13,6 +13,7 @@ from .Curriculum import (
     lesson_terms,
     lesson_text,
 )
+from .Localization import missing_content_marker, normalize_language
 
 LEGACY_LESSONS = [
     {
@@ -307,8 +308,14 @@ def learning_goal_label(value, language: str = "english") -> str:
     goal = LEARNING_GOALS.get(normalize_learning_goal(value))
     if not goal:
         return ""
-    key = "thai" if str(language).lower() == "thai" else "english"
-    return goal[key]
+    language = normalize_language(language)
+    label = str(goal.get(language, "") or "").strip()
+    if label:
+        return label
+    return missing_content_marker(
+        f"learning_goal.{normalize_learning_goal(value)}",
+        language,
+    )
 
 
 def goal_related_lessons(value) -> tuple[int, ...]:

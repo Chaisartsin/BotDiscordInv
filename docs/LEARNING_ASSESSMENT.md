@@ -1,6 +1,6 @@
 # Learning Assessment Contract
 
-Version: 0.37.0-beta
+Version: 0.38.0-beta
 
 The assessment system records evidence of learning without claiming that one correct
 answer proves mastery. It uses four honest states:

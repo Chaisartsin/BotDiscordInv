@@ -1,7 +1,7 @@
 # Technical Architecture and Operations
 
-Version: 0.37.0-beta
-Release: Evidence-Based Learning Assessment
+Version: 0.38.0-beta
+Release: Independent English and Thai Experiences
 
 ## Module boundaries
 
@@ -14,7 +14,10 @@ focused modules:
 | --- | --- |
 | `bot/Commands.py` | Global command gate and command-tree coverage health |
 | `bot/Views_Modals.py` | Duplicate-safe, recoverable, owner-scoped view and modal bases |
-| `bot/Localization.py` | Central English/Thai translator and catalog validation |
+| `bot/Localization.py` | Central English/Thai catalog, strict missing-content behavior, placeholder parity, and component limits |
+| `bot/Discord_Localization.py` | Discord locale adapter for slash-command descriptions and options |
+| `bot/Localization_Audit.py` | Interface, lesson, tutorial, goal, question-bank, market-content, and Discord-length developer report |
+| `bot/Market_Content.py` | Independent English/Thai names, types, sectors, and explanations for simulated assets |
 | `bot/Permissions.py` | Administrator allowlist, server role IDs, and access checks |
 | `bot/Portfolio_Interactions.py` | Atomic portfolio state, buy, sell, snapshot, and time-skip orchestration |
 | `bot/Simulation_Interactions.py` | Reproducible exercise preparation and persisted choice completion |
@@ -99,6 +102,8 @@ py -3.13 -m unittest tests.test_database_migrations
 py -3.13 -m unittest tests.test_release_stability
 py -3.13 -m unittest tests.test_curriculum
 py -3.13 -m unittest tests.test_learning_assessment
+py -3.13 -m unittest tests.test_localization_completeness
+py -3.13 tools/report_localization.py
 py -3.13 tools/run_release_audit.py
 ```
 

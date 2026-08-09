@@ -19,13 +19,16 @@ checks; construction work does not count as release verification.
 ```powershell
 py -3.13 tools/run_release_audit.py
 py -3.13 tools/run_accessibility_audit.py
+py -3.13 tools/report_localization.py
 py -3.13 -m unittest tests.test_release_stability
 py -3.13 -m unittest tests.test_user_journeys
 py -3.13 -m unittest tests.test_database_migrations
+py -3.13 -m unittest tests.test_localization_completeness
 ```
 
 - [ ] Run the separate English/Thai RAG evaluation suite documented in `docs/RAG_GOVERNANCE.md`.
 - [ ] Resolve every `ERROR`; review every mobile warning.
+- [ ] Confirm the localization developer report says `PASS` with no missing keys, placeholder mismatches, runtime missing markers, or Discord-length violations.
 - [ ] Confirm no test touched the live learner database.
 
 ## 3. Verify public pre-enrollment access
@@ -81,6 +84,8 @@ Using a Discord account without the Student role:
 - [ ] Repeat every item in section 4 with Thai selected before enrollment.
 - [ ] Confirm no English-only recovery, confirmation, button, select, modal, or error blocks the journey.
 - [ ] Confirm every embed and component fits Discord limits on mobile.
+- [ ] Switch repeatedly between English and Thai; confirm no response borrows content from the previously selected language.
+- [ ] In a disposable development copy, remove one translation and confirm the visible `⟦MISSING key:language⟧` marker names the missing language.
 
 ## 6. Verify degraded AI mode
 

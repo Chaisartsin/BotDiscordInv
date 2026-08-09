@@ -17,17 +17,18 @@ def _backup_health() -> dict:
     try:
         latest = latest_database_backup()
     except OSError:
-        return {"status": "attention", "detail": "Backup directory is unavailable"}
+        return {"status": "attention", "detail_key": "health_backup_unavailable"}
     if latest is None:
-        return {"status": "attention", "detail": "No verified backup found"}
+        return {"status": "attention", "detail_key": "health_backup_missing"}
     try:
         modified = datetime.fromtimestamp(latest.stat().st_mtime, timezone.utc)
     except OSError:
-        return {"status": "attention", "detail": "Latest backup could not be inspected"}
+        return {"status": "attention", "detail_key": "health_backup_unreadable"}
     age_hours = max(0.0, (datetime.now(timezone.utc) - modified).total_seconds() / 3600)
     return {
         "status": "healthy" if age_hours <= 36 else "attention",
-        "detail": f"Latest verified backup is {age_hours:.1f} hours old",
+        "detail_key": "health_backup_age",
+        "hours": age_hours,
         "path": latest.name,
     }
 
@@ -122,12 +123,13 @@ def admin_health_embed(snapshot: dict, language: str = "english") -> discord.Emb
         inline=False,
     )
     database = snapshot["database"]
+    database_status = "healthy" if database.get("valid") else "unhealthy"
     embed.add_field(
         name=tr("health_database", language),
         value=tr(
             "health_database_value",
             language,
-            status="healthy" if database.get("valid") else "unhealthy",
+            status=tr(f"health_label_{database_status}", language),
             schema=database.get("schema_version", "?"),
             expected=snapshot["expected_schema"],
             users=database.get("user_count", "?"),
@@ -147,12 +149,13 @@ def admin_health_embed(snapshot: dict, language: str = "english") -> discord.Emb
         inline=True,
     )
     rag = snapshot["rag"]
+    rag_status = "ready" if rag.get("ready") else "attention"
     embed.add_field(
         name=tr("health_rag", language),
         value=tr(
             "health_rag_value",
             language,
-            status="ready" if rag.get("ready") else "attention",
+            status=tr(f"health_label_{rag_status}", language),
             entries=rag.get(
                 "entries",
                 rag.get("entry_count", rag.get("total_entries", "?")),
@@ -161,9 +164,10 @@ def admin_health_embed(snapshot: dict, language: str = "english") -> discord.Emb
         inline=True,
     )
     backup = snapshot["backup"]
+    backup_values = {"hours": float(backup.get("hours", 0.0))}
     embed.add_field(
         name=tr("health_backup", language),
-        value=backup["detail"][:1024],
+        value=tr(backup["detail_key"], language, **backup_values)[:1024],
         inline=True,
     )
     permissions = snapshot["permissions"]

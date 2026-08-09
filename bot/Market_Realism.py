@@ -157,12 +157,12 @@ MARKET_BETA = {
 }
 
 COMPANY_EVENT_LABELS = (
-    ("wins a major customer contract", 1.0),
-    ("reports a product delay", -1.0),
-    ("improves its operating margin", 1.0),
-    ("faces an unexpected regulatory review", -1.0),
-    ("launches a well-received product", 1.0),
-    ("warns that input costs are rising", -1.0),
+    ("wins a major customer contract", "ได้สัญญาลูกค้ารายใหญ่", 1.0),
+    ("reports a product delay", "รายงานความล่าช้าของผลิตภัณฑ์", -1.0),
+    ("improves its operating margin", "ปรับอัตรากำไรจากการดำเนินงานดีขึ้น", 1.0),
+    ("faces an unexpected regulatory review", "เผชิญการตรวจสอบจากหน่วยงานกำกับที่ไม่คาดคิด", -1.0),
+    ("launches a well-received product", "เปิดตัวผลิตภัณฑ์ที่ได้รับการตอบรับดี", 1.0),
+    ("warns that input costs are rising", "เตือนว่าต้นทุนวัตถุดิบกำลังเพิ่มขึ้น", -1.0),
 )
 
 
@@ -243,13 +243,16 @@ def company_event(symbol: str, current: date, is_company: bool) -> dict[str, Any
     rng = seeded_random(f"company-event:{str(symbol).upper()}", current)
     if rng.random() >= 0.028:
         return None
-    label, direction = COMPANY_EVENT_LABELS[rng.randrange(len(COMPANY_EVENT_LABELS))]
+    label, label_thai, direction = COMPANY_EVENT_LABELS[
+        rng.randrange(len(COMPANY_EVENT_LABELS))
+    ]
     impact = direction * rng.uniform(0.012, 0.045)
     return {
         "scope": "company",
         "symbol": str(symbol).upper(),
         "date": current.isoformat(),
         "label": label,
+        "label_thai": label_thai,
         "impact": impact,
     }
 

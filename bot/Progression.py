@@ -7,6 +7,7 @@ from typing import Any, Dict, List
 from zoneinfo import ZoneInfo
 
 from .Curriculum import LESSONS
+from .Localization import normalize_language, tr
 
 
 BANGKOK_TIMEZONE = ZoneInfo("Asia/Bangkok")
@@ -18,21 +19,21 @@ MISSION_DEFINITIONS = (
         "activity": "lesson",
         "field": "mission_lesson",
         "emoji": "📘",
-        "title": "เรียนหรือทบทวน 1 บท",
+        "title_key": "mission_lesson_title",
         "command": "/learn",
     },
     {
         "activity": "simulation",
         "field": "mission_practice",
         "emoji": "📈",
-        "title": "จบสถานการณ์จำลอง 5 วัน 1 รอบ",
+        "title_key": "mission_simulation_title",
         "command": "/simulate",
     },
     {
         "activity": "question",
         "field": "mission_question",
         "emoji": "💬",
-        "title": "ถามคำถามที่พบแหล่งความรู้ 1 ข้อ",
+        "title_key": "mission_question_title",
         "command": "/research",
     },
 )
@@ -57,11 +58,18 @@ def reset_daily_state(row: Dict[str, Any], date_key: str | None = None) -> bool:
     return True
 
 
-def mission_snapshot(row: Dict[str, Any]) -> Dict[str, Any]:
+def mission_snapshot(row: Dict[str, Any], language: str = "english") -> Dict[str, Any]:
+    language = normalize_language(language)
     missions = []
     for mission in MISSION_DEFINITIONS:
         completed = bool(int(row.get(mission["field"], 0)))
-        missions.append({**mission, "completed": completed})
+        missions.append(
+            {
+                **mission,
+                "title": tr(mission["title_key"], language),
+                "completed": completed,
+            }
+        )
     completed_count = sum(item["completed"] for item in missions)
     return {
         "date": str(row.get("mission_date", "")),
@@ -71,76 +79,79 @@ def mission_snapshot(row: Dict[str, Any]) -> Dict[str, Any]:
         "all_completed": completed_count == len(missions),
         "bonus_claimed": bool(int(row.get("mission_bonus_claimed", 0))),
         "mission_days_completed": int(row.get("mission_days_completed", 0)),
+        "language": language,
     }
 
 
 def achievement_catalog(
     row: Dict[str, Any],
     lesson_goal: int | None = None,
+    language: str = "english",
 ) -> List[Dict[str, Any]]:
+    language = normalize_language(language)
     lesson_goal = len(LESSONS) if lesson_goal is None else max(1, int(lesson_goal))
     definitions = (
         (
             "welcome",
             "👋",
-            "เริ่มต้นอย่างถูกวิธี",
-            "จบบทแนะนำสำหรับผู้ใช้ใหม่",
+            "achievement_welcome_title",
+            "achievement_welcome_description",
             int(row.get("onboarding_complete", 0)),
             1,
         ),
         (
             "first_lesson",
             "📘",
-            "ก้าวแรกของนักลงทุน",
-            "ผ่านบทเรียนแรก",
+            "achievement_first_lesson_title",
+            "achievement_first_lesson_description",
             int(row.get("lesson_progress", 0)),
             1,
         ),
         (
             "simulation_regular",
             "🔁",
-            "นักจำลองต่อเนื่อง",
-            "จบสถานการณ์ลงทุนจำลอง 5 วันครบ 5 รอบ",
+            "achievement_simulation_regular_title",
+            "achievement_simulation_regular_description",
             int(row.get("rounds", 0)),
             5,
         ),
         (
             "first_simulation",
             "📈",
-            "สถานการณ์แรก",
-            "จบรอบลงทุนจำลองครั้งแรก",
+            "achievement_first_simulation_title",
+            "achievement_first_simulation_description",
             int(row.get("rounds", 0)),
             1,
         ),
         (
             "curious_learner",
             "🔎",
-            "นักค้นคว้า",
-            "ถามคำถามที่พบแหล่งความรู้ครบ 5 ข้อ",
+            "achievement_curious_learner_title",
+            "achievement_curious_learner_description",
             int(row.get("rag_questions", 0)),
             5,
         ),
         (
             "foundation_graduate",
             "🎓",
-            "จบหลักสูตรพื้นฐาน",
-            "ผ่านบทเรียนพื้นฐานครบทุกบท",
+            "achievement_foundation_graduate_title",
+            "achievement_foundation_graduate_description",
             int(row.get("lesson_progress", 0)),
             lesson_goal,
         ),
         (
             "consistent_student",
             "🗓️",
-            "เรียนอย่างสม่ำเสมอ",
-            "ทำภารกิจรายวันครบ 3 วัน",
+            "achievement_consistent_student_title",
+            "achievement_consistent_student_description",
             int(row.get("mission_days_completed", 0)),
             3,
         ),
         (
             "market_apprentice",
             "🧭",
-            "ฝึกอ่านตลาด",
-            "จบสถานการณ์ลงทุนจำลอง 10 รอบ",
+            "achievement_market_apprentice_title",
+            "achievement_market_apprentice_description",
             int(row.get("rounds", 0)),
             10,
         ),
@@ -149,8 +160,8 @@ def achievement_catalog(
         {
             "id": badge_id,
             "emoji": emoji,
-            "title": title,
-            "description": description,
+            "title": tr(title, language),
+            "description": tr(description, language),
             "current": min(max(0, current), target),
             "target": target,
             "unlocked": current >= target,

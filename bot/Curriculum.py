@@ -8,6 +8,8 @@ from __future__ import annotations
 
 from collections import OrderedDict
 
+from .Localization import missing_content_marker, normalize_language
+
 
 CURRICULUM_GROUPS = OrderedDict(
     (
@@ -689,22 +691,43 @@ def lesson_numbers_for_slugs(*slugs: str) -> tuple[int, ...]:
 
 
 def lesson_text(lesson: dict, field: str, language: str) -> str:
-    if str(language).lower() == "english":
-        return str(lesson.get(f"{field}_en", lesson.get(field, "")))
-    return str(lesson.get(field, lesson.get(f"{field}_en", "")))
+    language = normalize_language(language)
+    key = f"{field}_en" if language == "english" else field
+    value = str(lesson.get(key, "") or "").strip()
+    if value:
+        return value
+    return missing_content_marker(
+        f"lesson.{lesson.get('slug', 'unknown')}.{field}",
+        language,
+    )
 
 
 def lesson_terms(lesson: dict, language: str) -> dict[str, str]:
-    if str(language).lower() == "english":
-        return dict(lesson.get("terms_en", lesson.get("terms", {})))
-    return dict(lesson.get("terms", lesson.get("terms_en", {})))
+    language = normalize_language(language)
+    key = "terms_en" if language == "english" else "terms"
+    terms = lesson.get(key)
+    if isinstance(terms, dict) and terms:
+        return {
+            str(term): str(definition)
+            for term, definition in terms.items()
+            if str(term).strip() and str(definition).strip()
+        }
+    marker = missing_content_marker(
+        f"lesson.{lesson.get('slug', 'unknown')}.terms",
+        language,
+    )
+    return {marker: marker}
 
 
 def curriculum_group_text(group_id: str, field: str, language: str) -> str:
     group = CURRICULUM_GROUPS.get(group_id, {})
-    suffix = "en" if str(language).lower() == "english" else "th"
+    language = normalize_language(language)
+    suffix = "en" if language == "english" else "th"
     key = "english" if suffix == "en" and field == "title" else "thai" if field == "title" else f"{field}_{suffix}"
-    return str(group.get(key, group_id.replace("_", " ").title()))
+    value = str(group.get(key, "") or "").strip()
+    if value:
+        return value
+    return missing_content_marker(f"curriculum_group.{group_id}.{field}", language)
 
 
 assert len(LESSONS) == 45
