@@ -11,6 +11,7 @@ import unittest
 from pathlib import Path
 
 from bot import User_Data
+from bot.Curriculum import LESSONS
 from bot.Invest_Logic import Scenario
 from bot.Localization import TRANSLATOR, catalog_gaps
 from bot.Portfolio_Interactions import PortfolioInteractionService
@@ -124,7 +125,7 @@ class CompleteLearnerJourneyTests(unittest.TestCase):
                     self.store_path,
                 ),
                 requested_amount=500,
-                lesson_goal=7,
+                lesson_goal=len(LESSONS),
             )
             progress = User_Data.get_learning_progress(
                 self.user_id,

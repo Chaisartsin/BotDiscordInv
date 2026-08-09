@@ -4,7 +4,17 @@ The lesson text is intentionally short enough for Discord embeds. Every lesson
 has one objective, a compact explanation, a glossary, and one knowledge check.
 """
 
-LESSONS = [
+from .Curriculum import (
+    CURRICULUM_GROUPS,
+    LESSONS as EXPANDED_LESSONS,
+    curriculum_group_text,
+    lesson_numbers_for_group,
+    lesson_numbers_for_slugs,
+    lesson_terms,
+    lesson_text,
+)
+
+LEGACY_LESSONS = [
     {
         "title": "พื้นฐานการลงทุน",
         "short_title": "Investing Basics",
@@ -214,31 +224,76 @@ LESSONS = [
 ]
 
 
+# The seven original introductions remain above as migration reference. The
+# active catalog is the complete, grouped curriculum in Curriculum.py.
+LESSONS = EXPANDED_LESSONS
+
+
 LEARNING_GOALS = {
     "investing_basics": {
         "english": "Understand investing basics",
         "thai": "เข้าใจพื้นฐานการลงทุน",
-        "lessons": (1, 2),
+        "lessons": lesson_numbers_for_slugs(
+            "saving_vs_investing",
+            "emergency_funds",
+            "financial_goals",
+            "time_horizons",
+            "compounding",
+            "inflation",
+            "risk_capacity_tolerance",
+        ),
     },
     "first_portfolio": {
         "english": "Build my first portfolio",
         "thai": "สร้างพอร์ตแรกของฉัน",
-        "lessons": (1, 4, 5),
+        "lessons": lesson_numbers_for_slugs(
+            "stocks",
+            "bonds",
+            "cash_equivalents",
+            "index_funds",
+            "etfs",
+            "diversification",
+            "asset_allocation",
+            "building_first_portfolio",
+            "rebalancing",
+            "fees_costs",
+        ),
     },
     "risk_management": {
         "english": "Learn risk management",
         "thai": "เรียนรู้การจัดการความเสี่ยง",
-        "lessons": (4, 5, 6),
+        "lessons": lesson_numbers_for_slugs(
+            "risk_capacity_tolerance",
+            "diversification",
+            "asset_allocation",
+            "concentration_risk",
+            "market_risk",
+            "liquidity_risk",
+            "volatility_permanent_loss",
+            "fomo",
+            "panic_selling",
+            "confirmation_bias",
+            "recency_bias",
+            "overconfidence",
+            "scams_misinformation",
+        ),
     },
     "funds_etfs": {
         "english": "Understand funds and ETFs",
         "thai": "เข้าใจกองทุนและ ETF",
-        "lessons": (1, 5),
+        "lessons": lesson_numbers_for_slugs(
+            "mutual_funds",
+            "index_funds",
+            "etfs",
+            "diversification",
+            "asset_allocation",
+            "fees_costs",
+        ),
     },
     "company_evaluation": {
         "english": "Learn to evaluate companies",
         "thai": "เรียนรู้การประเมินบริษัท",
-        "lessons": (2, 3, 7),
+        "lessons": lesson_numbers_for_group("company_evaluation"),
     },
 }
 
@@ -265,6 +320,12 @@ GLOSSARY = {
     term: definition
     for lesson in LESSONS
     for term, definition in lesson["terms"].items()
+}
+
+GLOSSARY_ENGLISH = {
+    term: definition
+    for lesson in LESSONS
+    for term, definition in lesson["terms_en"].items()
 }
 
 

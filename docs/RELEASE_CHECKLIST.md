@@ -53,6 +53,10 @@ Using a Discord account without the Student role:
 - [ ] Open `/about` and every information view.
 - [ ] Change every `/settings` preference and verify export/delete confirmations on disposable data.
 - [ ] Open `/learn`, select every lesson, answer wrong and correct, change/remove a goal, and continue where stopped.
+- [ ] In `/learn`, open all six curriculum groups and confirm all 45 lessons are selectable without completing another lesson first.
+- [ ] Confirm group summaries and every lesson objective, explanation, key term, knowledge check, and completion response render in English and Thai.
+- [ ] Confirm changing groups only reorganizes the lesson menu and never changes completion, XP, learning purpose, or access.
+- [ ] Open a lesson, use Back to curriculum without answering, and confirm another group and lesson can be selected immediately.
 - [ ] Open `/research`, ask a supported/unsupported/adversarial question, rate the answer, and open fictional news.
 - [ ] Open `/portfolio`, every market page, buy/sell modal, journal/reflection, analysis, stress test, time skip, and statement.
 - [ ] Open `/simulate`, submit invalid/valid position sizes, request more information, analyze fictional news, and complete Buy/Stay-in-Cash paths.

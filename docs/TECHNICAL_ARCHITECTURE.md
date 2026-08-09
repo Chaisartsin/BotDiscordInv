@@ -1,7 +1,7 @@
 # Technical Architecture and Operations
 
-Version: 0.35.0-beta
-Release: Beginner Understanding Tutorial
+Version: 0.36.0-beta
+Release: Expanded Core Curriculum
 
 ## Module boundaries
 
@@ -22,6 +22,7 @@ focused modules:
 | `bot/Error_Handling.py` | Global Discord interaction failures, safe IDs, and structured JSON logs |
 | `bot/Log_Storage.py` | Bounded JSONL rotation and storage-size reporting |
 | `bot/Config.py` | Side-effect-light startup configuration loading and validation |
+| `bot/Curriculum.py` | Bilingual 45-lesson catalog, group metadata, and selection helpers |
 
 Modules do not import `bot/Main.py`. This one-way dependency keeps business
 services usable by integration tests without starting Discord or constructing an
@@ -95,6 +96,7 @@ pass at the project owner's request:
 py -3.13 -m unittest tests.test_user_journeys
 py -3.13 -m unittest tests.test_database_migrations
 py -3.13 -m unittest tests.test_release_stability
+py -3.13 -m unittest tests.test_curriculum
 py -3.13 tools/run_release_audit.py
 ```
 

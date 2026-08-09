@@ -6,6 +6,8 @@ from datetime import datetime
 from typing import Any, Dict, List
 from zoneinfo import ZoneInfo
 
+from .Curriculum import LESSONS
+
 
 BANGKOK_TIMEZONE = ZoneInfo("Asia/Bangkok")
 MISSION_XP = 25
@@ -74,9 +76,9 @@ def mission_snapshot(row: Dict[str, Any]) -> Dict[str, Any]:
 
 def achievement_catalog(
     row: Dict[str, Any],
-    lesson_goal: int = 7,
+    lesson_goal: int | None = None,
 ) -> List[Dict[str, Any]]:
-    lesson_goal = max(1, int(lesson_goal))
+    lesson_goal = len(LESSONS) if lesson_goal is None else max(1, int(lesson_goal))
     definitions = (
         (
             "welcome",

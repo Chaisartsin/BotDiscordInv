@@ -1,7 +1,7 @@
 # Invest Learning Bot — Roadmap to v1.0
 
 Last updated: 2026-08-09  
-Current construction release: 0.35.0-beta — Beginner Understanding Tutorial
+Current construction release: 0.36.0-beta — Expanded Core Curriculum
 
 ## Product Goal
 
@@ -92,8 +92,8 @@ Exit criteria: a learner can explain why a result occurred and how their decisio
 process could improve, regardless of whether the trade was profitable.
 
 Exit criteria met: the journal now supports a private post-sale reflection, compares
-the original plan with the exit, detects five beginner misconception groups, suggests
-one of the seven lessons, and awards one-time process XP. Automated scenarios verified
+the original plan with the exit, detects five beginner misconception groups, links to
+a relevant curriculum lesson, and awards one-time process XP. Automated scenarios verified
 both a strong decision that lost and a weak decision that profited.
 
 ## Phase 4 — Market Realism v2
@@ -301,14 +301,20 @@ The suites were added but not executed during construction at the project owner'
 - [x] Replace scenario short selling with Stay in Cash and Need More Information
 - [x] Reject short selling in the beginner engine and keep portfolio sales ownership-only
 - [x] Add tutorial contract documentation and owner-run regression definitions
+- [x] Expand the core curriculum to 45 bilingual beginner lessons in six groups
+- [x] Keep groups organizational and every lesson directly selectable
+- [x] Add group-aware progress, learning-purpose markers, and bilingual glossary content
+- [x] Add curriculum contract documentation and owner-run regression definitions
 - [ ] Run the owner-led Priority 12 release checklist
 - [ ] Run the owner-led Priority 13 tutorial and scenario checks
-- [ ] Restart the bot with v0.35.0-beta
+- [ ] Run the owner-led Priority 14 curriculum checks
+- [ ] Restart the bot with v0.36.0-beta
 
 ## Next Construction Slice
 
-Priority 13 implementation is complete and awaiting the owner-run static, journey,
-migration, bilingual tutorial/checkpoint, Discord-client, degraded-AI, and rollback checks
-documented in `RELEASE_CHECKLIST.md` and `BEGINNER_TUTORIAL.md`. The classroom/cohort work
-from the interrupted Priority 10 pass remains removed, so Phase 7 remains open. Options,
-short selling, leverage, margin, and cryptocurrency mechanics remain deliberately postponed.
+Priority 14 implementation is complete and awaiting the owner-run curriculum, journey,
+bilingual Discord-client, degraded-AI, and rollback checks documented in
+`RELEASE_CHECKLIST.md`, `BEGINNER_TUTORIAL.md`, and `CORE_CURRICULUM.md`. The
+classroom/cohort work from the interrupted Priority 10 pass remains removed, so Phase 7
+remains open. Options, short selling, leverage, margin, and cryptocurrency mechanics
+remain deliberately postponed.

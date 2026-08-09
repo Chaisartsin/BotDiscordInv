@@ -93,12 +93,18 @@ from .Daily_News import (
 from .Learning_Content import (
     LESSONS,
     GLOSSARY,
+    GLOSSARY_ENGLISH,
+    CURRICULUM_GROUPS,
     TUTORIAL_PAGES,
     TUTORIAL_PAGES_EN,
     TUTORIAL_CHECKPOINTS,
     LEARNING_GOALS,
     goal_related_lessons,
     learning_goal_label,
+    curriculum_group_text,
+    lesson_numbers_for_group,
+    lesson_terms,
+    lesson_text,
 )
 from .Command_Center import (
     CATEGORIES,
@@ -187,8 +193,8 @@ BOT_ADMIN_FILE = PROJECT_ROOT / "config" / "BOT_ADMINS.txt"
 
 # ------------------- bot identity -------------------
 BOT_NAME = "Invest Learning Bot"
-BOT_VERSION = "0.35.0-beta"
-BOT_RELEASE_NAME = "Beginner Understanding Tutorial"
+BOT_VERSION = "0.36.0-beta"
+BOT_RELEASE_NAME = "Expanded Core Curriculum"
 QUANTITY_DISPLAY_EPSILON = 1e-8
 BOT_ADMIN_ROLE_NAME = "Invest Bot Admin"
 STUDENT_ROLE_NAME = "Invest Student"
@@ -631,137 +637,210 @@ def tutorial_embed(
 def lesson_embed(lesson_number: int, progress: dict | None = None) -> Embed:
     lesson = LESSONS[lesson_number - 1]
     progress = progress or {}
-    option_labels = ["A", "B", "C"]
+    language = progress.get("language", "english")
+    is_thai = language == "thai"
+    options_source = lesson.get("options", ()) if is_thai else lesson.get("options_en", lesson.get("options", ()))
     options = "\n".join(
-        f"**{option_labels[i]}.** {option}"
-        for i, option in enumerate(lesson["options"])
+        f"**{label}.** {option}"
+        for label, option in zip(("A", "B", "C"), options_source)
     )
     terms = "\n".join(
         f"**{term}:** {definition}"
-        for term, definition in lesson["terms"].items()
+        for term, definition in lesson_terms(lesson, language).items()
     )
+    group_name = curriculum_group_text(lesson["group"], "title", language)
 
     em = Embed(
-        title=f"📘 บทที่ {lesson_number}: {lesson['title']}",
-        description=lesson["body"],
+        title=(
+            f"📘 บทที่ {lesson_number}: {lesson_text(lesson, 'title', language)}"
+            if is_thai
+            else f"📘 Lesson {lesson_number}: {lesson_text(lesson, 'title', language)}"
+        ),
+        description=lesson_text(lesson, "body", language),
         color=discord.Color.blue(),
     )
     em.add_field(
-        name="🎯 เป้าหมาย",
-        value=lesson["objective"],
+        name="หมวดบทเรียน" if is_thai else "Lesson group",
+        value=(
+            f"**{group_name}** • ใช้เพื่อจัดหมวดเท่านั้น ไม่ใช่ลำดับบังคับ"
+            if is_thai
+            else f"**{group_name}** • This is organization only, not a required sequence."
+        ),
+        inline=False,
+    )
+    em.add_field(
+        name="🎯 เป้าหมาย" if is_thai else "🎯 Objective",
+        value=lesson_text(lesson, "objective", language),
         inline=False,
     )
     learning_goal = progress.get("learning_goal", "")
     if lesson_number in goal_related_lessons(learning_goal):
-        goal_label = learning_goal_label(
-            learning_goal,
-            progress.get("language", "english"),
-        )
+        goal_label = learning_goal_label(learning_goal, language)
         em.add_field(
-            name="🎯 เกี่ยวข้องกับจุดประสงค์ที่เลือก",
+            name=(
+                "🎯 เกี่ยวข้องกับจุดประสงค์ที่เลือก"
+                if is_thai
+                else "🎯 Related to your selected purpose"
+            ),
             value=(
-                f"**{goal_label}** • ป้ายนี้แสดงความเกี่ยวข้องเท่านั้น "
-                "คุณยังเลือกเรียนบทใดก็ได้"
+                f"**{goal_label}** • ป้ายนี้แสดงความเกี่ยวข้องเท่านั้น คุณยังเลือกเรียนบทใดก็ได้"
+                if is_thai
+                else f"**{goal_label}** • This marker only shows relevance; every lesson remains selectable."
             ),
             inline=False,
         )
     em.add_field(
-        name="💡 ทำไมเรื่องนี้สำคัญ",
-        value=lesson["why_it_matters"],
+        name="💡 จุดนำไปใช้" if is_thai else "💡 Practice lens",
+        value=lesson_text(lesson, "why_it_matters", language),
         inline=False,
     )
     em.add_field(
-        name="คำศัพท์สำคัญ",
+        name="คำศัพท์สำคัญ" if is_thai else "Key terms",
         value=terms,
         inline=False,
     )
     em.add_field(
-        name=f"❓ แบบทดสอบ: {lesson['question']}",
+        name=(
+            f"❓ แบบทดสอบ: {lesson_text(lesson, 'question', language)}"
+            if is_thai
+            else f"❓ Knowledge check: {lesson_text(lesson, 'question', language)}"
+        ),
         value=options,
         inline=False,
     )
     em.set_footer(
-        text="ทุกบทเปิดให้เลือกเสมอ • ทำซ้ำได้โดยไม่รับ XP เพิ่ม"
+        text=(
+            "ทุกบทเปิดให้เลือกเสมอ • ทำซ้ำได้โดยไม่รับ XP เพิ่ม"
+            if is_thai
+            else "Every lesson is always selectable • Replays do not add XP"
+        )
     )
     return em
 
 
-def learning_path_embed(progress: dict) -> Embed:
+def learning_path_embed(progress: dict, selected_group: str | None = None) -> Embed:
+    language = progress.get("language", "english")
+    is_thai = language == "thai"
     completed_lessons = {
         int(number)
         for number in progress.get("completed_lessons", [])
         if str(number).isdigit() and 1 <= int(number) <= len(LESSONS)
     }
-    completed = len(completed_lessons)
     learning_goal = progress.get("learning_goal", "")
     related_lessons = set(goal_related_lessons(learning_goal))
     last_lesson = int(progress.get("last_learning_lesson", 0) or 0)
-    lines = []
-    for number, lesson in enumerate(LESSONS, start=1):
-        if number in completed_lessons:
-            state = "✅"
-        elif number == last_lesson:
-            state = "📝"
-        elif number in related_lessons:
-            state = "🎯"
+    if selected_group not in CURRICULUM_GROUPS:
+        if 1 <= last_lesson <= len(LESSONS):
+            selected_group = LESSONS[last_lesson - 1]["group"]
         else:
-            state = "📘"
-        relation = " • เกี่ยวข้องกับจุดประสงค์" if number in related_lessons else ""
-        lines.append(
-            f"{state} **บทที่ {number}: {lesson['title']}**{relation} — "
-            f"{lesson['objective']}"
+            selected_group = next(iter(CURRICULUM_GROUPS))
+
+    group_lines = []
+    for group_id in CURRICULUM_GROUPS:
+        lesson_numbers = lesson_numbers_for_group(group_id)
+        finished = sum(number in completed_lessons for number in lesson_numbers)
+        marker = "Selected" if group_id == selected_group else "Available"
+        if is_thai:
+            marker = "กำลังดู" if group_id == selected_group else "เลือกได้"
+        group_lines.append(
+            f"**{curriculum_group_text(group_id, 'title', language)}** — "
+            f"{finished}/{len(lesson_numbers)} • {marker}"
         )
 
+    selected_lines = []
+    for number in lesson_numbers_for_group(selected_group):
+        lesson = LESSONS[number - 1]
+        if number in completed_lessons:
+            state = "เรียนจบ" if is_thai else "Completed"
+        elif number == last_lesson:
+            state = "จุดที่หยุดไว้" if is_thai else "Stopped here"
+        elif number in related_lessons:
+            state = "ตรงกับจุดประสงค์" if is_thai else "Purpose-related"
+        else:
+            state = "เลือกได้" if is_thai else "Available"
+        selected_lines.append(
+            f"**{number}. {lesson_text(lesson, 'title', language)}** — {state}"
+        )
+
+    selected_name = curriculum_group_text(selected_group, "title", language)
     em = Embed(
-        title="🧭 เส้นทางการเรียนรู้การลงทุน",
-        description="\n\n".join(lines),
+        title="🧭 หลักสูตรการลงทุนสำหรับผู้เริ่มต้น" if is_thai else "🧭 Beginner investing curriculum",
+        description="\n".join(group_lines),
         color=discord.Color.gold(),
     )
+    em.add_field(
+        name=(f"บทในหมวด: {selected_name}" if is_thai else f"Lessons in: {selected_name}"),
+        value="\n".join(selected_lines),
+        inline=False,
+    )
     if learning_goal:
-        related_text = ", ".join(
-            f"บท {number}" for number in sorted(related_lessons)
+        related_in_group = sorted(
+            related_lessons.intersection(lesson_numbers_for_group(selected_group))
         )
+        related_text = ", ".join(map(str, related_in_group)) or ("ไม่มีในหมวดนี้" if is_thai else "none in this group")
         em.add_field(
-            name="🎯 จุดประสงค์ที่เลือก (ไม่บังคับ)",
+            name="🎯 จุดประสงค์ที่เลือก (ไม่บังคับ)" if is_thai else "🎯 Selected purpose (optional)",
             value=(
-                f"**{learning_goal_label(learning_goal, progress.get('language', 'english'))}**\n"
-                f"บทที่เกี่ยวข้อง: **{related_text}** • ทุกบทยังเลือกได้เสมอ"
+                f"**{learning_goal_label(learning_goal, language)}**\nบทที่เกี่ยวข้องในหมวดนี้: **{related_text}** • ทุกบทยังเลือกได้เสมอ"
+                if is_thai
+                else f"**{learning_goal_label(learning_goal, language)}**\nRelated lessons in this group: **{related_text}** • Every lesson remains selectable."
             ),
             inline=False,
         )
     else:
         em.add_field(
-            name="🎯 จุดประสงค์ที่เลือก (ไม่บังคับ)",
+            name="🎯 จุดประสงค์ที่เลือก (ไม่บังคับ)" if is_thai else "🎯 Selected purpose (optional)",
             value=(
-                "ยังไม่ได้เลือก • เลือกได้จากเมนูด้านล่างเพื่อดูป้ายบทที่เกี่ยวข้อง "
-                "โดยไม่เปลี่ยนสิทธิ์เข้าถึงบทเรียน"
+                "ยังไม่ได้เลือก • จุดประสงค์เพิ่มป้ายความเกี่ยวข้องเท่านั้นและเอาออกได้ทุกเมื่อ"
+                if is_thai
+                else "None selected • A purpose only adds relevance markers and can be removed at any time."
             ),
             inline=False,
         )
     em.add_field(
-        name="ความคืบหน้า",
+        name="ความคืบหน้า" if is_thai else "Progress",
         value=(
-            f"เรียนจบ **{completed}/{len(LESSONS)}** บท • "
-            f"Learning XP **{int(progress.get('learning_xp', 0))}**\n"
-            "คุณเลือกบทใดก็ได้จากเมนูด้านล่าง"
+            f"เรียนจบ **{len(completed_lessons)}/{len(LESSONS)}** บท • Learning XP **{int(progress.get('learning_xp', 0))}**\nเลือกหมวดเพื่อจัดรายการ แล้วเลือกบทใดก็ได้"
+            if is_thai
+            else f"Completed **{len(completed_lessons)}/{len(LESSONS)}** lessons • Learning XP **{int(progress.get('learning_xp', 0))}**\nChoose a group to organize the list, then select any lesson."
         ),
         inline=False,
     )
     em.set_footer(
-        text="🎯 เกี่ยวข้องกับจุดประสงค์ • 📝 จุดที่หยุดไว้ • ไม่มีเส้นทางบังคับ"
+        text=(
+            "หมวดไม่ใช่ลำดับ ไม่ปลดล็อก และไม่บังคับเส้นทาง"
+            if is_thai
+            else "Groups are not sequences, unlocks, or required paths"
+        )
     )
     return em
 
 
-def mission_reward_text(update: dict) -> str:
+def mission_reward_text(update: dict, language: str = "thai") -> str:
+    is_thai = language == "thai"
     lines = []
     if update.get("activity_completed"):
-        lines.append("🎯 ภารกิจรายวันสำเร็จ: **+25 Learning XP**")
-    if update.get("daily_bonus_awarded"):
-        lines.append("🌟 ทำครบทั้ง 3 ภารกิจ: **โบนัส +75 Learning XP**")
-    for badge in update.get("new_badges", []):
         lines.append(
-            f"🏅 ปลดล็อกเหรียญ **{badge['emoji']} {badge['title']}**"
+            "🎯 ภารกิจรายวันสำเร็จ: **+25 Learning XP**"
+            if is_thai
+            else "🎯 Daily learning mission completed: **+25 Learning XP**"
+        )
+    if update.get("daily_bonus_awarded"):
+        lines.append(
+            "🌟 ทำครบทั้ง 3 ภารกิจ: **โบนัส +75 Learning XP**"
+            if is_thai
+            else "🌟 All three daily missions completed: **+75 Learning XP bonus**"
+        )
+    for badge in update.get("new_badges", []):
+        badge_title = (
+            badge["title"]
+            if is_thai
+            else str(badge.get("id", "achievement")).replace("_", " ").title()
+        )
+        lines.append(
+            f"🏅 ปลดล็อกเหรียญ **{badge['emoji']} {badge_title}**"
+            if is_thai
+            else f"🏅 Achievement unlocked: **{badge['emoji']} {badge_title}**"
         )
     return "\n".join(lines)
 
@@ -2591,7 +2670,11 @@ def trade_reflection_embed(result: dict, language: str = "english") -> Embed:
     )["thai" if is_thai else "english"]
     lesson_number = int(feedback.get("lesson_number", 0))
     lesson_title = (
-        LESSONS[lesson_number - 1]["short_title"]
+        lesson_text(
+            LESSONS[lesson_number - 1],
+            "title",
+            "thai" if is_thai else "english",
+        )
         if 1 <= lesson_number <= len(LESSONS)
         else ""
     )
@@ -7367,6 +7450,12 @@ class LessonQuizView(OwnedView):
         )
         self.username = username
         self.lesson_number = lesson_number
+        if self.language == "thai":
+            self.show_terms.label = "ดูคำศัพท์"
+            self.back_to_curriculum.label = "กลับไปเลือกบท"
+        else:
+            self.show_terms.label = "View key terms"
+            self.back_to_curriculum.label = "Back to curriculum"
 
     async def _answer(self, interaction: Interaction, answer_index: int):
         lesson = LESSONS[self.lesson_number - 1]
@@ -7380,14 +7469,16 @@ class LessonQuizView(OwnedView):
         )
 
         if not is_correct:
+            hint = lesson_text(lesson, "why_it_matters", self.language)
             await interaction.response.send_message(
                 content=(
                     "ยังไม่ถูก ลองอ่านเป้าหมายและคำศัพท์อีกครั้งแล้วตอบใหม่\n\n"
-                    f"คำใบ้: {lesson['why_it_matters']}\n\n"
+                    f"คำใบ้: {hint}\n\n"
                     f"ระบบบันทึกจำนวนครั้งที่พลาดเพื่อให้คุณติดตามการทบทวน "
                     f"(พลาดบทนี้ {attempt['lesson_mistakes']} ครั้ง)"
                     if self.language == "thai"
                     else "That answer is not correct yet. Review the objective, key terms, and why the topic matters, then try again.\n\n"
+                    f"Hint: {hint}\n\n"
                     f"This lesson now has {attempt['lesson_mistakes']} recorded incorrect attempts so you can track review needs."
                 ),
                 ephemeral=True,
@@ -7413,30 +7504,44 @@ class LessonQuizView(OwnedView):
             self.username,
             store_path,
         )
-        if was_new:
-            reward_text = "🏅 ได้รับ **100 Learning XP** สำหรับการจบบทนี้ครั้งแรก"
+        if self.language == "thai":
+            reward_text = (
+                "🏅 ได้รับ **100 Learning XP** สำหรับการจบบทนี้ครั้งแรก"
+                if was_new
+                else "🔁 นี่คือการทบทวน จึงไม่มี XP เพิ่ม"
+            )
         else:
-            reward_text = "🔁 นี่คือการทบทวน จึงไม่มี XP เพิ่ม"
-        mission_text = mission_reward_text(mission_update)
+            reward_text = (
+                "🏅 Earned **100 Learning XP** for completing this lesson for the first time."
+                if was_new
+                else "🔁 This was a review, so no additional XP was awarded."
+            )
+        mission_text = mission_reward_text(mission_update, self.language)
         if mission_text:
             reward_text = f"{reward_text}\n{mission_text}"
 
-        if int(progress["lesson_progress"]) >= len(LESSONS):
+        remaining = max(0, len(LESSONS) - int(progress["lesson_progress"]))
+        if self.language == "thai":
             next_text = (
-                "🎉 คุณเรียนครบเส้นทางพื้นฐานแล้ว สามารถทบทวนทุกบทหรือเริ่ม "
-                "`/simulate` เพื่อฝึกกับสถานการณ์จำลอง"
+                "🎉 คุณเรียนครบหลักสูตรแล้ว ทบทวนบทใดก็ได้หรือใช้ `/simulate` เพื่อฝึกนำไปใช้"
+                if not remaining
+                else f"📚 ยังมีอีก **{remaining}** บทที่ยังไม่จบ ทุกบทยังเปิดให้คุณเลือกเองจากทุกหมวด"
             )
         else:
-            remaining = len(LESSONS) - int(progress["lesson_progress"])
             next_text = (
-                f"📚 ยังมีอีก **{remaining}** บทที่ยังไม่จบ "
-                "ทุกบทยังเปิดให้คุณเลือกเองจากเมนู"
+                "🎉 You completed the curriculum. Review any lesson or use `/simulate` for applied practice."
+                if not remaining
+                else f"📚 **{remaining}** lessons remain. Every lesson in every group is still yours to choose."
             )
 
         em = Embed(
-            title=f"✅ ผ่านบทที่ {self.lesson_number}: {lesson['title']}",
+            title=(
+                f"✅ ผ่านบทที่ {self.lesson_number}: {lesson_text(lesson, 'title', self.language)}"
+                if self.language == "thai"
+                else f"✅ Completed lesson {self.lesson_number}: {lesson_text(lesson, 'title', self.language)}"
+            ),
             description=(
-                f"{lesson['explanation']}\n\n{reward_text}\n\n{next_text}"
+                f"{lesson_text(lesson, 'explanation', self.language)}\n\n{reward_text}\n\n{next_text}"
             ),
             color=discord.Color.green(),
         )
@@ -7446,6 +7551,7 @@ class LessonQuizView(OwnedView):
                 self.user_id,
                 self.username,
                 progress,
+                selected_group=lesson["group"],
             ),
         )
 
@@ -7482,11 +7588,103 @@ class LessonQuizView(OwnedView):
         lesson = LESSONS[self.lesson_number - 1]
         terms = "\n".join(
             f"• **{term}:** {definition}"
-            for term, definition in lesson["terms"].items()
+            for term, definition in lesson_terms(lesson, self.language).items()
         )
         await interaction.response.send_message(
             content=terms,
             ephemeral=True,
+        )
+
+    @discord.ui.button(
+        label="Back to curriculum",
+        style=discord.ButtonStyle.secondary,
+        row=1,
+    )
+    async def back_to_curriculum(
+        self,
+        interaction: Interaction,
+        button: discord.ui.Button,
+    ):
+        progress = get_learning_progress(
+            self.user_id,
+            self.username,
+            store_path,
+        )
+        selected_group = LESSONS[self.lesson_number - 1]["group"]
+        await interaction.response.edit_message(
+            embed=learning_path_embed(progress, selected_group),
+            view=LearningHomeView(
+                self.user_id,
+                self.username,
+                progress,
+                selected_group=selected_group,
+            ),
+        )
+
+
+class CurriculumGroupSelect(discord.ui.Select):
+    def __init__(
+        self,
+        user_id: int,
+        username: str,
+        progress: dict,
+        selected_group: str,
+    ):
+        self.user_id = user_id
+        self.username = username
+        self.progress = progress
+        self.selected_group = selected_group
+        language = progress.get("language", "english")
+        is_thai = language == "thai"
+        completed = {
+            int(number)
+            for number in progress.get("completed_lessons", [])
+            if str(number).isdigit()
+        }
+        options = []
+        for group_id in CURRICULUM_GROUPS:
+            lesson_numbers = lesson_numbers_for_group(group_id)
+            finished = sum(number in completed for number in lesson_numbers)
+            options.append(
+                discord.SelectOption(
+                    label=curriculum_group_text(group_id, "title", language)[:100],
+                    value=group_id,
+                    description=(
+                        f"เรียนจบ {finished}/{len(lesson_numbers)} • ทุกบทเลือกได้"
+                        if is_thai
+                        else f"Completed {finished}/{len(lesson_numbers)} • every lesson is selectable"
+                    )[:100],
+                    default=group_id == selected_group,
+                )
+            )
+        super().__init__(
+            placeholder=(
+                "เลือกหมวดเพื่อจัดรายการบทเรียน"
+                if is_thai
+                else "Choose a group to organize the lesson list"
+            ),
+            min_values=1,
+            max_values=1,
+            options=options,
+            custom_id="learning-curriculum-group-select",
+            row=0,
+        )
+
+    async def callback(self, interaction: Interaction):
+        selected_group = self.values[0]
+        progress = get_learning_progress(
+            self.user_id,
+            self.username,
+            store_path,
+        )
+        await interaction.response.edit_message(
+            embed=learning_path_embed(progress, selected_group),
+            view=LearningHomeView(
+                self.user_id,
+                self.username,
+                progress,
+                selected_group=selected_group,
+            ),
         )
 
 
@@ -7496,10 +7694,14 @@ class LessonSelect(discord.ui.Select):
         user_id: int,
         username: str,
         progress: dict,
+        selected_group: str,
     ):
         self.user_id = user_id
         self.username = username
         self.progress = progress
+        self.selected_group = selected_group
+        language = progress.get("language", "english")
+        is_thai = language == "thai"
         completed_lessons = {
             int(number)
             for number in progress.get("completed_lessons", [])
@@ -7510,15 +7712,19 @@ class LessonSelect(discord.ui.Select):
         )
         options = [
             discord.SelectOption(
-                label=f"บท {number}: {LESSONS[number - 1]['title']}"[:100],
+                label=(
+                    f"บท {number}: {lesson_text(LESSONS[number - 1], 'title', language)}"
+                    if is_thai
+                    else f"Lesson {number}: {lesson_text(LESSONS[number - 1], 'title', language)}"
+                )[:100],
                 value=str(number),
                 description=(
                     (
-                        "เกี่ยวข้องกับจุดประสงค์ • "
+                        ("เกี่ยวข้องกับจุดประสงค์ • " if is_thai else "Purpose-related • ")
                         if number in related_lessons
                         else ""
                     )
-                    + LESSONS[number - 1]["objective"]
+                    + lesson_text(LESSONS[number - 1], "objective", language)
                 )[:100],
                 emoji=(
                     "✅"
@@ -7528,15 +7734,15 @@ class LessonSelect(discord.ui.Select):
                     else "📘"
                 ),
             )
-            for number in range(1, len(LESSONS) + 1)
+            for number in lesson_numbers_for_group(selected_group)
         ]
         super().__init__(
-            placeholder="เลือกบทเรียนใดก็ได้",
+            placeholder="เลือกบทเรียนใดก็ได้ในหมวดนี้" if is_thai else "Choose any lesson in this group",
             min_values=1,
             max_values=1,
             options=options,
             custom_id="learning-lesson-select",
-            row=0,
+            row=1,
         )
 
     async def callback(self, interaction: Interaction):
@@ -7568,18 +7774,24 @@ class LearningGoalSelect(discord.ui.Select):
         user_id: int,
         username: str,
         progress: dict,
+        selected_group: str,
     ):
         self.user_id = user_id
         self.username = username
+        self.selected_group = selected_group
         selected_goal = progress.get("learning_goal", "")
+        language = progress.get("language", "english")
+        is_thai = language == "thai"
         options = [
             discord.SelectOption(
-                label=goal["english"][:100],
+                label=goal["thai" if is_thai else "english"][:100],
                 value=goal_id,
                 description=(
-                    "Marks related lessons "
-                    + ", ".join(f"{number}" for number in goal["lessons"])
-                    + "; all lessons remain available"
+                    (
+                        f"ทำเครื่องหมาย {len(goal['lessons'])} บท • ไม่ล็อกบทอื่น"
+                        if is_thai
+                        else f"Marks {len(goal['lessons'])} related lessons • locks nothing"
+                    )
                 )[:100],
                 emoji="🎯",
                 default=goal_id == selected_goal,
@@ -7588,25 +7800,29 @@ class LearningGoalSelect(discord.ui.Select):
         ]
         options.append(
             discord.SelectOption(
-                label="Remove learning goal",
+                label="เอาจุดประสงค์ออก" if is_thai else "Remove learning purpose",
                 value="remove",
-                description="Remove the purpose marker; your lesson progress stays saved",
+                description=(
+                    "เอาป้ายออกโดยเก็บความคืบหน้าเดิม"
+                    if is_thai
+                    else "Remove the marker while keeping all lesson progress"
+                ),
                 emoji="✖️",
                 default=not bool(selected_goal),
             )
         )
-        selected_label = learning_goal_label(selected_goal, "english")
+        selected_label = learning_goal_label(selected_goal, language)
         super().__init__(
             placeholder=(
-                f"Purpose: {selected_label}"[:150]
+                (("จุดประสงค์: " if is_thai else "Purpose: ") + selected_label)[:150]
                 if selected_label
-                else "Optional: choose a learning purpose"
+                else ("ไม่บังคับ: เลือกจุดประสงค์การเรียน" if is_thai else "Optional: choose a learning purpose")
             ),
             min_values=1,
             max_values=1,
             options=options,
             custom_id="learning-goal-select",
-            row=1,
+            row=2,
         )
 
     async def callback(self, interaction: Interaction):
@@ -7623,11 +7839,12 @@ class LearningGoalSelect(discord.ui.Select):
             store_path,
         )
         await interaction.response.edit_message(
-            embed=learning_path_embed(progress),
+            embed=learning_path_embed(progress, self.selected_group),
             view=LearningHomeView(
                 self.user_id,
                 self.username,
                 progress,
+                selected_group=self.selected_group,
             ),
         )
 
@@ -7638,6 +7855,7 @@ class LearningHomeView(OwnedView):
         user_id: int,
         username: str,
         progress: dict,
+        selected_group: str | None = None,
     ):
         super().__init__(
             user_id,
@@ -7647,14 +7865,31 @@ class LearningHomeView(OwnedView):
         )
         self.username = username
         self.progress = progress
+        last_lesson = int(progress.get("last_learning_lesson", 0) or 0)
+        if selected_group not in CURRICULUM_GROUPS:
+            selected_group = (
+                LESSONS[last_lesson - 1]["group"]
+                if 1 <= last_lesson <= len(LESSONS)
+                else next(iter(CURRICULUM_GROUPS))
+            )
+        self.selected_group = selected_group
         self.add_item(
             ComplexCommandInfoButton("learn", user_id, row=4)
+        )
+        self.add_item(
+            CurriculumGroupSelect(
+                user_id,
+                username,
+                progress,
+                selected_group,
+            )
         )
         self.add_item(
             LessonSelect(
                 user_id,
                 username,
                 progress,
+                selected_group,
             )
         )
         self.add_item(
@@ -7662,18 +7897,30 @@ class LearningHomeView(OwnedView):
                 user_id,
                 username,
                 progress,
+                selected_group,
             )
         )
-        last_lesson = int(progress.get("last_learning_lesson", 0) or 0)
         if not 1 <= last_lesson <= len(LESSONS):
             self.continue_lesson_button.disabled = True
+        if self.language == "thai":
+            self.continue_lesson_button.label = "เรียนต่อจากจุดที่หยุด"
+            self.show_path.label = "ดูหลักสูตร"
+            self.daily_missions.label = "ภารกิจวันนี้"
+            self.achievements.label = "เหรียญ"
+            self.glossary_search.label = "คำศัพท์"
+        else:
+            self.continue_lesson_button.label = "Continue where I stopped"
+            self.show_path.label = "View curriculum"
+            self.daily_missions.label = "Today's missions"
+            self.achievements.label = "Achievements"
+            self.glossary_search.label = "Glossary"
 
     @discord.ui.button(
         label="Continue where I stopped",
         emoji="▶️",
         style=discord.ButtonStyle.success,
         custom_id="learning-continue-lesson",
-        row=2,
+        row=3,
     )
     async def continue_lesson_button(
         self,
@@ -7706,9 +7953,9 @@ class LearningHomeView(OwnedView):
         )
 
     @discord.ui.button(
-        label="ดูเส้นทางทั้งหมด",
+        label="View curriculum",
         style=discord.ButtonStyle.secondary,
-        row=2,
+        row=3,
     )
     async def show_path(
         self,
@@ -7721,11 +7968,12 @@ class LearningHomeView(OwnedView):
             store_path,
         )
         await interaction.response.edit_message(
-            embed=learning_path_embed(progress),
+            embed=learning_path_embed(progress, self.selected_group),
             view=LearningHomeView(
                 self.user_id,
                 self.username,
                 progress,
+                selected_group=self.selected_group,
             ),
         )
 
@@ -7734,7 +7982,7 @@ class LearningHomeView(OwnedView):
         emoji="🎯",
         style=discord.ButtonStyle.secondary,
         custom_id="learning-missions",
-        row=3,
+        row=4,
     )
     async def daily_missions(
         self,
@@ -7756,7 +8004,7 @@ class LearningHomeView(OwnedView):
         emoji="🏅",
         style=discord.ButtonStyle.secondary,
         custom_id="learning-achievements",
-        row=3,
+        row=4,
     )
     async def achievements(
         self,
@@ -7779,7 +8027,7 @@ class LearningHomeView(OwnedView):
         emoji="📚",
         style=discord.ButtonStyle.secondary,
         custom_id="learning-glossary",
-        row=3,
+        row=4,
     )
     async def glossary_search(
         self,
@@ -8070,7 +8318,7 @@ class InvestView(ErrorHandledView):
         self.money = new_money
         mission_update = completion.get("mission_update")
         simulation_mission_text = (
-            mission_reward_text(mission_update) if mission_update else ""
+            mission_reward_text(mission_update, self.language) if mission_update else ""
         )
 
         self.round_finished = True
@@ -8952,10 +9200,13 @@ async def lesson(interaction: Interaction, number: int | None = None):
 
 
 async def glossary(interaction: Interaction, term: str | None = None):
+    language = interaction_language(interaction)
+    is_thai = language == "thai"
+    glossary_entries = GLOSSARY if is_thai else GLOSSARY_ENGLISH
     query = (term or "").strip().lower()
     matches = [
         (name, definition)
-        for name, definition in GLOSSARY.items()
+        for name, definition in glossary_entries.items()
         if not query
         or query in name.lower()
         or query in definition.lower()
@@ -8975,7 +9226,7 @@ async def glossary(interaction: Interaction, term: str | None = None):
 
     shown = matches[:25]
     em = Embed(
-        title="📚 คำศัพท์การลงทุน",
+        title="📚 คำศัพท์การลงทุน" if is_thai else "📚 Investing glossary",
         description="\n\n".join(
             f"**{name}**\n{definition}"
             for name, definition in shown
@@ -8983,9 +9234,21 @@ async def glossary(interaction: Interaction, term: str | None = None):
         color=discord.Color.dark_blue(),
     )
     if len(matches) > len(shown):
-        em.set_footer(text=f"แสดง {len(shown)} จาก {len(matches)} คำ")
+        em.set_footer(
+            text=(
+                f"แสดง {len(shown)} จาก {len(matches)} คำ"
+                if is_thai
+                else f"Showing {len(shown)} of {len(matches)} terms"
+            )
+        )
     else:
-        em.set_footer(text=f"พบ {len(matches)} คำ • ค้นเพิ่มเติมผ่านปุ่มคำศัพท์ใน /research")
+        em.set_footer(
+            text=(
+                f"พบ {len(matches)} คำ • ค้นเพิ่มเติมผ่านปุ่มคำศัพท์ใน /research"
+                if is_thai
+                else f"Found {len(matches)} terms • search again from the glossary button in /research"
+            )
+        )
     await safe_followup(
         interaction,
         embed=em,
@@ -9931,7 +10194,10 @@ async def askinvest(interaction: Interaction, question: str):
                 "question",
                 lesson_goal=len(LESSONS),
             )
-            reward_text = mission_reward_text(mission_update)
+            reward_text = mission_reward_text(
+                mission_update,
+                "thai" if is_thai else "english",
+            )
             if reward_text:
                 em.add_field(
                     name=(

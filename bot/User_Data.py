@@ -1766,7 +1766,7 @@ def _stored_badges(row: dict) -> set[str]:
     }
 
 
-def _refresh_badges(row: dict, lesson_goal: int = 7) -> list[dict]:
+def _refresh_badges(row: dict, lesson_goal: int | None = None) -> list[dict]:
     stored = _stored_badges(row)
     unlocked = [
         badge
@@ -1789,7 +1789,7 @@ def record_learning_activity(
     username: str,
     _store_path: str,
     activity: str,
-    lesson_goal: int = 7,
+    lesson_goal: int | None = None,
     date_key: str | None = None,
 ) -> dict:
     """
@@ -1870,7 +1870,7 @@ def get_achievement_progress(
     user_id: int,
     username: str,
     _store_path: str,
-    lesson_goal: int = 7,
+    lesson_goal: int | None = None,
 ) -> dict:
     rows = _read_all()
     row = _ensure_row(rows, user_id, username)
