@@ -18,6 +18,7 @@ checks; construction work does not count as release verification.
 
 ```powershell
 py -3.13 tools/run_release_audit.py
+py -3.13 tools/run_source_health_audit.py
 py -3.13 tools/run_accessibility_audit.py
 py -3.13 tools/report_localization.py
 py -3.13 -m unittest discover -s tests -v

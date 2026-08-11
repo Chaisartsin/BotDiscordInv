@@ -17,7 +17,7 @@ from bot.Daily_News import (
     seconds_until_next_refresh,
 )
 from bot.Invest_Logic import Scenario, compute_trade_size, generate_news, simulate_outcome
-from bot.Main import _analysis_fee, _fit_lines
+from bot.Main import _analysis_fee, _fit_lines, safe_followup
 from bot.Paper_Portfolio import PortfolioError
 from bot.Portfolio_Interactions import PortfolioInteractionService
 from bot.RAG_Evaluation import RETRIEVAL_PARITY_CASES, evaluate_retrieval_language
@@ -151,6 +151,35 @@ class StabilizationRegressionTests(unittest.TestCase):
         )
         report = evaluate_retrieval_language(retrieve, "english", (order_case,))
         self.assertEqual(report["passed"], 1)
+
+
+class _FakeResponse:
+    def __init__(self):
+        self.kwargs = None
+
+    def is_done(self):
+        return False
+
+    async def send_message(self, **kwargs):
+        self.kwargs = kwargs
+
+
+class _FakeInteraction:
+    def __init__(self):
+        self.response = _FakeResponse()
+
+
+class DiscordBoundaryRegressionTests(unittest.IsolatedAsyncioTestCase):
+    async def test_safe_followup_omits_an_absent_view_for_discord_py_27(self):
+        interaction = _FakeInteraction()
+        result = await safe_followup(
+            interaction,
+            content="No controls needed",
+            view=None,
+            ephemeral=True,
+        )
+        self.assertIsNone(result)
+        self.assertNotIn("view", interaction.response.kwargs)
 
 
 class StateBoundaryRegressionTests(unittest.TestCase):

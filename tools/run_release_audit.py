@@ -80,6 +80,38 @@ def _component_inventory(tree: ast.AST) -> tuple[list[str], list[str]]:
             continue
         controls: list[str] = []
         has_callback = False
+        member_names = {
+            member.name
+            for member in node.body
+            if isinstance(member, (ast.FunctionDef, ast.AsyncFunctionDef))
+        }
+        initializer = next(
+            (
+                member
+                for member in node.body
+                if isinstance(member, ast.FunctionDef) and member.name == "__init__"
+            ),
+            None,
+        )
+        direct_attributes: set[str] = set()
+        if initializer is not None:
+            for assignment in ast.walk(initializer):
+                targets: list[ast.AST] = []
+                if isinstance(assignment, ast.Assign):
+                    targets.extend(assignment.targets)
+                elif isinstance(assignment, ast.AnnAssign):
+                    targets.append(assignment.target)
+                pending_targets = list(targets)
+                while pending_targets:
+                    target = pending_targets.pop()
+                    if isinstance(target, (ast.Tuple, ast.List)):
+                        pending_targets.extend(target.elts)
+                    elif (
+                        isinstance(target, ast.Attribute)
+                        and isinstance(target.value, ast.Name)
+                        and target.value.id == "self"
+                    ):
+                        direct_attributes.add(target.attr)
         for member in node.body:
             if isinstance(member, ast.AsyncFunctionDef) and member.name == "callback":
                 has_callback = True
@@ -94,6 +126,22 @@ def _component_inventory(tree: ast.AST) -> tuple[list[str], list[str]]:
                         )
         if kind == "Select" and not has_callback:
             findings.append(f"ERROR Main.py:{node.lineno} {node.name} has no async callback.")
+        if initializer is not None:
+            for candidate in ast.walk(initializer):
+                if not (
+                    isinstance(candidate, ast.Attribute)
+                    and isinstance(candidate.value, ast.Attribute)
+                    and isinstance(candidate.value.value, ast.Name)
+                    and candidate.value.value.id == "self"
+                    and candidate.attr in {"label", "disabled", "placeholder", "options"}
+                ):
+                    continue
+                control_name = candidate.value.attr
+                if control_name not in member_names and control_name not in direct_attributes:
+                    findings.append(
+                        f"ERROR Main.py:{candidate.lineno} {node.name} references "
+                        f"missing UI control self.{control_name}."
+                    )
         inventory.append(
             f"{node.name}: " + (", ".join(controls) if controls else "constructed controls/callback")
         )
@@ -161,6 +209,7 @@ def main() -> int:
         "tutorial checkpoint": "handle_checkpoint_answer",
         "checkpoint completion persistence": "complete_onboarding(self.user_id, self.username, store_path)",
         "one-time command-tree synchronization": 'if not getattr(bot, "_command_tree_synced", False)',
+        "discord.py absent-view compatibility": 'kwargs.pop("view", None)',
     }
     for label, marker in required_source_contracts.items():
         if marker not in main_source:

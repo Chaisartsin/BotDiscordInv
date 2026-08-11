@@ -1,4 +1,4 @@
-import os, asyncio, random
+import os, asyncio, random, re
 from datetime import datetime, timezone
 from io import BytesIO
 from pathlib import Path
@@ -213,8 +213,8 @@ BOT_ADMIN_FILE = PROJECT_ROOT / "config" / "BOT_ADMINS.txt"
 
 # ------------------- bot identity -------------------
 BOT_NAME = "Invest Learning Bot"
-BOT_VERSION = "0.39.1-beta"
-BOT_RELEASE_NAME = "Stabilized Adaptive Learning Views"
+BOT_VERSION = "0.39.2-beta"
+BOT_RELEASE_NAME = "Runtime UI Reliability Sweep"
 QUANTITY_DISPLAY_EPSILON = 1e-8
 BOT_ADMIN_ROLE_NAME = "Invest Bot Admin"
 STUDENT_ROLE_NAME = "Invest Student"
@@ -292,6 +292,11 @@ bot = commands.Bot(
 async def safe_followup(interaction: Interaction, **kwargs):
     private_response = bool(kwargs.get("ephemeral", False))
     view = kwargs.get("view")
+    # discord.py 2.7 distinguishes an omitted view from ``view=None`` when
+    # creating a response. Passing None makes the library call
+    # ``None.is_finished()``. Keep explicit None only for edit operations.
+    if view is None:
+        kwargs.pop("view", None)
     try:
         if interaction.response.is_done():
             kwargs.setdefault("wait", True)
@@ -5571,7 +5576,9 @@ def admin_audit_embed(
 
 def _feedback_excerpt(value: object, limit: int) -> str:
     text = discord.utils.escape_mentions(str(value or "").strip())
-    text = discord.utils.escape_markdown(text)
+    # Avoid discord.py 2.7's Python 3.13-deprecated positional ``re.sub`` call
+    # while keeping administrator feedback from injecting Markdown formatting.
+    text = re.sub(r"([\\`*_{}\[\]()<>#+\-.!|~])", r"\\\1", text)
     return text[:limit] or "—"
 
 
@@ -7602,7 +7609,7 @@ class PortfolioReviewView(OwnedView):
         )
         self.username = username
         self.show_pnl_attribution.label = tr("portfolio_pnl_button", self.language)
-        self.show_risk.label = tr("portfolio_risk_button", self.language)
+        self.check_portfolio_risk.label = tr("portfolio_risk_button", self.language)
         self.show_journal.label = tr("portfolio_journal_button", self.language)
         self.show_monthly_statement.label = tr("portfolio_statement_button", self.language)
         self.back_to_portfolio.label = tr("portfolio_back_button", self.language)

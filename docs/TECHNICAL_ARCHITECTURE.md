@@ -1,7 +1,7 @@
 # Technical Architecture and Operations
 
-Version: 0.39.1-beta
-Release: Stabilized Adaptive Learning Views
+Version: 0.39.2-beta
+Release: Runtime UI Reliability Sweep
 
 ## Module boundaries
 
@@ -94,7 +94,7 @@ without restarting the bot.
 
 ## Automated verification
 
-The following checks were executed successfully for v0.39.1-beta. They use
+The following checks were executed successfully for v0.39.2-beta. They use
 temporary databases or read-only diagnostics and do not contact Discord or the
 configured AI provider:
 
@@ -102,15 +102,18 @@ configured AI provider:
 py -3.13 -m unittest discover -s tests -v
 py -3.13 -m compileall -q bot tests tools
 py -3.13 tools/run_release_audit.py
+py -3.13 tools/run_source_health_audit.py
 py -3.13 tools/run_accessibility_audit.py
 py -3.13 tools/report_localization.py
 py -3.13 tools/run_rag_evaluations.py --suite retrieval
 py -3.13 -m pip check
 ```
 
-The 60-test suite uses temporary real SQLite databases and covers language,
+The 64-test suite uses temporary real SQLite databases and covers language,
 onboarding, optional goals, multi-question assessment evidence, reflection-weighted XP,
-portfolio buy/sell, a seeded simulation, restart persistence, and catalog completeness. The migration suite
+portfolio buy/sell, every concrete Discord UI constructor, the complete portfolio
+Review navigation, absent-view compatibility, a seeded simulation, restart persistence,
+and catalog completeness. The migration suite
 covers a fresh store, an upgrade from schema version 1, user preservation, and
 idempotent repeated migration. Live Discord rendering, mobile clients, screen readers,
 and a real AI-provider outage remain owner-run checks in `RELEASE_CHECKLIST.md`.

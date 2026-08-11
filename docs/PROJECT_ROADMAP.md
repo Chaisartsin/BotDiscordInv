@@ -1,7 +1,7 @@
 # Invest Learning Bot — Roadmap to v1.0
 
 Last updated: 2026-08-11
-Current construction release: 0.39.1-beta — Stabilized Adaptive Learning Views
+Current construction release: 0.39.2-beta — Runtime UI Reliability Sweep
 
 ## Product Goal
 
@@ -329,11 +329,11 @@ were added without execution in v0.33.0-beta and passed during the v0.39.1 stabi
 - [ ] Run the owner-led Priority 15 assessment checks
 - [ ] Run the owner-led Priority 16 localization report and client audit
 - [ ] Run the owner-led Priority 17 personalization matrix
-- [ ] Restart the bot with v0.39.1-beta
+- [ ] Restart the bot with v0.39.2-beta
 
 ## Next Construction Slice
 
-Priority 17 implementation and the v0.39.1 automated stabilization pass are complete. The release is awaiting the owner-run personalization matrix,
+Priority 17 implementation and the v0.39.2 runtime UI reliability sweep are complete. The release is awaiting the owner-run personalization matrix,
 assessment, curriculum, journey, bilingual Discord-client, degraded-AI, and rollback checks documented in
 `RELEASE_CHECKLIST.md`, `BEGINNER_TUTORIAL.md`, `CORE_CURRICULUM.md`, and
 `LEARNING_ASSESSMENT.md`, `PERSONALIZATION.md`, `LOCALIZATION_ACCESSIBILITY_AUDIT.md`, and
