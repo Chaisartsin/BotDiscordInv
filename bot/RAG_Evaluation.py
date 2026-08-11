@@ -36,7 +36,10 @@ RETRIEVAL_PARITY_CASES = (
     },
     {
         "category": "orders_costs",
-        "expected_datasets": {"orders_research"},
+        # SET's order-type entry is also a first-party, directly relevant result.
+        # Dataset provenance and question taxonomy are intentionally separate:
+        # ``thai_set`` does not mean every entry is only about regulation.
+        "expected_datasets": {"orders_research", "thai_set"},
         "english": "How do market orders differ from limit orders?",
         "thai": "คำสั่ง market order ต่างจาก limit order อย่างไร",
     },

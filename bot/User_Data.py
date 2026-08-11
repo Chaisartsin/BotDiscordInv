@@ -898,6 +898,45 @@ def update_stats(user_id: int, username: str, pnl: int, _store_path: str):
     _write_all(rows)
     return newly_unlocked
 
+
+@_serialized_store_operation
+def apply_simulation_result(
+    user_id: int,
+    username: str,
+    _store_path: str,
+    pnl: int,
+    *,
+    required_cash: int = 0,
+) -> dict:
+    """Atomically apply one simulation result to the current learner state."""
+    rows = _read_all()
+    row = _ensure_row(rows, user_id, username)
+    if not bool(int(row.get("onboarding_complete", 0))):
+        raise ValueError("tutorial completion is required")
+    before = int(row.get("money", 0))
+    required = max(0, int(required_cash))
+    if required > before:
+        raise ValueError("the prepared position exceeds current simulated cash")
+
+    applied_pnl = int(pnl)
+    row["money"] = before + applied_pnl
+    row["rounds"] = int(row.get("rounds", 0)) + 1
+    if applied_pnl > 0:
+        row["total_gain"] = int(row.get("total_gain", 0)) + applied_pnl
+        row["wins"] = int(row.get("wins", 0)) + 1
+    elif applied_pnl < 0:
+        row["total_loss"] = int(row.get("total_loss", 0)) + abs(applied_pnl)
+        row["losses"] = int(row.get("losses", 0)) + 1
+    newly_unlocked = _refresh_badges(row)
+    rows[user_id] = row
+    _write_all(rows)
+    return {
+        "before": before,
+        "money": int(row["money"]),
+        "pnl": applied_pnl,
+        "new_badges": newly_unlocked,
+    }
+
 @_serialized_store_operation
 def get_user_stats(user_id: int, username: str, _store_path: str) -> dict:
     # Ensure user exists

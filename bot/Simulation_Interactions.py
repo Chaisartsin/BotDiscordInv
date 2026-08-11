@@ -7,7 +7,11 @@ from dataclasses import dataclass
 from .GenGraph import generate_stock_graph, trend_from_csv
 from .Invest_Logic import compute_trade_size, generate_scenario, simulate_outcome
 from .Market_Realism import stable_seed
-from .User_Data import record_learning_activity, set_user_money, update_stats
+from .User_Data import (
+    apply_simulation_result,
+    get_user_money,
+    record_learning_activity,
+)
 
 
 @dataclass(frozen=True)
@@ -52,7 +56,12 @@ class SimulationInteractionService:
             experience_level=experience_level,
         )
         cap = compute_trade_size(10**9, money, scenario.difficulty)
-        amount = max(100, min(int(requested_amount), cap))
+        requested = int(requested_amount)
+        if requested <= 0:
+            raise ValueError("requested_amount must be positive")
+        if cap <= 0:
+            raise ValueError("positive simulated cash is required")
+        amount = min(requested, cap)
         return PreparedSimulation(
             seed=normalized_seed,
             graph=graph,
@@ -60,7 +69,7 @@ class SimulationInteractionService:
             scenario=scenario,
             position_limit=cap,
             requested_amount=amount,
-            clamped=amount != requested_amount,
+            clamped=amount != requested,
         )
 
     def complete_choice(
@@ -74,19 +83,20 @@ class SimulationInteractionService:
         requested_amount: int,
         lesson_goal: int,
     ) -> dict:
-        new_money, pnl, size, meta = simulate_outcome(
+        current_money = get_user_money(user_id, username, self.store_path)
+        _calculated_money, pnl, size, meta = simulate_outcome(
             choice,
             scenario,
-            money,
+            current_money,
             requested_amount=requested_amount,
         )
-        new_badges = update_stats(
+        applied = apply_simulation_result(
             user_id,
             username,
-            pnl,
             self.store_path,
+            pnl,
+            required_cash=(size if str(choice).strip().upper() == "BUY" else 0),
         )
-        set_user_money(user_id, self.store_path, new_money)
         try:
             mission_update = record_learning_activity(
                 user_id,
@@ -98,10 +108,10 @@ class SimulationInteractionService:
         except Exception:
             mission_update = None
         return {
-            "money": new_money,
+            "money": applied["money"],
             "pnl": pnl,
             "size": size,
             "meta": meta,
-            "new_badges": new_badges,
+            "new_badges": applied["new_badges"],
             "mission_update": mission_update,
         }

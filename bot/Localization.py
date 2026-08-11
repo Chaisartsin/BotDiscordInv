@@ -163,8 +163,8 @@ COPY: dict[str, dict[str, str]] = {
     "health_label_ready": {"english": "ready", "thai": "พร้อม"},
     "health_runtime": {"english": "Runtime signals", "thai": "สัญญาณขณะทำงาน"},
     "health_runtime_value": {
-        "english": "Discord latency: **{latency:.0f} ms** • errors in 24h: **{errors}** • file-authorized admins: **{admins}**",
-        "thai": "ความหน่วง Discord: **{latency:.0f} มิลลิวินาที** • ข้อผิดพลาดใน 24 ชม.: **{errors}** • ผู้ดูแลที่อนุญาตในไฟล์: **{admins}**",
+        "english": "Discord latency: **{latency:.0f} ms** • errors in 24h: **{errors}** • AI client: **{ai}** • file-authorized admins: **{admins}**",
+        "thai": "ความหน่วง Discord: **{latency:.0f} มิลลิวินาที** • ข้อผิดพลาดใน 24 ชม.: **{errors}** • ไคลเอนต์ AI: **{ai}** • ผู้ดูแลที่อนุญาตในไฟล์: **{admins}**",
     },
     "health_privacy_footer": {
         "english": "No secrets, question text, portfolios, or simulated balances are shown.",
@@ -501,6 +501,20 @@ COPY: dict[str, dict[str, str]] = {
     "modal_sell_reason_label": {"english": "Why sell now?", "thai": "ทำไมจึงต้องการขายตอนนี้?"},
     "modal_sell_reason_placeholder": {"english": "For example: goal reached, risk increased, or thesis changed", "thai": "เช่น ถึงเป้าหมาย ความเสี่ยงเพิ่ม หรือแผนเดิมเปลี่ยน"},
     "error_amount_whole": {"english": "The amount must be a whole number, for example 1000.", "thai": "จำนวนเงินต้องเป็นเลขจำนวนเต็ม เช่น 1000"},
+    "error_amount_positive": {"english": "The amount must be greater than zero.", "thai": "จำนวนเงินต้องมากกว่าศูนย์"},
+    "error_simulation_no_cash": {"english": "This account has no positive simulated cash available for a new position. Ask an administrator to reset the simulation balance if needed.", "thai": "บัญชีนี้ไม่มีเงินสดจำลองที่เป็นบวกสำหรับเปิดสถานะใหม่ หากจำเป็นให้ติดต่อผู้ดูแลเพื่อรีเซ็ตยอดจำลอง"},
+    "portfolio_tutorial_required": {
+        "english": "Complete the `/start` tutorial before opening portfolio tools. The checkpoint can be retried and does not permanently restrict you.",
+        "thai": "โปรดทำบทแนะนำใน `/start` ให้เสร็จก่อนเปิดเครื่องมือพอร์ต คุณลองทำจุดตรวจความรู้ใหม่ได้และระบบจะไม่จำกัดคุณถาวร",
+    },
+    "simulation_tutorial_required": {
+        "english": "Complete the `/start` tutorial before continuing this simulation. Reopen `/simulate` after the checkpoint is passed.",
+        "thai": "โปรดทำบทแนะนำใน `/start` ให้เสร็จก่อนทำสถานการณ์จำลองต่อ เมื่อผ่านจุดตรวจความรู้แล้วให้เปิด `/simulate` ใหม่",
+    },
+    "simulation_session_changed": {
+        "english": "Your tutorial or simulated cash changed after this exercise opened, so the result was not applied. Run `/simulate` again to use the current account state.",
+        "thai": "สถานะบทแนะนำหรือยอดเงินจำลองเปลี่ยนหลังเปิดแบบฝึกนี้ ระบบจึงยังไม่บันทึกผล โปรดใช้ `/simulate` ใหม่เพื่อใช้สถานะบัญชีล่าสุด",
+    },
     "error_sale_amount_whole": {"english": "The sale value must be a whole number, or leave it blank to sell the full position.", "thai": "มูลค่าที่ขายต้องเป็นเลขจำนวนเต็ม หรือเว้นว่างเพื่อขายทั้งหมด"},
     "modal_simulation_title": {"english": "Five-day simulation", "thai": "สถานการณ์จำลองห้าวัน"},
     "modal_simulation_amount_label": {"english": "Simulated position size", "thai": "ขนาดสถานะจำลอง"},

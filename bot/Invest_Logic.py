@@ -70,11 +70,19 @@ def _pick_difficulty(
 def compute_trade_size(max_cap: int, bankroll: int, difficulty: int) -> int:
     """
     Cap the trade size based on bankroll and difficulty.
-    Uses abs(bankroll) so it still works if user money is negative.
+    Exposure never exceeds available simulated cash and is unavailable when
+    the account has no positive cash.
     """
     difficulty = max(1, min(5, difficulty))
     scale = {1: 0.15, 2: 0.20, 3: 0.25, 4: 0.30, 5: 0.35}[difficulty]
-    return max(100, min(int(abs(bankroll) * scale), max_cap))
+    available_cash = max(0, int(bankroll))
+    if available_cash == 0:
+        return 0
+    return min(
+        available_cash,
+        max(1, int(available_cash * scale)),
+        max(0, int(max_cap)),
+    )
 
 
 def generate_scenario(
@@ -470,9 +478,56 @@ def generate_news(
         )
         brief = {"bias": "mixed", "pros": [], "cons": [], "signals": []}
 
+    normalized_items = []
+    if isinstance(items, list):
+        for item in items:
+            if not isinstance(item, dict):
+                continue
+            headline = str(item.get("headline", "") or "").strip()[:180]
+            blurb = str(item.get("blurb", "") or "").strip()[:500]
+            if headline:
+                normalized_items.append(
+                    {"headline": headline, "blurb": blurb}
+                )
+
+    if not normalized_items:
+        generation_status = "service_unavailable"
+        normalized_items = (
+            [{
+                "headline": "บริษัทประกาศกลยุทธ์ใหม่",
+                "blurb": "บริษัทเปลี่ยนทิศทางธุรกิจ ทำให้ผู้เรียนต้องแยกหลักฐานบริษัทออกจากภาวะตลาด",
+            }]
+            if language == "thai"
+            else [{
+                "headline": "Company announces a new strategy",
+                "blurb": "A change in business direction asks learners to separate company evidence from market conditions.",
+            }]
+        )
+
+    if not isinstance(brief, dict):
+        brief = {}
+    normalized_bias = str(brief.get("bias", "mixed") or "mixed").lower()
+    if normalized_bias not in {"bullish", "bearish", "mixed"}:
+        normalized_bias = "mixed"
+
+    def normalized_brief_list(key: str) -> list[str]:
+        values = brief.get(key, [])
+        if not isinstance(values, list):
+            return []
+        return [
+            str(value).strip()[:500]
+            for value in values[:5]
+            if str(value).strip()
+        ]
+
     return {
-        "items": items[:8],
-        "brief": brief,
+        "items": normalized_items[:8],
+        "brief": {
+            "bias": normalized_bias,
+            "pros": normalized_brief_list("pros"),
+            "cons": normalized_brief_list("cons"),
+            "signals": normalized_brief_list("signals"),
+        },
         "generation_status": generation_status,
     }
 
@@ -499,7 +554,11 @@ def simulate_outcome(
     part of the beginner scenario; ordinary portfolio sales are handled only
     when the learner already owns the asset.
     """
-    base = max(1, int(requested_amount))
+    base = int(requested_amount)
+    if base <= 0:
+        raise ValueError("requested_amount must be positive")
+    if choice.strip().lower() == "buy" and base > max(0, int(money)):
+        raise ValueError("requested_amount cannot exceed available simulated cash")
     difficulty = max(1, min(5, int(scenario.difficulty)))
 
     if simulation_seed is None:

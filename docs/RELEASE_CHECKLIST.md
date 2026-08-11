@@ -20,11 +20,10 @@ checks; construction work does not count as release verification.
 py -3.13 tools/run_release_audit.py
 py -3.13 tools/run_accessibility_audit.py
 py -3.13 tools/report_localization.py
-py -3.13 -m unittest tests.test_release_stability
-py -3.13 -m unittest tests.test_user_journeys
-py -3.13 -m unittest tests.test_database_migrations
-py -3.13 -m unittest tests.test_localization_completeness
-py -3.13 -m unittest tests.test_personalization
+py -3.13 -m unittest discover -s tests -v
+py -3.13 -m compileall -q bot tests tools
+py -3.13 tools/run_rag_evaluations.py --suite retrieval
+py -3.13 -m pip check
 ```
 
 - [ ] Run the separate English/Thai RAG evaluation suite documented in `docs/RAG_GOVERNANCE.md`.

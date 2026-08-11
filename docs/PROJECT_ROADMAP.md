@@ -1,7 +1,7 @@
 # Invest Learning Bot — Roadmap to v1.0
 
-Last updated: 2026-08-09  
-Current construction release: 0.39.0-beta — Adaptive Learning Views
+Last updated: 2026-08-11
+Current construction release: 0.39.1-beta — Stabilized Adaptive Learning Views
 
 ## Product Goal
 
@@ -189,8 +189,9 @@ and answer text are not retained. Owner-only answer controls collect helpful, un
 or incorrect ratings, while File Admins receive server-scoped weak-area, unanswered-topic,
 English/Thai, feedback, review, and citation summaries. The reusable evaluation suite
 defines separate English and Thai retrieval cases plus adversarial scam, guaranteed-return,
-misinformation, and personal-advice prompts. Per the project owner's request, these cases
-were added but not executed during construction.
+misinformation, and personal-advice prompts. The v0.39.1 stabilization pass executed the
+local retrieval cases at 8/8 in each language; live adversarial AI-provider calls remain
+an owner-run release check.
 
 ## Phase 7 — Classroom and Teacher Tools
 
@@ -244,8 +245,8 @@ Implementation note: v0.33.0-beta turns `Main.py` into the composition root for 
 command, view/modal, localization, permission, portfolio, simulation, administration,
 configuration, and error-handling services. It adds a central translator, lazy AI-client
 startup, configuration validation, exact dependency pins, privacy-safe structured logs,
-a private administrator health screen, and owner-run full-journey and migration suites.
-The suites were added but not executed during construction at the project owner's request.
+a private administrator health screen, and full-journey and migration suites. Those suites
+were added without execution in v0.33.0-beta and passed during the v0.39.1 stabilization pass.
 
 ## Deliberately Deferred
 
@@ -282,14 +283,14 @@ The suites were added but not executed during construction at the project owner'
 - [x] Complete and verify the Better Portfolio Analysis extension
 - [x] Complete and verify the Phase 5 learning-first leaderboard and ranking privacy
 - [x] Complete the Phase 6 RAG governance implementation and evaluation definitions
-- [ ] Run the owner-led RAG evaluation suite
+- [ ] Run the owner-led live adversarial RAG evaluation suite
 - [x] Supersede the unrestarted v0.31.0-beta build with v0.32.0-beta
 - [x] Complete the Phase 8 localization and accessibility implementation
 - [ ] Run the owner-led English/Thai mobile and screen-reader audit
 - [x] Supersede the unrestarted v0.32.0-beta build with v0.33.0-beta
 - [x] Remove the interrupted Priority 10 classroom/cohort implementation
 - [x] Complete the Priority 11 technical restructuring implementation
-- [ ] Run the owner-led Priority 11 journey and migration suites
+- [x] Run the Priority 11 journey and migration suites
 - [x] Complete the Priority 12 repair and stabilization implementation
 - [x] Add a read-only static release audit and repeatable release/rollback checklist
 - [x] Allow `/help`, `/about`, and `/settings` before Student-role enrollment
@@ -328,11 +329,11 @@ The suites were added but not executed during construction at the project owner'
 - [ ] Run the owner-led Priority 15 assessment checks
 - [ ] Run the owner-led Priority 16 localization report and client audit
 - [ ] Run the owner-led Priority 17 personalization matrix
-- [ ] Restart the bot with v0.39.0-beta
+- [ ] Restart the bot with v0.39.1-beta
 
 ## Next Construction Slice
 
-Priority 17 implementation is complete and awaiting the owner-run personalization matrix, localization report,
+Priority 17 implementation and the v0.39.1 automated stabilization pass are complete. The release is awaiting the owner-run personalization matrix,
 assessment, curriculum, journey, bilingual Discord-client, degraded-AI, and rollback checks documented in
 `RELEASE_CHECKLIST.md`, `BEGINNER_TUTORIAL.md`, `CORE_CURRICULUM.md`, and
 `LEARNING_ASSESSMENT.md`, `PERSONALIZATION.md`, `LOCALIZATION_ACCESSIBILITY_AUDIT.md`, and

@@ -1,7 +1,7 @@
 # Technical Architecture and Operations
 
-Version: 0.39.0-beta
-Release: Adaptive Learning Views
+Version: 0.39.1-beta
+Release: Stabilized Adaptive Learning Views
 
 ## Module boundaries
 
@@ -87,30 +87,30 @@ The private screen reports:
 - command registration and Command Center coverage;
 - RAG readiness and indexed-entry count;
 - latest verified-backup age;
-- Discord latency, recent error count, and administrator allowlist count.
+- Discord latency, recent error count, AI-client state, and administrator allowlist count.
 
 The screen exposes no credentials or learner financial data and can be refreshed
 without restarting the bot.
 
-## Owner-run integration suites
+## Automated verification
 
-The following suites are included but were not executed during this construction
-pass at the project owner's request:
+The following checks were executed successfully for v0.39.1-beta. They use
+temporary databases or read-only diagnostics and do not contact Discord or the
+configured AI provider:
 
 ```powershell
-py -3.13 -m unittest tests.test_user_journeys
-py -3.13 -m unittest tests.test_database_migrations
-py -3.13 -m unittest tests.test_release_stability
-py -3.13 -m unittest tests.test_curriculum
-py -3.13 -m unittest tests.test_learning_assessment
-py -3.13 -m unittest tests.test_localization_completeness
-py -3.13 -m unittest tests.test_personalization
-py -3.13 tools/report_localization.py
+py -3.13 -m unittest discover -s tests -v
+py -3.13 -m compileall -q bot tests tools
 py -3.13 tools/run_release_audit.py
+py -3.13 tools/run_accessibility_audit.py
+py -3.13 tools/report_localization.py
+py -3.13 tools/run_rag_evaluations.py --suite retrieval
+py -3.13 -m pip check
 ```
 
-The journey suite uses a temporary real SQLite database and covers language,
+The 60-test suite uses temporary real SQLite databases and covers language,
 onboarding, optional goals, multi-question assessment evidence, reflection-weighted XP,
 portfolio buy/sell, a seeded simulation, restart persistence, and catalog completeness. The migration suite
 covers a fresh store, an upgrade from schema version 1, user preservation, and
-idempotent repeated migration.
+idempotent repeated migration. Live Discord rendering, mobile clients, screen readers,
+and a real AI-provider outage remain owner-run checks in `RELEASE_CHECKLIST.md`.

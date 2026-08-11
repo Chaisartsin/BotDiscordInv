@@ -16,6 +16,8 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 MAIN_PATH = PROJECT_ROOT / "bot" / "Main.py"
 COMMANDS_PATH = PROJECT_ROOT / "bot" / "Commands.py"
 SIMULATION_PATH = PROJECT_ROOT / "bot" / "Simulation_Interactions.py"
+PORTFOLIO_PATH = PROJECT_ROOT / "bot" / "Portfolio_Interactions.py"
+USER_DATA_PATH = PROJECT_ROOT / "bot" / "User_Data.py"
 INVEST_LOGIC_PATH = PROJECT_ROOT / "bot" / "Invest_Logic.py"
 LEARNING_CONTENT_PATH = PROJECT_ROOT / "bot" / "Learning_Content.py"
 
@@ -125,6 +127,8 @@ def main() -> int:
         filename=str(COMMANDS_PATH),
     )
     simulation_source = SIMULATION_PATH.read_text(encoding="utf-8")
+    portfolio_source = PORTFOLIO_PATH.read_text(encoding="utf-8")
+    user_data_source = USER_DATA_PATH.read_text(encoding="utf-8")
     invest_logic_source = INVEST_LOGIC_PATH.read_text(encoding="utf-8")
     learning_content_source = LEARNING_CONTENT_PATH.read_text(encoding="utf-8")
 
@@ -156,12 +160,19 @@ def main() -> int:
         "guided tutorial practice": "handle_practice",
         "tutorial checkpoint": "handle_checkpoint_answer",
         "checkpoint completion persistence": "complete_onboarding(self.user_id, self.username, store_path)",
+        "one-time command-tree synchronization": 'if not getattr(bot, "_command_tree_synced", False)',
     }
     for label, marker in required_source_contracts.items():
         if marker not in main_source:
             findings.append(f"ERROR missing {label} contract.")
     if "position_limit=cap" not in simulation_source:
         findings.append("ERROR prepared simulation does not expose its position limit.")
+    if "apply_simulation_result(" not in simulation_source:
+        findings.append("ERROR simulation completion does not use the atomic result update.")
+    if "def apply_simulation_result(" not in user_data_source:
+        findings.append("ERROR atomic simulation result persistence is missing.")
+    if "def _require_onboarding(" not in portfolio_source:
+        findings.append("ERROR portfolio service mutations do not enforce tutorial completion.")
     if "TUTORIAL_CHECKPOINTS" not in learning_content_source:
         findings.append("ERROR tutorial checkpoint content is missing.")
     if 'choice_upper not in {"BUY", "HOLD"}' not in invest_logic_source:

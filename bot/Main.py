@@ -213,8 +213,8 @@ BOT_ADMIN_FILE = PROJECT_ROOT / "config" / "BOT_ADMINS.txt"
 
 # ------------------- bot identity -------------------
 BOT_NAME = "Invest Learning Bot"
-BOT_VERSION = "0.39.0-beta"
-BOT_RELEASE_NAME = "Adaptive Learning Views"
+BOT_VERSION = "0.39.1-beta"
+BOT_RELEASE_NAME = "Stabilized Adaptive Learning Views"
 QUANTITY_DISPLAY_EPSILON = 1e-8
 BOT_ADMIN_ROLE_NAME = "Invest Bot Admin"
 STUDENT_ROLE_NAME = "Invest Student"
@@ -624,7 +624,68 @@ def _file_from_path(path: str) -> File | None:
 def _analysis_fee(difficulty: int, bankroll: int) -> int:
     difficulty = max(1, min(5, int(difficulty)))
     rate_table = {1: 0.005, 2: 0.01, 3: 0.015, 4: 0.02, 5: 0.025}
-    return max(1, int(abs(bankroll) * rate_table[difficulty]))
+    available_cash = max(0, int(bankroll))
+    if available_cash == 0:
+        return 0
+    return min(
+        available_cash,
+        max(1, int(available_cash * rate_table[difficulty])),
+    )
+
+
+def _clip_text(value: object, limit: int) -> str:
+    """Bound generated copy without splitting a final word when possible."""
+    if int(limit) <= 0:
+        return ""
+    text = str(value or "").strip()
+    if len(text) <= limit:
+        return text
+    shortened = text[: max(1, limit - 1)].rsplit(" ", 1)[0].rstrip()
+    return (shortened or text[: max(1, limit - 1)]).rstrip() + "…"
+
+
+def _fit_lines(
+    lines: list[str],
+    limit: int,
+    *,
+    omitted_template: str = "… {count} more",
+) -> str:
+    """Fit complete list rows inside a Discord text limit with an omission count."""
+    return _fit_lines_with_count(
+        lines,
+        limit,
+        omitted_template=omitted_template,
+    )[0]
+
+
+def _fit_lines_with_count(
+    lines: list[str],
+    limit: int,
+    *,
+    omitted_template: str = "… {count} more",
+) -> tuple[str, int]:
+    """Return bounded rows and the number of complete source rows displayed."""
+    clean_lines = [str(line).strip() for line in lines if str(line).strip()]
+    if not clean_lines:
+        return "—", 0
+    full_text = "\n".join(clean_lines)
+    if len(full_text) <= limit:
+        return full_text, len(clean_lines)
+
+    visible: list[str] = []
+    for index, line in enumerate(clean_lines):
+        remaining = len(clean_lines) - index - 1
+        suffix = omitted_template.format(count=remaining) if remaining else ""
+        candidate = "\n".join([*visible, line, suffix] if suffix else [*visible, line])
+        if len(candidate) > limit:
+            omitted = len(clean_lines) - len(visible)
+            suffix = omitted_template.format(count=omitted)
+            candidate = "\n".join([*visible, suffix])
+            fitted = candidate if len(candidate) <= limit else _clip_text(candidate, limit)
+            return fitted, len(visible)
+        visible.append(line)
+
+    return "\n".join(visible), len(visible)
 
 
 EXPERIENCE_LABELS = {
@@ -3421,7 +3482,11 @@ def time_skip_result_embed(
     if position_lines and not policy.beginner:
         em.add_field(
             name="การเคลื่อนไหวของสินทรัพย์",
-            value="\n".join(position_lines),
+            value=_fit_lines(
+                position_lines,
+                1024,
+                omitted_template="… อีก {count} สถานะ (ดูรายละเอียดในภาพรวมพอร์ต)",
+            ),
             inline=False,
         )
     time_result = time_result or {}
@@ -5562,7 +5627,8 @@ def beta_feedback_report_embed(
         report_id = _feedback_excerpt(entry.get("feedback_id"), 16)
         area = _feedback_excerpt(entry.get("area"), 80)
         author = _feedback_excerpt(entry.get("username"), 80)
-        details = _feedback_excerpt(entry.get("details"), 750)
+        # Eight entries share Discord's 6,000-character aggregate embed limit.
+        details = _feedback_excerpt(entry.get("details"), 450)
         em.add_field(
             name=f"#{report_id} • {area} • {rating_text}",
             value=f"{details}\n{author} • {timestamp} UTC"[:1024],
@@ -9412,6 +9478,21 @@ class InvestView(ErrorHandledView):
         self.analysis_done = False
         self._cached_news = None  # {items, brief}
 
+    async def _require_tutorial(self, interaction: Interaction) -> bool:
+        progress = get_learning_progress(
+            self.user_id,
+            self.username,
+            self.store_path,
+        )
+        if progress["onboarding_complete"]:
+            return True
+        await safe_followup(
+            interaction,
+            content=tr("simulation_tutorial_required", self.language),
+            ephemeral=True,
+        )
+        return False
+
     def _lock_main_buttons(self):
         for child in self.children:
             if (
@@ -9424,7 +9505,12 @@ class InvestView(ErrorHandledView):
     async def _send_news_embed(self, interaction: Interaction, news: dict):
         items = news.get("items", [])
         shown = items[:7] if len(items) >= 5 else items
-        lines = [f"• **{i.get('headline','')}** — {i.get('blurb','')}" for i in shown]
+        lines = [
+            f"• **{_clip_text(i.get('headline', ''), 180)}** — "
+            f"{_clip_text(i.get('blurb', ''), 420)}"
+            for i in shown
+            if isinstance(i, dict) and str(i.get("headline", "")).strip()
+        ]
         separation_notice = (
             "⚠️ **เนื้อหาสมมติที่ AI สร้าง — ไม่ใช่ข่าวจริง ไม่มีแหล่งข่าวภายนอก และห้ามใช้เป็นข้อมูลซื้อขาย**\n\n"
             if self.language == "thai"
@@ -9436,8 +9522,6 @@ class InvestView(ErrorHandledView):
                 if self.language == "thai"
                 else "**Fallback mode:** AI is unavailable, so locally generated basic practice news is shown instead.\n\n"
             )
-        desc = separation_notice + ("\n".join(lines) or "ไม่มีข่าวสมมติ")
-
         cost = _analysis_fee(self.scenario.difficulty, self.money)
         pct_map = {1: 0.5, 2: 1.0, 3: 1.5, 4: 2.0, 5: 2.5}
         pct = pct_map.get(int(self.scenario.difficulty), 1.0)
@@ -9447,6 +9531,13 @@ class InvestView(ErrorHandledView):
             if self.language == "thai"
             else f"\n\nWarning: **Analyze news (simulated fee)** deducts **{pct:.1f}%** of simulated cash (about ${cost:,}) to open a deeper educational explanation."
         )
+        empty_news = "ไม่มีข่าวสมมติ" if self.language == "thai" else "No fictional news is available."
+        room_for_news = max(
+            0,
+            4096 - len(separation_notice) - len(disclaimer) - 4,
+        )
+        news_body = _clip_text("\n".join(lines) or empty_news, room_for_news)
+        description = separation_notice + news_body + disclaimer
 
         embed = Embed(
             title=(
@@ -9454,7 +9545,7 @@ class InvestView(ErrorHandledView):
                 if self.language == "thai"
                 else "🧪 AI-generated fictional company scenario news"
             ),
-            description=desc + disclaimer,
+            description=description,
             color=discord.Color.dark_teal(),
         )
         embed.set_footer(
@@ -9480,6 +9571,8 @@ class InvestView(ErrorHandledView):
                 content="This session belongs to another user.",
                 ephemeral=True,
             )
+            return
+        if not await self._require_tutorial(interaction):
             return
 
         if choice == "Read News":
@@ -9539,8 +9632,12 @@ class InvestView(ErrorHandledView):
                         if company_low not in blurb.lower():
                             it["blurb"] = (
                                 f"{blurb} (เกี่ยวข้องกับ {company})"
-                                if blurb
+                                if self.language == "thai" and blurb
                                 else f"อัปเดตเกี่ยวกับ {company}"
+                                if self.language == "thai"
+                                else f"{blurb} (related to {company})"
+                                if blurb
+                                else f"Update related to {company}"
                             )
                         merged.append(it)
 
@@ -9561,8 +9658,12 @@ class InvestView(ErrorHandledView):
                                 if company_low not in blurb.lower():
                                     it["blurb"] = (
                                         f"{blurb} (เกี่ยวข้องกับ {company})"
-                                        if blurb
+                                        if self.language == "thai" and blurb
                                         else f"อัปเดตเกี่ยวกับ {company}"
+                                        if self.language == "thai"
+                                        else f"{blurb} (related to {company})"
+                                        if blurb
+                                        else f"Update related to {company}"
                                     )
                                 merged.append(it)
                     except Exception:
@@ -9618,15 +9719,23 @@ class InvestView(ErrorHandledView):
         )
         is_first_simulation = previous_rounds == 0
 
-        completion = SIMULATION_INTERACTIONS.complete_choice(
-            user_id=self.user_id,
-            username=self.username,
-            choice=choice,
-            scenario=self.scenario,
-            money=self.money,
-            requested_amount=self.requested_amount,
-            lesson_goal=len(LESSONS),
-        )
+        try:
+            completion = SIMULATION_INTERACTIONS.complete_choice(
+                user_id=self.user_id,
+                username=self.username,
+                choice=choice,
+                scenario=self.scenario,
+                money=self.money,
+                requested_amount=self.requested_amount,
+                lesson_goal=len(LESSONS),
+            )
+        except ValueError:
+            await safe_followup(
+                interaction,
+                content=tr("simulation_session_changed", self.language),
+                ephemeral=True,
+            )
+            return
         new_money = completion["money"]
         pnl = completion["pnl"]
         size = completion["size"]
@@ -9651,17 +9760,22 @@ class InvestView(ErrorHandledView):
         except (NotFound, HTTPException):
             pass
 
+        scope_labels = (
+            {"company": "บริษัท", "sector": "กลุ่มธุรกิจ", "market": "ตลาด"}
+            if self.language == "thai"
+            else {"company": "company", "sector": "sector", "market": "market"}
+        )
         event_labels = [
             (
                 f"{'วันที่' if self.language == 'thai' else 'Day'} {int(event.get('day', 0))} "
-                f"[{event.get('scope', 'company')}]: "
+                f"[{scope_labels.get(event.get('scope', 'company'), event.get('scope', 'company'))}]: "
                 f"{event.get('label', '') if self.language == 'thai' else event.get('label_english', event.get('label', ''))}"
             )
             for event in meta.get("events", [])
         ]
         market_context = (
             f"{meta.get('regime_label', 'ไม่ทราบสภาวะตลาด') if self.language == 'thai' else meta.get('regime_label_english', 'unknown market condition')}, "
-            f"{'ตลาดรวม' if self.language == 'thai' else 'company'} {market_return * 100:+.2f}% {'ใน 5 วัน' if self.language == 'thai' else 'over five days'}; "
+            f"{'บริษัท' if self.language == 'thai' else 'company'} {market_return * 100:+.2f}% {'ใน 5 วัน' if self.language == 'thai' else 'over five days'}; "
             f"{'ดัชนีตลาดกว้าง' if self.language == 'thai' else 'broad benchmark'} {float(meta.get('benchmark_return', 0.0)) * 100:+.2f}%; "
             + "; ".join(event_labels)
         )
@@ -9947,6 +10061,8 @@ class InvestView(ErrorHandledView):
                 ephemeral=True,
             )
             return
+        if not await self._require_tutorial(interaction):
+            return
         if not self.news_shown or not self._cached_news:
             await safe_followup(
                 interaction,
@@ -9970,10 +10086,20 @@ class InvestView(ErrorHandledView):
             )
             return
 
-        cost = _analysis_fee(self.scenario.difficulty, self.money)
-        new_money = self.money - cost
-        set_user_money(self.user_id, self.store_path, new_money)
-        self.money = new_money
+        current_money = get_user_money(
+            self.user_id,
+            self.username,
+            self.store_path,
+        )
+        cost = _analysis_fee(self.scenario.difficulty, current_money)
+        adjustment = adjust_user_money(
+            self.user_id,
+            self.username,
+            self.store_path,
+            -cost,
+        )
+        cost = -int(adjustment["applied_delta"])
+        self.money = adjustment["after"]
         self.analysis_done = True
 
         brief = self._cached_news.get("brief", {})
@@ -9993,11 +10119,25 @@ class InvestView(ErrorHandledView):
             language=self.language,
         )
 
-        rec_hint = {
-            "bullish": "แนวโน้มข่าวเอียงเชิงบวก: ฝึกพิจารณา Buy หรือรอจังหวะย่อที่ยืนยันด้วยปริมาณ",
-            "bearish": "แนวโน้มข่าวเอียงเชิงลบ: ฝึกพักเงินสดหรือขอข้อมูลเพิ่มจนกว่าจะมีหลักฐานชัดขึ้น",
-            "mixed": "แนวโน้มผสม: ฝึกพักเงินสด ลดขนาดสถานะ หรือขอข้อมูลเพิ่ม",
-        }.get(bias, "แนวโน้มไม่ชัด: ฝึกรอการยืนยันจากราคา/ปริมาณเพิ่มเติม")
+        rec_hints = (
+            {
+                "bullish": "แนวโน้มข่าวเอียงเชิงบวก: ฝึกเปรียบเทียบ Buy กับการรอหลักฐานยืนยันเพิ่ม",
+                "bearish": "แนวโน้มข่าวเอียงเชิงลบ: ฝึกเปรียบเทียบการพักเงินสดกับการขอข้อมูลเพิ่ม",
+                "mixed": "แนวโน้มผสม: ฝึกเปรียบเทียบการพักเงินสด การลดขนาดสถานะ และการขอข้อมูลเพิ่ม",
+            }
+            if self.language == "thai"
+            else {
+                "bullish": "Positive news bias: practice comparing Buy with waiting for more confirming evidence.",
+                "bearish": "Negative news bias: practice comparing Stay in Cash with requesting more information.",
+                "mixed": "Mixed news bias: practice comparing Stay in Cash, a smaller position, and requesting more information.",
+            }
+        )
+        rec_hint = rec_hints.get(
+            bias,
+            "แนวโน้มไม่ชัด: ฝึกรอหลักฐานยืนยันเพิ่ม"
+            if self.language == "thai"
+            else "Unclear bias: practice waiting for more confirming evidence.",
+        )
 
         sections = [
             (
@@ -10008,26 +10148,49 @@ class InvestView(ErrorHandledView):
         ]
         if pros:
             sections.append(
-                "**ปัจจัยหนุน**\n" + "\n".join(f"• {p}" for p in pros)
+                ("**ปัจจัยหนุน**\n" if self.language == "thai" else "**Supporting factors**\n")
+                + "\n".join(f"• {p}" for p in pros)
             )
         if cons:
             sections.append(
-                "**ปัจจัยกดดัน**\n" + "\n".join(f"• {c}" for c in cons)
+                ("**ปัจจัยกดดัน**\n" if self.language == "thai" else "**Risk factors**\n")
+                + "\n".join(f"• {c}" for c in cons)
             )
         if sigs:
             sections.append(
-                "**สัญญาณที่ควรจับตา**\n" + "\n".join(f"• {s}" for s in sigs)
+                ("**สัญญาณที่ควรจับตา**\n" if self.language == "thai" else "**Signals to monitor**\n")
+                + "\n".join(f"• {s}" for s in sigs)
             )
 
-        sections.append(f"**แนวโน้มข่าวรวม:** {bias}")
-        sections.append(f"**แนวทางฝึกตัดสินใจ:** {rec_hint}")
-        sections.append(
-            "**เหตุผลทิศทางกราฟ (TIP & REASON)**\n" + tip_reason
+        bias_display = (
+            {"bullish": "เชิงบวก", "bearish": "เชิงลบ", "mixed": "ผสม"}.get(bias, bias)
+            if self.language == "thai"
+            else bias
         )
         sections.append(
-            f"\n💸 หักค่าบริการวิเคราะห์แล้ว: **-${cost:,}** | ยอดเงินคงเหลือ: **${self.money:,}**\n"
-            "🛑 เพื่อการศึกษาเท่านั้น ไม่ใช่คำแนะนำการลงทุนจริง"
+            f"**{'แนวโน้มข่าวรวม' if self.language == 'thai' else 'Overall news bias'}:** {bias_display}"
         )
+        sections.append(
+            f"**{'แนวทางฝึกตัดสินใจ' if self.language == 'thai' else 'Decision-practice lens'}:** {rec_hint}"
+        )
+        sections.append(
+            (
+                "**เหตุผลทิศทางกราฟ**\n"
+                if self.language == "thai"
+                else "**Why the simulated path moved**\n"
+            )
+            + tip_reason
+        )
+        final_notice = (
+            f"💸 ค่าบริการวิเคราะห์จำลอง: **-${cost:,}** | เงินจำลองคงเหลือ: **${self.money:,}**\n"
+            "เพื่อการศึกษาเท่านั้น ไม่ใช่คำแนะนำการลงทุนจริง"
+            if self.language == "thai"
+            else f"💸 Simulated analysis fee: **-${cost:,}** | remaining simulated cash: **${self.money:,}**\n"
+            "For education only; this is not personal financial advice."
+        )
+        analysis_body = "\n\n".join(sections)
+        room_for_body = max(0, 4096 - len(final_notice) - 2)
+        description = _clip_text(analysis_body, room_for_body) + "\n\n" + final_notice
 
         em = Embed(
             title=(
@@ -10035,7 +10198,7 @@ class InvestView(ErrorHandledView):
                 if self.language == "thai"
                 else "🧪 Fictional scenario-news analysis"
             ),
-            description="\n\n".join(sections),
+            description=description,
             color=discord.Color.dark_orange(),
         )
         await safe_followup(
@@ -10132,7 +10295,7 @@ class NewsAnalysisView(ErrorHandledView):
         )
 
     @discord.ui.button(
-        label="วิเคราะห์ & คำแนะนำ (เสียเงินตามความยาก)",
+        label="Analyze news",
         style=discord.ButtonStyle.danger,
     )
     async def analyze(self, interaction: Interaction, button: discord.ui.Button):
@@ -10172,7 +10335,9 @@ async def on_ready():
     if not getattr(bot, "_catalog_translator_installed", False):
         await bot.tree.set_translator(DiscordCatalogTranslator())
         bot._catalog_translator_installed = True
-    await bot.tree.sync()
+    if not getattr(bot, "_command_tree_synced", False):
+        await bot.tree.sync()
+        bot._command_tree_synced = True
     command_health = inspect_command_tree(bot.tree, validate_command_coverage)
     if not command_health.healthy:
         STRUCTURED_LOGGER.log(
@@ -10578,33 +10743,42 @@ async def glossary(interaction: Interaction, term: str | None = None):
         )
         return
 
-    shown = matches[:25]
-    em = Embed(
-        title=f"📚 {tr('glossary_title', language)}",
-        description="\n\n".join(
-            f"**{name}**\n{definition}"
-            for name, definition in shown
-        ),
-        color=discord.Color.dark_blue(),
-    )
-    if len(matches) > len(shown):
-        em.set_footer(
-            text=tr(
-                "glossary_partial_footer",
-                language,
-                shown=len(shown),
-                total=len(matches),
-            )
-        )
-    else:
-        em.set_footer(
-            text=tr("glossary_complete_footer", language, total=len(matches))
-        )
+    em = glossary_results_embed(matches, language)
     await safe_followup(
         interaction,
         embed=em,
         ephemeral=interaction_prefers_private(interaction),
     )
+
+
+def glossary_results_embed(
+    matches: list[tuple[str, str]],
+    language: str = "english",
+) -> Embed:
+    """Render glossary matches without exceeding Discord's description limit."""
+    language = normalize_language(language)
+    rows = [f"**{name}**\n{definition}" for name, definition in matches]
+    description, shown_count = _fit_lines_with_count(
+        rows,
+        4096,
+        omitted_template=(
+            "… อีก {count} คำ โปรดค้นหาให้เฉพาะเจาะจงขึ้น"
+            if language == "thai"
+            else "… {count} more terms; use a narrower search"
+        ),
+    )
+    em = Embed(
+        title=f"📚 {tr('glossary_title', language)}",
+        description=description,
+        color=discord.Color.dark_blue(),
+    )
+    footer_key = (
+        "glossary_complete_footer"
+        if shown_count == len(rows)
+        else "glossary_partial_footer"
+    )
+    em.set_footer(text=tr(footer_key, language, shown=shown_count, total=len(rows)))
+    return em
 
 
 async def asset_symbol_autocomplete(
@@ -10674,12 +10848,24 @@ async def paper_portfolio(
     interaction: Interaction,
     user: discord.User | None = None,
 ):
-    target = user or interaction.user
     preferences = get_user_preferences(
         interaction.user.id,
         interaction.user.name,
         store_path,
     )
+    progress = get_learning_progress(
+        interaction.user.id,
+        interaction.user.name,
+        store_path,
+    )
+    if not progress["onboarding_complete"]:
+        await safe_followup(
+            interaction,
+            content=tr("portfolio_tutorial_required", preferences["language"]),
+            ephemeral=True,
+        )
+        return
+    target = user or interaction.user
     viewer_policy = user_personalization(
         interaction.user.id,
         interaction.user.name,
@@ -10934,6 +11120,13 @@ async def invest(
     amount: int,
     scenario_seed: int | str | None = None,
 ):
+    if int(amount) <= 0:
+        await safe_followup(
+            interaction,
+            content=tr("error_amount_positive", interaction_language(interaction)),
+            ephemeral=True,
+        )
+        return
     if not await consume_user_rate_limit(
         interaction,
         "ai_simulation",
@@ -10948,6 +11141,13 @@ async def invest(
     is_thai = preferences["language"] == "thai"
     text_only = preferences["visual_mode"] == "text_only"
     money = get_user_money(user_id, username, store_path)
+    if money <= 0:
+        await safe_followup(
+            interaction,
+            content=tr("error_simulation_no_cash", preferences["language"]),
+            ephemeral=True,
+        )
+        return
     
     stats = get_user_stats(user_id, username, store_path)
     progress = get_learning_progress(user_id, username, store_path)
@@ -11179,20 +11379,27 @@ async def dailynews(interaction: Interaction):
         f"`AI-generated fiction • no external source • {it['published'][:10]}`"
         for it in items
     ]
+    separation_notice = (
+        "⚠️ **ทุกหัวข้อด้านล่างเป็นเรื่องสมมติ ไม่มีแหล่งข่าวภายนอก และแยกจากคำตอบการศึกษาที่มีแหล่งอ้างอิง**\n\n"
+        if preferences["language"] == "thai"
+        else "⚠️ **Every item below is fictional, has no external news source, and is separate from sourced educational answers.**\n\n"
+    )
+    news_body = _fit_lines(
+        lines[:10],
+        max(1, 4096 - len(separation_notice)),
+        omitted_template=(
+            "… อีก {count} หัวข้อสมมติ"
+            if preferences["language"] == "thai"
+            else "… {count} more fictional items"
+        ),
+    )
     embed = Embed(
         title=(
             "🧪 ข่าวฝึกสมมติที่ AI สร้าง — ไม่ใช่ข่าวสด"
             if preferences["language"] == "thai"
             else "🧪 AI-generated practice headlines — not live news"
         ),
-        description=(
-            (
-                "⚠️ **ทุกหัวข้อด้านล่างเป็นเรื่องสมมติ ไม่มีแหล่งข่าวภายนอก และแยกจากคำตอบการศึกษาที่มีแหล่งอ้างอิง**\n\n"
-                if preferences["language"] == "thai"
-                else "⚠️ **Every item below is fictional, has no external news source, and is separate from sourced educational answers.**\n\n"
-            )
-            + "\n\n".join(lines[:10])
-        ),
+        description=separation_notice + news_body,
         color=discord.Color.dark_gold(),
     )
     embed.set_footer(
@@ -11560,7 +11767,9 @@ async def askinvest(interaction: Interaction, question: str):
             if is_thai
             else "💬 Investment Learning Tutor (reviewed knowledge base)"
         ),
-        description=answer[:4000],
+        # Reserve room under Discord's 6,000-character aggregate embed limit
+        # for citations, service status, category, personalization, and feedback.
+        description=_clip_text(answer, 3000),
         color=(
             discord.Color.orange()
             if result.get("generation_status") == "service_unavailable"

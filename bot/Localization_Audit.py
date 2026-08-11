@@ -25,7 +25,8 @@ CONTENT_LIMITS = {
     "term_name": 256,
     "term_definition": 1024,
     "question": 4096,
-    "answer": 80,
+    "answer": 4096,
+    "assessment_description": 4096,
     "explanation": 1024,
     "tutorial_title": 256,
     "tutorial_description": 4096,
@@ -120,6 +121,22 @@ def curriculum_findings() -> list[str]:
                     if not _present(option):
                         findings.append(f"MISSING {prefix}.answer.{index}")
                     _check_length(findings, f"{prefix}.answer.{index}", option, "answer")
+                rendered_question = (
+                    f"**{prompt or ''}**\n\n"
+                    + "\n\n".join(
+                        f"**{label}.** {option}"
+                        for label, option in zip(("A", "B", "C"), options)
+                    )
+                )
+                # Experienced-mode prompts add a short evidence-comparison prefix.
+                # Reserve room for that prefix while validating the exact surface
+                # used by assessment_question_embed rather than a button-label limit.
+                _check_length(
+                    findings,
+                    f"{prefix}.rendered_description",
+                    ("Compare evidence, uncertainty, and trade-offs. " + rendered_question),
+                    "assessment_description",
+                )
                 for index, explanation in enumerate(explanations or ()):
                     if not _present(explanation):
                         findings.append(f"MISSING {prefix}.explanation.{index}")

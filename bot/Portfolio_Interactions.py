@@ -4,11 +4,12 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from .Paper_Portfolio import portfolio_snapshot
+from .Paper_Portfolio import PortfolioError, portfolio_snapshot
 from .User_Data import (
     advance_portfolio_time,
     execute_portfolio_buy,
     execute_portfolio_sell,
+    get_learning_progress,
     get_portfolio_state,
 )
 
@@ -16,6 +17,11 @@ from .User_Data import (
 @dataclass(frozen=True)
 class PortfolioInteractionService:
     store_path: str
+
+    def _require_onboarding(self, user_id: int, username: str) -> None:
+        progress = get_learning_progress(user_id, username, self.store_path)
+        if not progress["onboarding_complete"]:
+            raise PortfolioError("complete the /start tutorial first")
 
     def state(self, user_id: int, username: str) -> dict:
         return get_portfolio_state(user_id, username, self.store_path)
@@ -38,6 +44,7 @@ class PortfolioInteractionService:
         reason: str | None,
         risk_plan: str | None,
     ) -> dict:
+        self._require_onboarding(user_id, username)
         return execute_portfolio_buy(
             user_id,
             username,
@@ -56,6 +63,7 @@ class PortfolioInteractionService:
         amount: float | None,
         reason: str | None,
     ) -> dict:
+        self._require_onboarding(user_id, username)
         return execute_portfolio_sell(
             user_id,
             username,
@@ -66,6 +74,7 @@ class PortfolioInteractionService:
         )
 
     def advance(self, user_id: int, username: str, market_days: int) -> dict:
+        self._require_onboarding(user_id, username)
         return advance_portfolio_time(
             user_id,
             username,

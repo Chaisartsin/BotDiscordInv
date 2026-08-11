@@ -171,6 +171,7 @@ def admin_health_embed(snapshot: dict, language: str = "english") -> discord.Emb
         inline=True,
     )
     permissions = snapshot["permissions"]
+    ai_status = snapshot["checks"].get("ai_client", "attention")
     embed.add_field(
         name=tr("health_runtime", language),
         value=tr(
@@ -178,6 +179,7 @@ def admin_health_embed(snapshot: dict, language: str = "english") -> discord.Emb
             language,
             latency=snapshot["latency_ms"],
             errors=snapshot["errors_24h"],
+            ai=tr(f"health_label_{ai_status}", language),
             admins=permissions.get("allowlist_count", 0),
         ),
         inline=False,

@@ -1,7 +1,7 @@
 # Personalization Contract
 
-Version: 0.39.0-beta
-Release: Adaptive Learning Views
+Version: 0.39.1-beta
+Release: Stabilized Adaptive Learning Views
 
 ## Purpose
 
