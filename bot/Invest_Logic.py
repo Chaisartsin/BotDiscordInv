@@ -12,6 +12,7 @@ from .Market_Realism import (
     stable_seed,
 )
 from .Personalization import personalization_policy
+from .Simulation_Learning import ai_unavailable_fallback
 
 
 @dataclass
@@ -236,6 +237,7 @@ def generate_scenario(
     
 
     generation_status = "generated"
+    fallback = ai_unavailable_fallback(company, sector, business, language)
     try:
         resp = ai.chat.completions.create(
             model=model_id,
@@ -246,23 +248,27 @@ def generate_scenario(
         txt = resp.choices[0].message.content.strip()
     except Exception:
         generation_status = "service_unavailable"
-        txt = (
-            "{'tone':'mixed','summary':'ภาวะไม่ชัดเจน ราคาผันผวน'}"
-            if language == "thai"
-            else "{'tone':'mixed','summary':'The outlook is uncertain and the price is volatile.'}"
+        return Scenario(
+            name=company,
+            sector=sector,
+            difficulty=difficulty,
+            stars=_stars(difficulty),
+            tone=fallback["tone"],
+            summary=fallback["summary"],
+            correct_action=fallback["correct_action"],
+            lesson=lesson,
+            business=business,
+            market_condition=None,
+            scenario_seed=None,
+            generation_status=generation_status,
         )
 
-    fallback_summary = (
-        "ภาวะไม่ชัดเจน ราคาผันผวน"
-        if language == "thai"
-        else "The outlook is uncertain and the price is volatile."
-    )
-    tone, summary = "mixed", fallback_summary
+    tone, summary = fallback["tone"], fallback["summary"]
     try:
         import json
         j = json.loads(txt.replace("'", '"'))
-        tone = (j.get("tone") or "mixed").lower()
-        summary = j.get("summary", fallback_summary)
+        tone = (j.get("tone") or fallback["tone"]).lower()
+        summary = j.get("summary", fallback["summary"])
     except Exception:
         pass
 

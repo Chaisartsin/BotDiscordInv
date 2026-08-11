@@ -33,6 +33,8 @@ REVIEW_MAX_AGE_DAYS = max(30, int(os.getenv("RAG_REVIEW_MAX_AGE_DAYS", "365")))
 SCHEMA_VERSION = 2
 EMBEDDING_DIMENSION = 384
 LINK_CHECK_PATH = DATA_DIR / "citation_links.json"
+DEFAULT_SOURCE_OWNER = "curriculum-owner"
+REVIEW_WARNING_DAYS = max(7, int(os.getenv("RAG_REVIEW_WARNING_DAYS", "45")))
 
 REQUIRED_COLUMNS = {
     "id",
@@ -187,16 +189,30 @@ def _document_with_governance(
 
 def _document_from_row(row: Dict[str, str], dataset_file: str) -> Dict[str, str]:
     title = _clean(row["title"])
-    text = "\n".join(
-        [
-            f"หัวข้อ: {title}",
-            f"คำอธิบาย: {_clean(row['text'])}",
-            f"ประเด็นสำคัญ: {_clean(row['key_points'])}",
-            f"ข้อผิดพลาดที่พบบ่อย: {_clean(row['common_mistake'])}",
-            f"ตัวอย่าง: {_clean(row['example'])}",
-            f"คำถามที่เกี่ยวข้อง: {_clean(row['questions'])}",
-        ]
-    )
+    language = _clean(row["language"]).lower()
+    is_thai = language in {"th", "thai"}
+    if is_thai:
+        text = "\n".join(
+            [
+                f"หัวข้อ: {title}",
+                f"คำอธิบาย: {_clean(row['text'])}",
+                f"ประเด็นสำคัญ: {_clean(row['key_points'])}",
+                f"ข้อผิดพลาดที่พบบ่อย: {_clean(row['common_mistake'])}",
+                f"ตัวอย่าง: {_clean(row['example'])}",
+                f"คำถามที่เกี่ยวข้อง: {_clean(row['questions'])}",
+            ]
+        )
+    else:
+        text = "\n".join(
+            [
+                f"Title: {title}",
+                f"Explanation: {_clean(row['text'])}",
+                f"Key points: {_clean(row['key_points'])}",
+                f"Common mistake: {_clean(row['common_mistake'])}",
+                f"Example: {_clean(row['example'])}",
+                f"Related questions: {_clean(row['questions'])}",
+            ]
+        )
     return {
         "id": _clean(row["id"]),
         "category": _clean(row["category"]),
@@ -208,19 +224,26 @@ def _document_from_row(row: Dict[str, str], dataset_file: str) -> Dict[str, str]
         "source": _clean(row["source_name"]),
         "source_url": _clean(row["source_url"]),
         "reviewed_on": _clean(row["reviewed_on"]),
-        "language": _clean(row["language"]),
+        "language": "thai" if is_thai else "english",
         "dataset_file": dataset_file,
         "version": _clean(row["version"]),
+        "source_owner": _clean(row.get("source_owner")) or DEFAULT_SOURCE_OWNER,
     }
 
 
 def _embedding_text(doc: Dict[str, str]) -> str:
+    if doc.get("language") == "thai":
+        keyword_line = f"คำค้นและ English keywords: {doc['tags']}"
+        question_line = f"ตัวอย่างคำถาม: {doc['questions']}"
+    else:
+        keyword_line = f"Search keywords: {doc['tags']}"
+        question_line = f"Sample questions: {doc['questions']}"
     return "\n".join(
         [
             doc["title"],
             doc["text"],
-            f"คำค้นและ English keywords: {doc['tags']}",
-            f"ตัวอย่างคำถาม: {doc['questions']}",
+            keyword_line,
+            question_line,
         ]
     )
 
@@ -531,20 +554,33 @@ def get_knowledge_governance_status() -> Dict[str, Any]:
     ]
     review_counts: dict[str, int] = {}
     link_status_by_url: dict[str, str] = {}
+    owner_counts: dict[str, int] = {}
     for doc in docs:
         review_counts[doc["review_status"]] = review_counts.get(doc["review_status"], 0) + 1
         link_status_by_url[str(doc.get("source_url", ""))] = doc["link_status"]
+        owner = str(doc.get("source_owner") or DEFAULT_SOURCE_OWNER)
+        owner_counts[owner] = owner_counts.get(owner, 0) + 1
     link_counts: dict[str, int] = {}
     for status in link_status_by_url.values():
         link_counts[status] = link_counts.get(status, 0) + 1
+    from .RAG_Reliability import review_expiry_warning
+
+    expiry_warnings = review_expiry_warning(
+        docs,
+        warning_days=REVIEW_WARNING_DAYS,
+    )
     return {
         "ready": index.ntotal > 0 and len(docs) == index.ntotal,
         "entries": len(docs),
         "versions": sorted({str(doc.get("version", "")) for doc in docs}),
         "review_max_age_days": REVIEW_MAX_AGE_DAYS,
+        "review_warning_days": REVIEW_WARNING_DAYS,
         "review_counts": review_counts,
         "link_counts": link_counts,
+        "owner_counts": owner_counts,
         "outdated_entries": sum(bool(doc.get("source_outdated")) for doc in docs),
+        "review_expiry_warnings": expiry_warnings[:20],
+        "review_expiry_warning_count": len(expiry_warnings),
         "last_link_check": max(
             (str(doc.get("link_checked_on", "")) for doc in docs),
             default="",

@@ -1,7 +1,7 @@
 # Invest Learning Bot — Roadmap to v1.0
 
 Last updated: 2026-08-11
-Current construction release: 0.39.2-beta — Runtime UI Reliability Sweep
+Current construction release: 0.46.0-beta — Feature Freeze (Privacy, Restructure, Analytics)
 
 ## Product Goal
 
@@ -329,14 +329,31 @@ were added without execution in v0.33.0-beta and passed during the v0.39.1 stabi
 - [ ] Run the owner-led Priority 15 assessment checks
 - [ ] Run the owner-led Priority 16 localization report and client audit
 - [ ] Run the owner-led Priority 17 personalization matrix
-- [ ] Restart the bot with v0.39.2-beta
+- [x] Complete Priority 18 simulation learning simplification
+- [x] Complete Priority 19 RAG reliability strengthening
+- [x] Complete Priority 20 accessibility and mobile UX journey
+- [x] Complete Priority 21 privacy and security communication
+- [x] Complete Priority 22 restructuring foundations (settings command path + packages)
+- [x] Complete Priority 23 privacy-safe learning analytics
+- [x] Publish Priority 24 beginner validation protocol
+- [x] Freeze v0.46.0-beta construction package (lockfile, event-loop AI offload, English RAG, correct_action judgment removed)
+- [ ] Restart the bot with v0.46.0-beta
+- [ ] Run the Priority 24 beginner validation sessions
+
+Automated package notes for the freeze: see `docs/RELEASE_V0_46.md`. Owner Discord
+checklists above remain required before treating the release as production-ready.
 
 ## Next Construction Slice
 
-Priority 17 implementation and the v0.39.2 runtime UI reliability sweep are complete. The release is awaiting the owner-run personalization matrix,
-assessment, curriculum, journey, bilingual Discord-client, degraded-AI, and rollback checks documented in
+Priority 24 is a non-coding beginner validation phase (`BEGINNER_VALIDATION.md`).
+Continue Priority 22 by extracting the next Discord UI journey out of `Main.py`
+(`TECHNICAL_RESTRUCTURE.md`). Operator privacy and analytics references:
+`PRIVACY_SECURITY.md`, `LEARNING_ANALYTICS.md`, `RELEASE_HISTORY.md`,
+`DATABASE_SCHEMA.md`. The release is awaiting owner-run checks documented in
 `RELEASE_CHECKLIST.md`, `BEGINNER_TUTORIAL.md`, `CORE_CURRICULUM.md`, and
-`LEARNING_ASSESSMENT.md`, `PERSONALIZATION.md`, `LOCALIZATION_ACCESSIBILITY_AUDIT.md`, and
+`LEARNING_ASSESSMENT.md`, `PERSONALIZATION.md`, `SIMULATION_LEARNING.md`,
+`RAG_GOVERNANCE.md`, `ACCESSIBILITY_JOURNEY.md`, `PRIVACY_SECURITY.md`,
+`LOCALIZATION_ACCESSIBILITY_AUDIT.md`, and
 `LOCALIZATION_DEVELOPER_REPORT.md`. The classroom/cohort work from the interrupted Priority 10
 pass remains removed, so Phase 7
 remains open. Options, short selling, leverage, margin, and cryptocurrency mechanics

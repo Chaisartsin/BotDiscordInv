@@ -32,7 +32,11 @@ checked with SQLite's integrity check and must contain the current schema versio
 it is accepted.
 
 Keep only one running bot process pointed at this folder. Copy the `data/backups/`
-folder to another protected device or backup service if server loss must be recoverable.
+folder to another protected device or encrypted backup service if server loss must be
+recoverable. Limit OS permissions so only the bot service account and designated
+operators can read `data/` and `data/backups/`. Treat every backup file as personal data;
+do not commit backups to source control. See `PRIVACY_SECURITY.md` for the learner-facing
+privacy journey and intent/backup protection notes.
 
 ## Restore procedure
 

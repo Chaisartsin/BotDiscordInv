@@ -125,8 +125,15 @@ def source_has_chart_text_alternative(source: str) -> bool:
     markers = (
         "chart in text",
         "chart text alternative",
+        "short chart alt",
+        "extended chart alt",
         "คำอธิบายกราฟแบบข้อความ",
+        "กราฟสั้น",
+        "กราฟแบบยาว",
         "เส้นทางผลตอบแทนรายวัน",
+        "daily return path",
+        "daily path table",
+        "day | return | direction",
         "daily returns",
     )
     return any(marker.casefold() in normalized for marker in markers)

@@ -5,6 +5,20 @@ from __future__ import annotations
 from typing import Any, Dict
 
 
+# Core selects fit on the main settings view (Discord 5-row limit).
+# Screen/motion preferences live on a follow-up view.
+CORE_PREFERENCE_KEYS = (
+    "language",
+    "reading_mode",
+    "visual_mode",
+    "privacy_mode",
+)
+DISPLAY_PREFERENCE_KEYS = (
+    "display_density",
+    "motion_mode",
+)
+
+
 # English is the canonical/default copy. Thai localizations are kept beside it
 # so adding another interface language does not require changing persistence.
 PREFERENCE_DEFINITIONS = {
@@ -123,6 +137,66 @@ PREFERENCE_DEFINITIONS = {
                     "private": {
                         "label": "ตอบเฉพาะฉัน",
                         "description": "คำตอบข้อมูล พอร์ต และการจำลองเป็นข้อความส่วนตัว",
+                    },
+                },
+            }
+        },
+    },
+    "display_density": {
+        "title": "Screen layout",
+        "emoji": "📱",
+        "default": "standard",
+        "options": {
+            "standard": {
+                "label": "Standard embeds",
+                "description": "Show the full set of fields on each learning screen",
+            },
+            "compact": {
+                "label": "Compact for small screens",
+                "description": "Keep fewer fields so phones need less scrolling",
+            },
+        },
+        "localizations": {
+            "thai": {
+                "title": "เลย์เอาต์หน้าจอ",
+                "options": {
+                    "standard": {
+                        "label": "แสดงครบ",
+                        "description": "แสดงทุกช่องข้อมูลในแต่ละหน้าการเรียน",
+                    },
+                    "compact": {
+                        "label": "กระชับสำหรับจอเล็ก",
+                        "description": "ลดจำนวนช่องเพื่อเลื่อนบนมือถือให้น้อยลง",
+                    },
+                },
+            }
+        },
+    },
+    "motion_mode": {
+        "title": "Motion",
+        "emoji": "🎞️",
+        "default": "motion",
+        "options": {
+            "motion": {
+                "label": "Standard motion",
+                "description": "Use normal Discord control presentation",
+            },
+            "reduced": {
+                "label": "Reduced motion",
+                "description": "Prefer static charts and non-animated alternatives",
+            },
+        },
+        "localizations": {
+            "thai": {
+                "title": "การเคลื่อนไหว",
+                "options": {
+                    "motion": {
+                        "label": "การเคลื่อนไหวปกติ",
+                        "description": "ใช้การแสดงผลปุ่มและเมนูแบบปกติของ Discord",
+                    },
+                    "reduced": {
+                        "label": "ลดการเคลื่อนไหว",
+                        "description": "เน้นกราฟนิ่งและทางเลือกที่ไม่เคลื่อนไหว",
                     },
                 },
             }

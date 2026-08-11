@@ -135,9 +135,34 @@ def load_startup_config(
             warnings.append("BOT_ADMINS.txt contains no valid Discord user IDs.")
 
     requirements = root / "requirements.txt"
-    checks["dependency_lock"] = "present" if requirements.exists() else "missing"
+    lockfile = root / "requirements.lock"
+    checks["dependency_lock"] = (
+        "present"
+        if lockfile.exists()
+        else "requirements-only"
+        if requirements.exists()
+        else "missing"
+    )
     if not requirements.exists():
         warnings.append("requirements.txt is missing; installs are not reproducible.")
+    if not lockfile.exists():
+        warnings.append(
+            "requirements.lock is missing; transitive dependency versions are not fully pinned."
+        )
+
+    required_paths = {
+        "run_entrypoint": root / "run.py",
+        "requirements": requirements,
+        "localization_catalog": root / "bot" / "Localization.py",
+        "user_data_module": root / "bot" / "User_Data.py",
+        "rag_index_dir": root / "data" / "rag",
+    }
+    for check_name, required_path in required_paths.items():
+        if required_path.exists():
+            checks[check_name] = "present"
+        else:
+            checks[check_name] = "missing"
+            warnings.append(f"Required path missing: {required_path}")
 
     data_directory = root / "data"
     checks["data_directory"] = "present" if data_directory.exists() else "will be created"

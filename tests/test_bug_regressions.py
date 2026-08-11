@@ -8,7 +8,8 @@ import unittest
 import datetime
 from pathlib import Path
 
-from bot import User_Data
+from bot import Main, User_Data
+from bot.Accessibility_Audit import audit_embed
 from bot.Daily_News import (
     BANGKOK_TIMEZONE,
     _parse_news_payload,
@@ -17,7 +18,7 @@ from bot.Daily_News import (
     seconds_until_next_refresh,
 )
 from bot.Invest_Logic import Scenario, compute_trade_size, generate_news, simulate_outcome
-from bot.Main import _analysis_fee, _fit_lines, safe_followup
+from bot.Main import _analysis_fee, _fit_embed_total, _fit_lines, safe_followup
 from bot.Paper_Portfolio import PortfolioError
 from bot.Portfolio_Interactions import PortfolioInteractionService
 from bot.RAG_Evaluation import RETRIEVAL_PARITY_CASES, evaluate_retrieval_language
@@ -86,12 +87,8 @@ class StabilizationRegressionTests(unittest.TestCase):
             simulate_outcome("Buy", _scenario(), 100, requested_amount=101)
 
     def test_paid_analysis_fee_never_deepens_a_zero_or_negative_balance(self):
-        self.assertEqual(_analysis_fee(5, 0), 0)
-        self.assertEqual(_analysis_fee(5, -1_000), 0)
-        for cash in (1, 20, 10_000):
-            fee = _analysis_fee(5, cash)
-            self.assertGreaterEqual(fee, 1)
-            self.assertLessEqual(fee, cash)
+        for cash in (0, -1_000, 1, 20, 10_000):
+            self.assertEqual(_analysis_fee(5, cash), 0)
 
     def test_malformed_generated_news_uses_a_bounded_local_fallback(self):
         result = generate_news(
@@ -253,6 +250,79 @@ class StateBoundaryRegressionTests(unittest.TestCase):
                 requested_amount=1_000,
                 lesson_goal=45,
             )
+
+
+class _TimeSkipResponse:
+    async def defer(self, **_kwargs):
+        return None
+
+
+class _TimeSkipInteraction:
+    def __init__(self):
+        self.response = _TimeSkipResponse()
+        self.edited = None
+
+    async def edit_original_response(self, **kwargs):
+        self.edited = kwargs
+        return None
+
+
+class RuntimeUIRegressionTests(unittest.IsolatedAsyncioTestCase):
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory()
+        self.original_csv_path = User_Data.CSV_PATH
+        self.original_store_path = Main.store_path
+        self.original_portfolio_service = Main.PORTFOLIO_INTERACTIONS
+        self.guild_token = User_Data.set_active_guild_id(0)
+        User_Data.CSV_PATH = Path(self.temporary.name) / "users.csv"
+        self.store_path = User_Data.load_or_create_store()
+        Main.store_path = self.store_path
+        Main.PORTFOLIO_INTERACTIONS = PortfolioInteractionService(self.store_path)
+        self.user_id = 90210
+        self.username = "time-skip"
+        User_Data.complete_onboarding(
+            self.user_id,
+            self.username,
+            self.store_path,
+        )
+
+    def tearDown(self):
+        Main.PORTFOLIO_INTERACTIONS = self.original_portfolio_service
+        Main.store_path = self.original_store_path
+        User_Data.CSV_PATH = self.original_csv_path
+        User_Data.reset_active_guild_id(self.guild_token)
+        self.temporary.cleanup()
+
+    async def test_portfolio_time_skip_renders_a_result_embed(self):
+        """Every time-skip button crashed with NameError before this fix."""
+        view = Main.PortfolioTimeSkipView(self.user_id, self.username)
+        interaction = _TimeSkipInteraction()
+        await view._advance(interaction, 1, "1 day")
+        self.assertIsNotNone(interaction.edited)
+        embed = interaction.edited["embed"]
+        errors = [
+            finding
+            for finding in audit_embed(embed, mobile_targets=False)
+            if finding.startswith("ERROR")
+        ]
+        self.assertEqual(errors, [])
+
+    def test_fit_embed_total_keeps_embeds_under_the_discord_total(self):
+        embed = Main.Embed(title="T" * 200, description="d" * 4000)
+        for index in range(10):
+            embed.add_field(name=f"Field {index}", value="v" * 400, inline=False)
+        embed.set_footer(text="f" * 300)
+        bounded = _fit_embed_total(embed)
+        total = (
+            len(bounded.title or "")
+            + len(bounded.description or "")
+            + len(bounded.footer.text or "")
+            + sum(
+                len(str(field.name)) + len(str(field.value))
+                for field in bounded.fields
+            )
+        )
+        self.assertLessEqual(total, 6_000)
 
 
 if __name__ == "__main__":

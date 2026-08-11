@@ -20,6 +20,15 @@ PORTFOLIO_PATH = PROJECT_ROOT / "bot" / "Portfolio_Interactions.py"
 USER_DATA_PATH = PROJECT_ROOT / "bot" / "User_Data.py"
 INVEST_LOGIC_PATH = PROJECT_ROOT / "bot" / "Invest_Logic.py"
 LEARNING_CONTENT_PATH = PROJECT_ROOT / "bot" / "Learning_Content.py"
+LEARNING_UI_PATH = PROJECT_ROOT / "bot" / "learning" / "ui.py"
+UI_PACKAGE_ROOTS = (
+    PROJECT_ROOT / "bot" / "views",
+    PROJECT_ROOT / "bot" / "embeds",
+    PROJECT_ROOT / "bot" / "learning",
+    PROJECT_ROOT / "bot" / "portfolio",
+    PROJECT_ROOT / "bot" / "simulation",
+    PROJECT_ROOT / "bot" / "administration",
+)
 
 EXPECTED_COMMANDS = {
     "about",
@@ -180,6 +189,15 @@ def main() -> int:
     invest_logic_source = INVEST_LOGIC_PATH.read_text(encoding="utf-8")
     learning_content_source = LEARNING_CONTENT_PATH.read_text(encoding="utf-8")
 
+    learning_ui_source = LEARNING_UI_PATH.read_text(encoding="utf-8") if LEARNING_UI_PATH.exists() else ""
+    package_sources = [main_source, learning_ui_source]
+    for root in UI_PACKAGE_ROOTS:
+        if not root.exists():
+            continue
+        for path in sorted(root.rglob("*.py")):
+            package_sources.append(path.read_text(encoding="utf-8"))
+    combined_ui_source = "\n".join(package_sources)
+
     findings: list[str] = []
     commands = _slash_commands(main_tree)
     registered = set(commands)
@@ -211,9 +229,21 @@ def main() -> int:
         "one-time command-tree synchronization": 'if not getattr(bot, "_command_tree_synced", False)',
         "discord.py absent-view compatibility": 'kwargs.pop("view", None)',
     }
+    package_only_contracts = {
+        "guided tutorial practice",
+        "tutorial checkpoint",
+        "checkpoint completion persistence",
+    }
     for label, marker in required_source_contracts.items():
-        if marker not in main_source:
+        haystack = combined_ui_source if label in package_only_contracts else main_source
+        if label in package_only_contracts and marker not in combined_ui_source:
             findings.append(f"ERROR missing {label} contract.")
+        elif label not in package_only_contracts and marker not in haystack:
+            findings.append(f"ERROR missing {label} contract.")
+    if "await asyncio.to_thread" not in main_source or "SIMULATION_INTERACTIONS.prepare" not in main_source:
+        findings.append("ERROR missing simulation AI off event loop contract.")
+    if "asyncio.to_thread(refresh_daily_news_real" not in main_source:
+        findings.append("ERROR missing news AI off event loop contract.")
     if "position_limit=cap" not in simulation_source:
         findings.append("ERROR prepared simulation does not expose its position limit.")
     if "apply_simulation_result(" not in simulation_source:
@@ -229,7 +259,20 @@ def main() -> int:
     if 'label="Sell"' in main_source:
         findings.append("ERROR a beginner scenario Sell button is still registered.")
 
-    components, component_findings = _component_inventory(main_tree)
+    components: list[str] = []
+    component_findings: list[str] = []
+    ui_paths = [MAIN_PATH]
+    for root in UI_PACKAGE_ROOTS:
+        if root.exists():
+            ui_paths.extend(sorted(root.rglob("*.py")))
+    for path in ui_paths:
+        tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
+        inventory, path_findings = _component_inventory(tree)
+        prefix = path.relative_to(PROJECT_ROOT).as_posix()
+        components.extend(f"{prefix}:{item}" for item in inventory)
+        component_findings.extend(
+            finding.replace("Main.py:", f"{prefix}:") for finding in path_findings
+        )
     findings.extend(component_findings)
 
     print("Priority 12 static release audit")

@@ -1,5 +1,7 @@
 # GenGraph.py
+
 import os
+
 import numpy as np
 from datetime import date, datetime, timedelta
 import random, time
@@ -9,6 +11,8 @@ import matplotlib.pyplot as plt
 from pathlib import Path
 from .Paper_Portfolio import ASSETS
 from .Market_Realism import stable_seed
+
+from .Accessibility_Journey import CHART_COLORS
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data" / "graphs"
 DATA_DIR.mkdir(parents=True, exist_ok=True)
@@ -115,15 +119,51 @@ def generate_stock_graph(days=252, scenario_seed: int | str | None = None):
         for d, p in zip(dates, prices):
             f.write(f"{np.datetime_as_string(d, unit='D')},{p:.4f}\n")
 
-    # plot
+    # plot — high-contrast palette with distinct line patterns (not color alone)
     fig, ax = plt.subplots(figsize=(8, 4), dpi=110)
-    ax.plot(dates, prices, linewidth=1.6, label="Close")
-    ax.plot(dates, sma20, linestyle="--", linewidth=1.0, label="SMA20")
-    ax.plot(dates, sma50, linestyle="--", linewidth=1.0, label="SMA50")
+    ax.plot(
+        dates,
+        prices,
+        linewidth=2.0,
+        color=CHART_COLORS["close"],
+        label="Close (solid)",
+    )
+    ax.plot(
+        dates,
+        sma20,
+        linestyle="--",
+        linewidth=1.4,
+        color=CHART_COLORS["sma20"],
+        label="SMA20 (dashed)",
+    )
+    ax.plot(
+        dates,
+        sma50,
+        linestyle=":",
+        linewidth=1.4,
+        color=CHART_COLORS["sma50"],
+        marker="o",
+        markevery=max(1, len(dates) // 12),
+        markersize=3,
+        label="SMA50 (dotted)",
+    )
     # Keep the raster title ASCII-safe; Discord shows the localized sector.
-    ax.set_title(company_name)
+    ax.set_title(f"{company_name} — FICTIONAL DATA")
     ax.set_xlabel("Date"); ax.set_ylabel("Price")
-    ax.grid(alpha=0.25); ax.legend(fontsize=8)
+    ax.grid(alpha=0.35, linestyle="-")
+    ax.legend(fontsize=8)
+    ax.text(
+        0.98,
+        0.02,
+        "FICTIONAL DATA",
+        transform=ax.transAxes,
+        fontsize=8,
+        color=CHART_COLORS["watermark"],
+        alpha=0.9,
+        ha="right",
+        va="bottom",
+        fontweight="bold",
+    )
     fig.tight_layout()
     fig.savefig(png_path, bbox_inches="tight")
     plt.close(fig)  # release RAM

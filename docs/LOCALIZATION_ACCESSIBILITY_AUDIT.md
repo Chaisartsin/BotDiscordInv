@@ -1,11 +1,12 @@
 # Localization and Accessibility Audit
 
-Release: `0.38.0-beta`
+Release: `0.42.0-beta`
 
-This release provides the implementation and repeatable audit procedure for English,
-Thai, mobile Discord, text-only charts, expired controls, and assistive navigation.
-The project owner performs the client tests; they were intentionally not executed while
-the feature was built.
+This document is the repeatable audit procedure for English, Thai, mobile Discord,
+text-only charts, compact density, reduced motion, expired controls, and assistive
+navigation. Priority 20 journey details live in `ACCESSIBILITY_JOURNEY.md`. The project
+owner performs the client tests; they were intentionally not executed while the feature
+was built.
 
 ## Implemented behavior
 
@@ -22,12 +23,18 @@ the feature was built.
 - Interactive views can retain their sent Discord message. When a retained view expires,
   the bot disables its controls and states which slash command opens a fresh menu. It also
   says that saved progress was not changed.
-- Simulation charts always have written alternatives. The opening chart describes the
-  pre-scenario trend; the result lists the D1-D5 path. Text-only mode omits the image while
-  keeping the same written information.
-- Score, win-rate, drawdown, volatility, inflation-adjusted return, and risk-adjusted return
-  copy describes the idea in words. Symbols, color, and emoji are supplemental; controls
-  retain visible action labels.
+- Simulation charts always have short and extended written alternatives. The opening chart
+  describes the pre-scenario trend; the result lists the D1-D5 path and a Day | Return |
+  Direction table. Text-only and reduced-motion modes omit the image while keeping the
+  same written information. Charts use high-contrast colors plus line patterns/labels.
+- Market rows and curriculum markers include non-emoji status words (Up/Down/Flat,
+  Selected/Available). Multi-page surfaces show page numbers. Result screens offer
+  “Repeat more simply” and a glossary shortcut, with recovery footers naming the slash
+  command that reopens the flow.
+- Compact display density trims dense embeds for small screens. Score, win-rate, drawdown,
+  volatility, inflation-adjusted return, and risk-adjusted return copy describes the idea
+  in words. Symbols, color, and emoji are supplemental; controls retain visible action
+  labels.
 - `bot/Accessibility_Audit.py` contains reusable Discord embed and view-limit checks.
   `tools/run_accessibility_audit.py` performs a read-only source audit and prints the manual
   client checks still required.
@@ -66,7 +73,9 @@ during the audit so learner data does not appear in a shared channel.
 | Confirmations | Open personal-data deletion, learner reset, and knowledge-index rebuild; cancel each | Prompt names the affected data, permanence, and Cancel action in the selected language |
 | Errors | Use another user's menu in a safe test channel; enter invalid form values; remove a test role before refreshing | Error explains what happened and gives a concrete recovery action; emoji is never the only status |
 | Expiration | Open a test menu, allow its timeout to pass, then inspect and reopen it | Controls become disabled when the message can be edited; text names the slash command to rerun and says saved progress remains |
-| Charts | Run `/simulate` in **Text with charts**, then **Text only** with the same seed | Both modes give the same written trend and D1-D5 outcome path; image adds no unique decision-critical fact |
+| Charts | Run `/simulate` in **Text with charts**, **Text only**, and **Reduced motion** with the same seed | All modes give the same short/extended trend text and D1-D5 table; image adds no unique decision-critical fact |
+| Results | Finish a round; use **Repeat more simply** and **Open glossary** | Simplify restates without new facts; glossary opens from the result view; recovery text names `/simulate` |
+| Compact | Set **Compact for small screens**, reopen `/simulate` and `/learn` | Fewer fields, less scrolling; footer notes hidden fields when trimmed |
 
 ### Phone configurations
 

@@ -128,6 +128,8 @@ HEADER = [
     "reading_mode",
     "visual_mode",
     "privacy_mode",
+    "display_density",
+    "motion_mode",
     "ranking_visibility",
 ]
 
@@ -856,7 +858,7 @@ def _ensure_row(rows: dict[int, dict], user_id: int, username: str) -> dict:
             "portfolio_cash_interest_received": 0.0,
             "portfolio_stock_split_count": 0,
             "trade_journal": [],
-            "ranking_visibility": "shown",
+            "ranking_visibility": "hidden",
             **default_preferences(),
         }
         if username:
@@ -990,7 +992,7 @@ def get_user_stats(user_id: int, username: str, _store_path: str) -> dict:
             "portfolio_cash_interest_received": 0.0,
             "portfolio_stock_split_count": 0,
             "trade_journal": [],
-            "ranking_visibility": "shown",
+            "ranking_visibility": "hidden",
             **default_preferences(),
         }
     return row
@@ -1010,9 +1012,9 @@ def get_user_preferences(
     row = _ensure_row(rows, user_id, username)
     preferences = normalize_preferences(row)
     preferences["ranking_visibility"] = (
-        "hidden"
-        if str(row.get("ranking_visibility", "shown")).lower() == "hidden"
-        else "shown"
+        "shown"
+        if str(row.get("ranking_visibility", "hidden")).lower() == "shown"
+        else "hidden"
     )
     row.update(preferences)
     rows[user_id] = row
@@ -1033,9 +1035,9 @@ def set_user_preference(
     row[key] = validate_preference(key, value)
     preferences = normalize_preferences(row)
     preferences["ranking_visibility"] = (
-        "hidden"
-        if str(row.get("ranking_visibility", "shown")).lower() == "hidden"
-        else "shown"
+        "shown"
+        if str(row.get("ranking_visibility", "hidden")).lower() == "shown"
+        else "hidden"
     )
     row.update(preferences)
     rows[user_id] = row
@@ -1052,7 +1054,7 @@ def reset_user_preferences(
     rows = _read_all()
     row = _ensure_row(rows, user_id, username)
     preferences = default_preferences()
-    preferences["ranking_visibility"] = "shown"
+    preferences["ranking_visibility"] = "hidden"
     row.update(preferences)
     rows[user_id] = row
     _write_all(rows)

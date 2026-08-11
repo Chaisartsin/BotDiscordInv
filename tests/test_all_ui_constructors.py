@@ -149,6 +149,29 @@ class AllUIConstructorTests(unittest.TestCase):
             Main.BetaFeedbackModal(self.user_id, self.username, language),
             Main.FirstSimulationSurveyModal(self.user_id, self.username, language),
             Main.FirstSimulationSurveyView(self.user_id, self.username, language),
+            Main.SimulationResultSupportView(
+                self.user_id,
+                self.username,
+                language,
+                "Result explanation for accessibility constructors.",
+                include_first_survey=False,
+            ),
+            Main.PublicParticipationConfirmView(
+                self.user_id,
+                self.username,
+                kind="privacy_public",
+            ),
+            Main.PrivacyOnboardingContinueView(
+                self.user_id,
+                self.username,
+                language,
+            ),
+            Main.ExportPreviewConfirmView(
+                self.user_id,
+                self.username,
+                language,
+                99,
+            ),
             Main.CommandCenterView(self.user_id, self.username, False, language),
             Main.AccessibilityPreferenceSelect(
                 self.user_id,
@@ -162,6 +185,11 @@ class AllUIConstructorTests(unittest.TestCase):
                 language,
             ),
             Main.AccessibilitySettingsView(
+                self.user_id,
+                self.username,
+                preferences,
+            ),
+            Main.AccessibilityDisplaySettingsView(
                 self.user_id,
                 self.username,
                 preferences,
@@ -189,6 +217,30 @@ class AllUIConstructorTests(unittest.TestCase):
                 "answer-1",
                 "foundations",
                 language,
+            ),
+            Main.RAGIncorrectReviewModal(
+                Main.RAGAnswerFeedbackView(
+                    self.user_id,
+                    "answer-2",
+                    "foundations",
+                    language,
+                )
+            ),
+            Main.RAGUnansweredSubmitModal(
+                self.user_id,
+                language,
+                "foundations",
+                "What is an ETF?",
+                "no_retrieval",
+            ),
+            Main.RAGAnswerFeedbackView(
+                self.user_id,
+                "answer-3",
+                "other",
+                language,
+                question="What is an ETF?",
+                answered=False,
+                failure_reason="no_retrieval",
             ),
             Main.ProfileHubView(self.user_id, self.username, language),
             Main.LeaderboardCategorySelect(
@@ -294,6 +346,7 @@ class AllUIConstructorTests(unittest.TestCase):
                 selected_group,
             ),
             invest_view,
+            Main.SimulationReasonModal(invest_view),
             Main.SimulationChoiceConfirmView(invest_view),
             Main.PaidAnalysisConfirmView(invest_view),
             Main.NewsAnalysisView(invest_view),
@@ -304,7 +357,16 @@ class AllUIConstructorTests(unittest.TestCase):
             name
             for name, value in vars(Main).items()
             if inspect.isclass(value)
-            and value.__module__ == Main.__name__
+            and (
+                value.__module__ == Main.__name__
+                or value.__module__.startswith("bot.views.")
+                or value.__module__.startswith("bot.embeds.")
+                or value.__module__.startswith("bot.learning.")
+                or value.__module__.startswith("bot.portfolio.")
+                or value.__module__.startswith("bot.simulation.")
+                or value.__module__.startswith("bot.administration.")
+                or value.__module__.startswith("bot.research.")
+            )
             and (
                 issubclass(value, discord.ui.View)
                 or issubclass(value, discord.ui.Modal)

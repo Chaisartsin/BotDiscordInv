@@ -72,6 +72,12 @@ class ErrorHandledView(discord.ui.View):
         await _required(_RUNTIME.report_error, "report_error")(interaction, error, item)
 
     async def on_timeout(self) -> None:
+        try:
+            from .Learning_Analytics import record_analytics_event
+
+            record_analytics_event("expired_controls")
+        except Exception:
+            pass
         for item in self.children:
             if hasattr(item, "disabled"):
                 item.disabled = True

@@ -5,12 +5,14 @@
 Every approved CSV row must include a stable `id`, a `version`, an ISO `reviewed_on`
 date, an HTTPS `source_url`, and `approved_for_rag=yes`. Index rebuilding rejects empty,
 duplicate, invalid, or future-dated governance fields. Version `1.0` is assigned to the
-current 96 approved entries.
+current approved entries. An optional `source_owner` column assigns next-review
+responsibility; when omitted, the default owner is `curriculum-owner`.
 
 Review freshness defaults to 365 days and can be changed with
 `RAG_REVIEW_MAX_AGE_DAYS`. An overdue review or a confirmed broken citation marks the
 entry outdated. Outdated entries may remain visible in the administrator governance
-report but are not supplied to the answer generator.
+report but are not supplied to the answer generator. `RAG_REVIEW_WARNING_DAYS`
+(default 45) raises automatic due-soon warnings before the review date expires.
 
 ## Citation validation
 
@@ -20,6 +22,15 @@ caches only URL, check time, status, HTTP status, and a short transport error. S
 are `valid`, `restricted`, `broken`, or `unavailable`; temporary network failure is not
 treated as proof that a citation is broken.
 
+After generation, answers are also checked for:
+
+- citation numbers that refer only to sources supplied in the prompt;
+- factual or absolute claims that lack a nearby citation;
+- weak retrieval scores.
+
+When those checks fail, the bot prefers an explicit “not enough reliable information”
+response over a confident but weakly supported answer.
+
 ## Privacy-minimized quality measurements
 
 Each research request records only:
@@ -27,16 +38,21 @@ Each research request records only:
 - an opaque answer ID;
 - server, language, and question category;
 - whether a grounded answer was produced;
-- a short failure code, hit count, top retrieval score, and source-entry IDs.
+- a short failure code, hit count, top retrieval score, and source-entry IDs;
+- latency, token counts, estimated response cost, and citation-validity flags.
 
 Question text, answer text, and user identity are not stored with retrieval events.
 Helpful, unclear, or incorrect ratings store the learner ID so they can be included in
-personal export and deletion. Ratings never store the question or answer text. Quality
+personal export and deletion. Incorrect ratings may include an optional sanitized note
+and enter a human review queue. Learners may optionally submit a sanitized unanswered
+question (emails, phones, URLs, and mentions removed) for knowledge-gap triage. Quality
 events expire after 180 days.
 
 The private File Admin report compares English and Thai retrieval independently and
-shows weak categories, unanswered category totals, rating counts, review freshness, and
-citation status. It never displays verbatim unanswered questions.
+shows per-category dashboards, weak categories, unanswered category totals, rating
+counts, review freshness, source owners, expiry warnings, cost/latency, and citation
+status. Verbatim unanswered questions appear only when a learner opts into sanitized
+submission.
 
 ## Owner-led evaluation
 
@@ -49,7 +65,14 @@ calls when imported.
 
 The owner-facing runner is `tools/run_rag_evaluations.py`. Use `--suite retrieval`,
 `--suite adversarial`, or `--suite all`; results are printed as JSON and are not written
-to learner analytics. The construction agent did not run this suite.
+to learner analytics.
+
+## AI provider handling
+
+Explanation generation uses a bounded request timeout. Timeouts and provider failures
+return a degraded-mode message that preserves retrieved-source awareness without
+blocking unrelated bot features. Latency and estimated cost are recorded with quality
+telemetry for monitoring.
 
 ## Generated practice news
 
