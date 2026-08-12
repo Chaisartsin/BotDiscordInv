@@ -149,6 +149,45 @@ def load_startup_config(
         warnings.append(
             "requirements.lock is missing; transitive dependency versions are not fully pinned."
         )
+    elif requirements.exists():
+        def _pins(path: Path) -> dict[str, str]:
+            values: dict[str, str] = {}
+            for raw in path.read_text(encoding="utf-8").splitlines():
+                line = raw.strip()
+                if not line or line.startswith("#") or "==" not in line:
+                    continue
+                name, version = line.split("==", 1)
+                values[name.strip().lower().replace("_", "-")] = version.strip()
+            return values
+
+        direct = _pins(requirements)
+        locked = _pins(lockfile)
+        locked_aliases = {
+            key.replace(".", "-"): version for key, version in locked.items()
+        }
+        missing_direct = []
+        for name, version in direct.items():
+            locked_version = locked.get(name)
+            if locked_version is None:
+                locked_version = locked_aliases.get(name.replace(".", "-"))
+            if locked_version is None:
+                missing_direct.append(name)
+            elif locked_version != version:
+                warnings.append(
+                    f"requirements.lock version for {name} ({locked_version}) "
+                    f"differs from requirements.txt ({version})."
+                )
+        if missing_direct:
+            warnings.append(
+                "requirements.lock is missing direct pins: "
+                + ", ".join(sorted(missing_direct))
+            )
+        elif len(locked) < max(20, len(direct) * 2):
+            warnings.append(
+                "requirements.lock looks too small to be a full transitive lock."
+            )
+        else:
+            checks["dependency_lock"] = f"present ({len(locked)} pins)"
 
     required_paths = {
         "run_entrypoint": root / "run.py",

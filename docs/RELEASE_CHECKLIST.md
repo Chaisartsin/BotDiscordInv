@@ -17,6 +17,7 @@ checks; construction work does not count as release verification.
 ## 2. Run owner verification
 
 ```powershell
+py -3.13 tools/verify_release_baseline.py
 py -3.13 tools/run_release_audit.py
 py -3.13 tools/run_source_health_audit.py
 py -3.13 tools/run_accessibility_audit.py

@@ -1,13 +1,16 @@
 # Invest Learning Bot — Roadmap to v1.0
 
-Last updated: 2026-08-11
-Current construction release: 0.46.0-beta — Feature Freeze (Privacy, Restructure, Analytics)
+Last updated: 2026-08-12
+Current construction release: 0.46.0-beta — Feature Freeze / Priority 25 baseline
+Product direction: global private learning, optional server-local community
+(`docs/PRODUCT_DIRECTION.md`)
 
 ## Product Goal
 
-Build a safe, simple, and realistic Discord learning environment where beginners
-can study investing, practise decisions with fictional money, explain their
-reasoning, and learn from outcomes without receiving personal financial advice.
+Build a zero-configuration, self-guided Discord investing education platform that
+works the same way in every server: private progress follows the learner, community
+features stay optional and local, and no personalized financial recommendations are
+given.
 
 ## Product Principles
 
@@ -17,7 +20,9 @@ reasoning, and learn from outcomes without receiving personal financial advice.
 - Users choose what to learn, with optional guidance rather than forced recommendations.
 - Interfaces use progressive disclosure and avoid adding unnecessary slash commands.
 - Replies remain private by default, with English as the default and Thai as an option.
-- Administrators receive only the authority and learner data needed for education.
+- Private learning does not require teachers, Student roles, or server-admin setup.
+- Server owners are not responsible for learner management or knowledge maintenance.
+- The bot owner still owns security, recovery, content corrections, and privacy requests.
 
 ## Stable Beta Baseline
 
@@ -337,24 +342,60 @@ were added without execution in v0.33.0-beta and passed during the v0.39.1 stabi
 - [x] Complete Priority 23 privacy-safe learning analytics
 - [x] Publish Priority 24 beginner validation protocol
 - [x] Freeze v0.46.0-beta construction package (lockfile, event-loop AI offload, English RAG, correct_action judgment removed)
+- [x] Priority 25 — Establish a trustworthy release baseline
 - [ ] Restart the bot with v0.46.0-beta
 - [ ] Run the Priority 24 beginner validation sessions
 
-Automated package notes for the freeze: see `docs/RELEASE_V0_46.md`. Owner Discord
-checklists above remain required before treating the release as production-ready.
+### Priority 25 completion record
+
+- [x] Commit complete v0.46 construction package (`252187c`, tag `v0.46.0-beta`)
+- [x] Full transitive `requirements.lock` covering every direct pin
+- [x] Automated CI workflow (`.github/workflows/ci.yml`)
+- [x] Annotated release tag and rollback rehearsal without hard reset
+- [x] Remove obsolete Main extraction tools/backup after verification
+- [x] Record schema version 2 and migration tables in `DATABASE_SCHEMA.md`
+- [x] Baseline verifier `tools/verify_release_baseline.py`
+
+Automated package notes for the freeze: see `docs/RELEASE_V0_46.md` and
+`docs/PRODUCT_DIRECTION.md`. Owner Discord checklists above remain required before
+treating the release as production-ready for live learners.
 
 ## Next Construction Slice
 
-Priority 24 is a non-coding beginner validation phase (`BEGINNER_VALIDATION.md`).
-Continue Priority 22 by extracting the next Discord UI journey out of `Main.py`
-(`TECHNICAL_RESTRUCTURE.md`). Operator privacy and analytics references:
-`PRIVACY_SECURITY.md`, `LEARNING_ANALYTICS.md`, `RELEASE_HISTORY.md`,
-`DATABASE_SCHEMA.md`. The release is awaiting owner-run checks documented in
-`RELEASE_CHECKLIST.md`, `BEGINNER_TUTORIAL.md`, `CORE_CURRICULUM.md`, and
-`LEARNING_ASSESSMENT.md`, `PERSONALIZATION.md`, `SIMULATION_LEARNING.md`,
-`RAG_GOVERNANCE.md`, `ACCESSIBILITY_JOURNEY.md`, `PRIVACY_SECURITY.md`,
-`LOCALIZATION_ACCESSIBILITY_AUDIT.md`, and
-`LOCALIZATION_DEVELOPER_REPORT.md`. The classroom/cohort work from the interrupted Priority 10
-pass remains removed, so Phase 7
-remains open. Options, short selling, leverage, margin, and cryptocurrency mechanics
-remain deliberately postponed.
+### Priority 26 — Zero-configuration install and global learner accounts
+
+Remove Student-role `/start` friction; create learner profiles directly; gate
+portfolio/simulation on tutorial completion; split global progress from per-server
+membership/ranking; drop unused privileged intents; keep operator-only dashboard.
+
+### Priority 27 — Autonomous Learning Home and recovery UX
+
+First-time `/start` flow with save-after-every-stage; Learning Home hub; Back/Home/
+What is this?/Simplify/Glossary/reopen recovery on every interactive screen;
+compact install acknowledgement instead of welcome spam.
+
+### Priority 28 — Interactive teacherless tutorial
+
+Rebuild tutorial stages for autonomous learning under ~10 minutes with randomized
+checkpoint bank, brief explanation prompts, targeted reteaching, and section review.
+
+### Priority 29 — Deepen core curriculum modules
+
+Promote ~15 essential lessons into high-quality modules; keep remaining lessons as
+supporting content; move lesson bodies into versioned structured files.
+
+### Priority 30 — Process-rubric simulations and bilingual RAG completion
+
+Replace remaining simulation judgment with process evidence scoring; finish
+independent English/Thai RAG corpora, evaluations, and unmistakable fictional-news
+labeling.
+
+### Priority 31 — Multi-server production infrastructure
+
+PostgreSQL, background AI/RAG/chart workers, object storage, shared rate limits,
+health checks, and verified restore/deploy paths.
+
+Priority 24 remains a non-coding beginner validation phase (`BEGINNER_VALIDATION.md`).
+Owner-run checks remain documented in `RELEASE_CHECKLIST.md` and related journey
+docs. Options, short selling, leverage, margin, and cryptocurrency mechanics remain
+deliberately postponed.

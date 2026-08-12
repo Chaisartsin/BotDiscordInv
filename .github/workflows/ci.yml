@@ -1,0 +1,43 @@
+name: release-baseline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Install pinned dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+          python -m pip check
+
+      - name: Verify release baseline
+        run: python tools/verify_release_baseline.py
+
+      - name: Compile first-party Python
+        run: python -m compileall -q bot tests tools
+
+      - name: Static release and source audits
+        run: |
+          python tools/run_release_audit.py
+          python tools/run_source_health_audit.py
+          python tools/run_accessibility_audit.py
+          python tools/report_localization.py
+
+      - name: Unit and integration tests
+        run: python -m unittest discover -s tests -v

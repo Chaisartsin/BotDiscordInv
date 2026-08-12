@@ -6,7 +6,7 @@ This file is an operator-facing history. Do not treat it as a public changelog f
 | --- | --- | --- |
 | 0.42.0-beta | Accessibility journey | Previous tag + optional DB restore if preference columns misbehave |
 | 0.43.0-beta | Privacy/security communication | Ranking default becomes hidden/opt-in; intents narrowed to guilds+members |
-| 0.46.0-beta | Feature freeze: privacy, restructure, analytics, English RAG | Prefer `v0.39.2`-era tagged commit if present; else previous verified commit. Restore DB only if analytics/event counters must roll back |
+| 0.46.0-beta | Feature freeze + Priority 25 release baseline | Prefer previous verified commit (`2bad7e8` / `0.39.2-beta` era). Restore DB only if analytics/event counters must roll back |
 
 ## Rollback procedure
 
