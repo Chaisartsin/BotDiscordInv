@@ -40,7 +40,7 @@ class PersonalizedUIContractTests(unittest.TestCase):
             "status": "attention",
             "checks": {"ai_client": "attention"},
             "configuration": {"status": "healthy", "errors": [], "warnings": []},
-            "database": {"valid": True, "schema_version": 2, "user_count": 8},
+            "database": {"valid": True, "schema_version": 5, "user_count": 8},
             "expected_schema": 2,
             "commands": type(
                 "CommandHealth",

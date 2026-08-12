@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "slug": "recency_bias",
+  "group": "risk_behavior",
+  "tier": "supporting",
+  "module_version": "1.0.0",
+  "title": {
+    "english": "Recency bias",
+    "thai": "อคติจากเหตุการณ์ล่าสุด"
+  },
+  "objective": {
+    "english": "Explain recency bias and use it in a beginner investment decision.",
+    "thai": "อธิบายเรื่องอคติจากเหตุการณ์ล่าสุดและนำไปใช้กับการตัดสินใจลงทุนระดับเริ่มต้น"
+  },
+  "body": {
+    "english": "Recency bias gives recent events excessive weight. A short boom can make risk seem absent, while a recent crash can make long-term recovery or variation seem impossible.\n\nPractice lens: Use multiple market conditions and a horizon matching the decision rather than projecting the latest period unchanged.",
+    "thai": "อคติจากเหตุการณ์ล่าสุดให้น้ำหนักช่วงใกล้ปัจจุบันมากเกิน ช่วงขึ้นสั้นทำให้ดูเหมือนไม่มีความเสี่ยง ส่วนวิกฤตล่าสุดทำให้การฟื้นหรือความหลากหลายระยะยาวดูเป็นไปไม่ได้\n\nแนวทางฝึกใช้: ใช้ข้อมูลหลายสภาวะตลาดและช่วงเวลาที่ตรงกับการตัดสินใจ ไม่ลากช่วงล่าสุดไปข้างหน้าเหมือนเดิม"
+  },
+  "why_it_matters": {
+    "english": "Use multiple market conditions and a horizon matching the decision rather than projecting the latest period unchanged.",
+    "thai": "ใช้ข้อมูลหลายสภาวะตลาดและช่วงเวลาที่ตรงกับการตัดสินใจ ไม่ลากช่วงล่าสุดไปข้างหน้าเหมือนเดิม"
+  },
+  "terms": {
+    "english": {
+      "Recency bias": "Overweighting recent information relative to broader evidence.",
+      "Decision check": "Use multiple market conditions and a horizon matching the decision rather than projecting the latest period unchanged."
+    },
+    "thai": {
+      "อคติจากเหตุการณ์ล่าสุด (Recency bias)": "การให้น้ำหนักข้อมูลล่าสุดมากเกินเมื่อเทียบกับหลักฐานกว้าง",
+      "จุดตรวจการตัดสินใจ (Decision check)": "ใช้ข้อมูลหลายสภาวะตลาดและช่วงเวลาที่ตรงกับการตัดสินใจ ไม่ลากช่วงล่าสุดไปข้างหน้าเหมือนเดิม"
+    }
+  },
+  "legacy_quiz": {
+    "question": {
+      "english": "Which statement best applies the lesson on recency bias?",
+      "thai": "ข้อใดนำแนวคิดเรื่องอคติจากเหตุการณ์ล่าสุดไปใช้ได้เหมาะสมที่สุด?"
+    },
+    "options": {
+      "english": [
+        "Use only the most recent result and ignore the original purpose.",
+        "Use multiple market conditions and a horizon matching the decision rather than projecting the latest period unchanged.",
+        "Assume this concept removes uncertainty and guarantees a profit."
+      ],
+      "thai": [
+        "ใช้เฉพาะผลลัพธ์ล่าสุดและไม่สนใจจุดประสงค์เดิม",
+        "ใช้ข้อมูลหลายสภาวะตลาดและช่วงเวลาที่ตรงกับการตัดสินใจ ไม่ลากช่วงล่าสุดไปข้างหน้าเหมือนเดิม",
+        "ถือว่าแนวคิดนี้ขจัดความไม่แน่นอนและรับประกันกำไร"
+      ]
+    },
+    "explanation": {
+      "english": "Correct — Use multiple market conditions and a horizon matching the decision rather than projecting the latest period unchanged.",
+      "thai": "ถูกต้อง — ใช้ข้อมูลหลายสภาวะตลาดและช่วงเวลาที่ตรงกับการตัดสินใจ ไม่ลากช่วงล่าสุดไปข้างหน้าเหมือนเดิม"
+    },
+    "correct": 1
+  },
+  "question_bank": [
+    {
+      "id": "recency_bias-concept",
+      "applied": false,
+      "english": {
+        "question": "Which statement accurately summarizes recency bias?",
+        "options": [
+          "Recency bias gives recent events excessive weight. A short boom can make risk seem absent, while a recent crash can make long-term recovery or variation seem impossible.",
+          "Only the latest outcome matters; the original purpose can be ignored.",
+          "Understanding this topic guarantees that an investment will be profitable."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Recency bias gives recent events excessive weight. A short boom can make risk seem absent, while a recent crash can make long-term recovery or variation seem impossible.",
+          "This is incorrect because a recent outcome cannot replace the goal, evidence, and original decision context.",
+          "This is incorrect because education improves a process but never removes uncertainty or guarantees profit."
+        ]
+      },
+      "thai": {
+        "question": "ข้อใดสรุปเรื่องอคติจากเหตุการณ์ล่าสุดได้ถูกต้อง?",
+        "options": [
+          "อคติจากเหตุการณ์ล่าสุดให้น้ำหนักช่วงใกล้ปัจจุบันมากเกิน ช่วงขึ้นสั้นทำให้ดูเหมือนไม่มีความเสี่ยง ส่วนวิกฤตล่าสุดทำให้การฟื้นหรือความหลากหลายระยะยาวดูเป็นไปไม่ได้",
+          "ดูเฉพาะผลล่าสุดก็พอ และไม่ต้องสนใจจุดประสงค์เดิม",
+          "เมื่อเข้าใจเรื่องนี้แล้ว การลงทุนจะมีกำไรแน่นอน"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง อคติจากเหตุการณ์ล่าสุดให้น้ำหนักช่วงใกล้ปัจจุบันมากเกิน ช่วงขึ้นสั้นทำให้ดูเหมือนไม่มีความเสี่ยง ส่วนวิกฤตล่าสุดทำให้การฟื้นหรือความหลากหลายระยะยาวดูเป็นไปไม่ได้",
+          "ยังไม่ถูก เพราะผลล่าสุดไม่สามารถแทนเป้าหมาย หลักฐาน และบริบทตอนตัดสินใจได้",
+          "ยังไม่ถูก เพราะความรู้ช่วยให้กระบวนการดีขึ้น แต่ไม่ขจัดความไม่แน่นอนหรือรับประกันกำไร"
+        ]
+      }
+    },
+    {
+      "id": "recency_bias-decision",
+      "applied": true,
+      "english": {
+        "question": "A beginner is making a decision involving recency bias. What is the strongest next step?",
+        "options": [
+          "Use multiple market conditions and a horizon matching the decision rather than projecting the latest period unchanged.",
+          "Act immediately because waiting means the opportunity is certainly lost.",
+          "Copy the most profitable-looking person without checking whether their goal and risks differ."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Use multiple market conditions and a horizon matching the decision rather than projecting the latest period unchanged.",
+          "Urgency is not evidence. A sound process leaves room to check the purpose, risks, and missing information.",
+          "Another person's outcome does not establish that the same choice fits this learner's goal, horizon, or capacity."
+        ]
+      },
+      "thai": {
+        "question": "ผู้เริ่มต้นกำลังตัดสินใจเกี่ยวกับอคติจากเหตุการณ์ล่าสุด ขั้นตอนใดเหมาะสมที่สุด?",
+        "options": [
+          "ใช้ข้อมูลหลายสภาวะตลาดและช่วงเวลาที่ตรงกับการตัดสินใจ ไม่ลากช่วงล่าสุดไปข้างหน้าเหมือนเดิม",
+          "ลงมือทันที เพราะการรอหมายถึงพลาดโอกาสแน่นอน",
+          "ทำตามคนที่ดูมีกำไรมากที่สุดโดยไม่ตรวจว่าเป้าหมายและความเสี่ยงต่างกันหรือไม่"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง ใช้ข้อมูลหลายสภาวะตลาดและช่วงเวลาที่ตรงกับการตัดสินใจ ไม่ลากช่วงล่าสุดไปข้างหน้าเหมือนเดิม",
+          "ความเร่งไม่ใช่หลักฐาน กระบวนการที่ดีต้องเหลือเวลาให้ตรวจเป้าหมาย ความเสี่ยง และข้อมูลที่ขาด",
+          "ผลของคนอื่นไม่ได้พิสูจน์ว่าทางเลือกเดียวกันเหมาะกับเป้าหมาย กรอบเวลา หรือความสามารถรับความเสี่ยงของผู้เรียน"
+        ]
+      }
+    },
+    {
+      "id": "recency_bias-term",
+      "applied": false,
+      "english": {
+        "question": "In this lesson, what does “Recency bias” mean?",
+        "options": [
+          "Overweighting recent information relative to broader evidence.",
+          "A promise that the investment cannot lose money.",
+          "A label for whichever asset rose most recently."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Recency bias means: Overweighting recent information relative to broader evidence.",
+          "No key term in this curriculum promises safety or a guaranteed return.",
+          "A recent price move does not define this term or establish future value."
+        ]
+      },
+      "thai": {
+        "question": "ในบทนี้ “อคติจากเหตุการณ์ล่าสุด” หมายถึงอะไร?",
+        "options": [
+          "การให้น้ำหนักข้อมูลล่าสุดมากเกินเมื่อเทียบกับหลักฐานกว้าง",
+          "คำสัญญาว่าการลงทุนจะไม่ขาดทุน",
+          "ชื่อเรียกสินทรัพย์ใดก็ตามที่เพิ่งขึ้นมากที่สุด"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง อคติจากเหตุการณ์ล่าสุด หมายถึง: การให้น้ำหนักข้อมูลล่าสุดมากเกินเมื่อเทียบกับหลักฐานกว้าง",
+          "คำศัพท์สำคัญในหลักสูตรนี้ไม่มีคำใดรับประกันความปลอดภัยหรือผลตอบแทน",
+          "การเปลี่ยนราคาล่าสุดไม่ได้กำหนดความหมายของคำนี้หรือพิสูจน์มูลค่าอนาคต"
+        ]
+      }
+    },
+    {
+      "id": "recency_bias-scenario",
+      "applied": true,
+      "english": {
+        "question": "A fictional market event creates uncertainty around recency bias. Which response best protects the quality of the decision?",
+        "options": [
+          "Pause and apply this check: Use multiple market conditions and a horizon matching the decision rather than projecting the latest period unchanged.",
+          "Increase the position until a previous loss has been recovered.",
+          "Treat a lucky gain as proof that no further review is needed."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. The scenario should be handled through a repeatable check: Use multiple market conditions and a horizon matching the decision rather than projecting the latest period unchanged.",
+          "Increasing exposure to recover a loss changes risk without improving the evidence.",
+          "A lucky result does not prove that the process was sound or that the risk disappeared."
+        ]
+      },
+      "thai": {
+        "question": "เหตุการณ์ตลาดสมมติสร้างความไม่แน่นอนเกี่ยวกับอคติจากเหตุการณ์ล่าสุด การตอบสนองใดรักษาคุณภาพการตัดสินใจได้ดีที่สุด?",
+        "options": [
+          "หยุดและใช้จุดตรวจนี้: ใช้ข้อมูลหลายสภาวะตลาดและช่วงเวลาที่ตรงกับการตัดสินใจ ไม่ลากช่วงล่าสุดไปข้างหน้าเหมือนเดิม",
+          "เพิ่มขนาดสถานะจนกว่าจะเอาขาดทุนครั้งก่อนคืนมาได้",
+          "ถือว่ากำไรจากโชคพิสูจน์แล้วว่าไม่ต้องทบทวนอีก"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง ควรรับมือสถานการณ์ด้วยจุดตรวจที่ทำซ้ำได้: ใช้ข้อมูลหลายสภาวะตลาดและช่วงเวลาที่ตรงกับการตัดสินใจ ไม่ลากช่วงล่าสุดไปข้างหน้าเหมือนเดิม",
+          "การเพิ่มความเสี่ยงเพื่อเอาขาดทุนคืนเปลี่ยนระดับความเสี่ยงโดยไม่ได้ทำให้หลักฐานดีขึ้น",
+          "ผลกำไรจากโชคไม่ได้พิสูจน์ว่ากระบวนการดีหรือความเสี่ยงหายไป"
+        ]
+      }
+    }
+  ]
+}

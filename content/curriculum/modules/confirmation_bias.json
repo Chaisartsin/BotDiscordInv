@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "slug": "confirmation_bias",
+  "group": "risk_behavior",
+  "tier": "supporting",
+  "module_version": "1.0.0",
+  "title": {
+    "english": "Confirmation bias",
+    "thai": "อคติยืนยันความเชื่อ"
+  },
+  "objective": {
+    "english": "Explain confirmation bias and use it in a beginner investment decision.",
+    "thai": "อธิบายเรื่องอคติยืนยันความเชื่อและนำไปใช้กับการตัดสินใจลงทุนระดับเริ่มต้น"
+  },
+  "body": {
+    "english": "Confirmation bias makes people seek, remember, and trust evidence that supports an existing belief while discounting contrary facts. More research can increase confidence without improving accuracy if sources are one-sided.\n\nPractice lens: Write what would disprove the thesis and deliberately inspect credible opposing evidence before acting.",
+    "thai": "อคติยืนยันความเชื่อทำให้ค้นหา จำ และเชื่อหลักฐานที่สนับสนุนความคิดเดิม พร้อมลดน้ำหนักข้อเท็จจริงที่ขัดกัน การค้นมากขึ้นอาจเพิ่มความมั่นใจโดยไม่เพิ่มความถูกต้องหากแหล่งข้อมูลด้านเดียว\n\nแนวทางฝึกใช้: เขียนสิ่งที่จะหักล้างสมมติฐานและตั้งใจตรวจหลักฐานฝั่งตรงข้ามที่น่าเชื่อถือก่อนลงมือ"
+  },
+  "why_it_matters": {
+    "english": "Write what would disprove the thesis and deliberately inspect credible opposing evidence before acting.",
+    "thai": "เขียนสิ่งที่จะหักล้างสมมติฐานและตั้งใจตรวจหลักฐานฝั่งตรงข้ามที่น่าเชื่อถือก่อนลงมือ"
+  },
+  "terms": {
+    "english": {
+      "Disconfirming evidence": "Credible information that challenges a current belief.",
+      "Decision check": "Write what would disprove the thesis and deliberately inspect credible opposing evidence before acting."
+    },
+    "thai": {
+      "หลักฐานหักล้าง (Disconfirming evidence)": "ข้อมูลที่น่าเชื่อถือซึ่งท้าทายความเชื่อปัจจุบัน",
+      "จุดตรวจการตัดสินใจ (Decision check)": "เขียนสิ่งที่จะหักล้างสมมติฐานและตั้งใจตรวจหลักฐานฝั่งตรงข้ามที่น่าเชื่อถือก่อนลงมือ"
+    }
+  },
+  "legacy_quiz": {
+    "question": {
+      "english": "Which statement best applies the lesson on confirmation bias?",
+      "thai": "ข้อใดนำแนวคิดเรื่องอคติยืนยันความเชื่อไปใช้ได้เหมาะสมที่สุด?"
+    },
+    "options": {
+      "english": [
+        "Use only the most recent result and ignore the original purpose.",
+        "Assume this concept removes uncertainty and guarantees a profit.",
+        "Write what would disprove the thesis and deliberately inspect credible opposing evidence before acting."
+      ],
+      "thai": [
+        "ใช้เฉพาะผลลัพธ์ล่าสุดและไม่สนใจจุดประสงค์เดิม",
+        "ถือว่าแนวคิดนี้ขจัดความไม่แน่นอนและรับประกันกำไร",
+        "เขียนสิ่งที่จะหักล้างสมมติฐานและตั้งใจตรวจหลักฐานฝั่งตรงข้ามที่น่าเชื่อถือก่อนลงมือ"
+      ]
+    },
+    "explanation": {
+      "english": "Correct — Write what would disprove the thesis and deliberately inspect credible opposing evidence before acting.",
+      "thai": "ถูกต้อง — เขียนสิ่งที่จะหักล้างสมมติฐานและตั้งใจตรวจหลักฐานฝั่งตรงข้ามที่น่าเชื่อถือก่อนลงมือ"
+    },
+    "correct": 2
+  },
+  "question_bank": [
+    {
+      "id": "confirmation_bias-concept",
+      "applied": false,
+      "english": {
+        "question": "Which statement accurately summarizes confirmation bias?",
+        "options": [
+          "Confirmation bias makes people seek, remember, and trust evidence that supports an existing belief while discounting contrary facts. More research can increase confidence without improving accuracy if sources are one-sided.",
+          "Only the latest outcome matters; the original purpose can be ignored.",
+          "Understanding this topic guarantees that an investment will be profitable."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Confirmation bias makes people seek, remember, and trust evidence that supports an existing belief while discounting contrary facts. More research can increase confidence without improving accuracy if sources are one-sided.",
+          "This is incorrect because a recent outcome cannot replace the goal, evidence, and original decision context.",
+          "This is incorrect because education improves a process but never removes uncertainty or guarantees profit."
+        ]
+      },
+      "thai": {
+        "question": "ข้อใดสรุปเรื่องอคติยืนยันความเชื่อได้ถูกต้อง?",
+        "options": [
+          "อคติยืนยันความเชื่อทำให้ค้นหา จำ และเชื่อหลักฐานที่สนับสนุนความคิดเดิม พร้อมลดน้ำหนักข้อเท็จจริงที่ขัดกัน การค้นมากขึ้นอาจเพิ่มความมั่นใจโดยไม่เพิ่มความถูกต้องหากแหล่งข้อมูลด้านเดียว",
+          "ดูเฉพาะผลล่าสุดก็พอ และไม่ต้องสนใจจุดประสงค์เดิม",
+          "เมื่อเข้าใจเรื่องนี้แล้ว การลงทุนจะมีกำไรแน่นอน"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง อคติยืนยันความเชื่อทำให้ค้นหา จำ และเชื่อหลักฐานที่สนับสนุนความคิดเดิม พร้อมลดน้ำหนักข้อเท็จจริงที่ขัดกัน การค้นมากขึ้นอาจเพิ่มความมั่นใจโดยไม่เพิ่มความถูกต้องหากแหล่งข้อมูลด้านเดียว",
+          "ยังไม่ถูก เพราะผลล่าสุดไม่สามารถแทนเป้าหมาย หลักฐาน และบริบทตอนตัดสินใจได้",
+          "ยังไม่ถูก เพราะความรู้ช่วยให้กระบวนการดีขึ้น แต่ไม่ขจัดความไม่แน่นอนหรือรับประกันกำไร"
+        ]
+      }
+    },
+    {
+      "id": "confirmation_bias-decision",
+      "applied": true,
+      "english": {
+        "question": "A beginner is making a decision involving confirmation bias. What is the strongest next step?",
+        "options": [
+          "Write what would disprove the thesis and deliberately inspect credible opposing evidence before acting.",
+          "Act immediately because waiting means the opportunity is certainly lost.",
+          "Copy the most profitable-looking person without checking whether their goal and risks differ."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Write what would disprove the thesis and deliberately inspect credible opposing evidence before acting.",
+          "Urgency is not evidence. A sound process leaves room to check the purpose, risks, and missing information.",
+          "Another person's outcome does not establish that the same choice fits this learner's goal, horizon, or capacity."
+        ]
+      },
+      "thai": {
+        "question": "ผู้เริ่มต้นกำลังตัดสินใจเกี่ยวกับอคติยืนยันความเชื่อ ขั้นตอนใดเหมาะสมที่สุด?",
+        "options": [
+          "เขียนสิ่งที่จะหักล้างสมมติฐานและตั้งใจตรวจหลักฐานฝั่งตรงข้ามที่น่าเชื่อถือก่อนลงมือ",
+          "ลงมือทันที เพราะการรอหมายถึงพลาดโอกาสแน่นอน",
+          "ทำตามคนที่ดูมีกำไรมากที่สุดโดยไม่ตรวจว่าเป้าหมายและความเสี่ยงต่างกันหรือไม่"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง เขียนสิ่งที่จะหักล้างสมมติฐานและตั้งใจตรวจหลักฐานฝั่งตรงข้ามที่น่าเชื่อถือก่อนลงมือ",
+          "ความเร่งไม่ใช่หลักฐาน กระบวนการที่ดีต้องเหลือเวลาให้ตรวจเป้าหมาย ความเสี่ยง และข้อมูลที่ขาด",
+          "ผลของคนอื่นไม่ได้พิสูจน์ว่าทางเลือกเดียวกันเหมาะกับเป้าหมาย กรอบเวลา หรือความสามารถรับความเสี่ยงของผู้เรียน"
+        ]
+      }
+    },
+    {
+      "id": "confirmation_bias-term",
+      "applied": false,
+      "english": {
+        "question": "In this lesson, what does “Disconfirming evidence” mean?",
+        "options": [
+          "Credible information that challenges a current belief.",
+          "A promise that the investment cannot lose money.",
+          "A label for whichever asset rose most recently."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Disconfirming evidence means: Credible information that challenges a current belief.",
+          "No key term in this curriculum promises safety or a guaranteed return.",
+          "A recent price move does not define this term or establish future value."
+        ]
+      },
+      "thai": {
+        "question": "ในบทนี้ “หลักฐานหักล้าง” หมายถึงอะไร?",
+        "options": [
+          "ข้อมูลที่น่าเชื่อถือซึ่งท้าทายความเชื่อปัจจุบัน",
+          "คำสัญญาว่าการลงทุนจะไม่ขาดทุน",
+          "ชื่อเรียกสินทรัพย์ใดก็ตามที่เพิ่งขึ้นมากที่สุด"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง หลักฐานหักล้าง หมายถึง: ข้อมูลที่น่าเชื่อถือซึ่งท้าทายความเชื่อปัจจุบัน",
+          "คำศัพท์สำคัญในหลักสูตรนี้ไม่มีคำใดรับประกันความปลอดภัยหรือผลตอบแทน",
+          "การเปลี่ยนราคาล่าสุดไม่ได้กำหนดความหมายของคำนี้หรือพิสูจน์มูลค่าอนาคต"
+        ]
+      }
+    },
+    {
+      "id": "confirmation_bias-scenario",
+      "applied": true,
+      "english": {
+        "question": "A fictional market event creates uncertainty around confirmation bias. Which response best protects the quality of the decision?",
+        "options": [
+          "Pause and apply this check: Write what would disprove the thesis and deliberately inspect credible opposing evidence before acting.",
+          "Increase the position until a previous loss has been recovered.",
+          "Treat a lucky gain as proof that no further review is needed."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. The scenario should be handled through a repeatable check: Write what would disprove the thesis and deliberately inspect credible opposing evidence before acting.",
+          "Increasing exposure to recover a loss changes risk without improving the evidence.",
+          "A lucky result does not prove that the process was sound or that the risk disappeared."
+        ]
+      },
+      "thai": {
+        "question": "เหตุการณ์ตลาดสมมติสร้างความไม่แน่นอนเกี่ยวกับอคติยืนยันความเชื่อ การตอบสนองใดรักษาคุณภาพการตัดสินใจได้ดีที่สุด?",
+        "options": [
+          "หยุดและใช้จุดตรวจนี้: เขียนสิ่งที่จะหักล้างสมมติฐานและตั้งใจตรวจหลักฐานฝั่งตรงข้ามที่น่าเชื่อถือก่อนลงมือ",
+          "เพิ่มขนาดสถานะจนกว่าจะเอาขาดทุนครั้งก่อนคืนมาได้",
+          "ถือว่ากำไรจากโชคพิสูจน์แล้วว่าไม่ต้องทบทวนอีก"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง ควรรับมือสถานการณ์ด้วยจุดตรวจที่ทำซ้ำได้: เขียนสิ่งที่จะหักล้างสมมติฐานและตั้งใจตรวจหลักฐานฝั่งตรงข้ามที่น่าเชื่อถือก่อนลงมือ",
+          "การเพิ่มความเสี่ยงเพื่อเอาขาดทุนคืนเปลี่ยนระดับความเสี่ยงโดยไม่ได้ทำให้หลักฐานดีขึ้น",
+          "ผลกำไรจากโชคไม่ได้พิสูจน์ว่ากระบวนการดีหรือความเสี่ยงหายไป"
+        ]
+      }
+    }
+  ]
+}

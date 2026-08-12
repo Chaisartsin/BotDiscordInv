@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "slug": "rebalancing",
+  "group": "portfolio_skills",
+  "tier": "supporting",
+  "module_version": "1.0.0",
+  "title": {
+    "english": "Rebalancing",
+    "thai": "การปรับสมดุลพอร์ต"
+  },
+  "objective": {
+    "english": "Explain rebalancing and use it in a beginner investment decision.",
+    "thai": "อธิบายเรื่องการปรับสมดุลพอร์ตและนำไปใช้กับการตัดสินใจลงทุนระดับเริ่มต้น"
+  },
+  "body": {
+    "english": "Rebalancing returns portfolio weights toward a chosen allocation after prices or contributions move them. It manages exposure; it is not a signal that predicts which asset will rise next.\n\nPractice lens: Use a time or tolerance-band rule and include taxes, fees, spreads, and new contributions before trading.",
+    "thai": "การปรับสมดุลนำสัดส่วนพอร์ตกลับเข้าใกล้เป้าหมายหลังราคาและเงินเติมทำให้เบี่ยงไป เป็นการจัดการความเสี่ยง ไม่ใช่สัญญาณทำนายสินทรัพย์ที่จะขึ้นต่อ\n\nแนวทางฝึกใช้: ใช้กติกาตามเวลาหรือช่วงเบี่ยงเบน และรวมภาษี ค่าธรรมเนียม ส่วนต่างราคา และเงินเติมก่อนซื้อขาย"
+  },
+  "why_it_matters": {
+    "english": "Use a time or tolerance-band rule and include taxes, fees, spreads, and new contributions before trading.",
+    "thai": "ใช้กติกาตามเวลาหรือช่วงเบี่ยงเบน และรวมภาษี ค่าธรรมเนียม ส่วนต่างราคา และเงินเติมก่อนซื้อขาย"
+  },
+  "terms": {
+    "english": {
+      "Rebalancing band": "A permitted deviation from target weight before action is considered.",
+      "Decision check": "Use a time or tolerance-band rule and include taxes, fees, spreads, and new contributions before trading."
+    },
+    "thai": {
+      "ช่วงปรับสมดุล (Rebalancing band)": "ช่วงที่ยอมให้สัดส่วนต่างจากเป้าหมายก่อนพิจารณาปรับ",
+      "จุดตรวจการตัดสินใจ (Decision check)": "ใช้กติกาตามเวลาหรือช่วงเบี่ยงเบน และรวมภาษี ค่าธรรมเนียม ส่วนต่างราคา และเงินเติมก่อนซื้อขาย"
+    }
+  },
+  "legacy_quiz": {
+    "question": {
+      "english": "Which statement best applies the lesson on rebalancing?",
+      "thai": "ข้อใดนำแนวคิดเรื่องการปรับสมดุลพอร์ตไปใช้ได้เหมาะสมที่สุด?"
+    },
+    "options": {
+      "english": [
+        "Use only the most recent result and ignore the original purpose.",
+        "Assume this concept removes uncertainty and guarantees a profit.",
+        "Use a time or tolerance-band rule and include taxes, fees, spreads, and new contributions before trading."
+      ],
+      "thai": [
+        "ใช้เฉพาะผลลัพธ์ล่าสุดและไม่สนใจจุดประสงค์เดิม",
+        "ถือว่าแนวคิดนี้ขจัดความไม่แน่นอนและรับประกันกำไร",
+        "ใช้กติกาตามเวลาหรือช่วงเบี่ยงเบน และรวมภาษี ค่าธรรมเนียม ส่วนต่างราคา และเงินเติมก่อนซื้อขาย"
+      ]
+    },
+    "explanation": {
+      "english": "Correct — Use a time or tolerance-band rule and include taxes, fees, spreads, and new contributions before trading.",
+      "thai": "ถูกต้อง — ใช้กติกาตามเวลาหรือช่วงเบี่ยงเบน และรวมภาษี ค่าธรรมเนียม ส่วนต่างราคา และเงินเติมก่อนซื้อขาย"
+    },
+    "correct": 2
+  },
+  "question_bank": [
+    {
+      "id": "rebalancing-concept",
+      "applied": false,
+      "english": {
+        "question": "Which statement accurately summarizes rebalancing?",
+        "options": [
+          "Rebalancing returns portfolio weights toward a chosen allocation after prices or contributions move them. It manages exposure; it is not a signal that predicts which asset will rise next.",
+          "Only the latest outcome matters; the original purpose can be ignored.",
+          "Understanding this topic guarantees that an investment will be profitable."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Rebalancing returns portfolio weights toward a chosen allocation after prices or contributions move them. It manages exposure; it is not a signal that predicts which asset will rise next.",
+          "This is incorrect because a recent outcome cannot replace the goal, evidence, and original decision context.",
+          "This is incorrect because education improves a process but never removes uncertainty or guarantees profit."
+        ]
+      },
+      "thai": {
+        "question": "ข้อใดสรุปเรื่องการปรับสมดุลพอร์ตได้ถูกต้อง?",
+        "options": [
+          "การปรับสมดุลนำสัดส่วนพอร์ตกลับเข้าใกล้เป้าหมายหลังราคาและเงินเติมทำให้เบี่ยงไป เป็นการจัดการความเสี่ยง ไม่ใช่สัญญาณทำนายสินทรัพย์ที่จะขึ้นต่อ",
+          "ดูเฉพาะผลล่าสุดก็พอ และไม่ต้องสนใจจุดประสงค์เดิม",
+          "เมื่อเข้าใจเรื่องนี้แล้ว การลงทุนจะมีกำไรแน่นอน"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง การปรับสมดุลนำสัดส่วนพอร์ตกลับเข้าใกล้เป้าหมายหลังราคาและเงินเติมทำให้เบี่ยงไป เป็นการจัดการความเสี่ยง ไม่ใช่สัญญาณทำนายสินทรัพย์ที่จะขึ้นต่อ",
+          "ยังไม่ถูก เพราะผลล่าสุดไม่สามารถแทนเป้าหมาย หลักฐาน และบริบทตอนตัดสินใจได้",
+          "ยังไม่ถูก เพราะความรู้ช่วยให้กระบวนการดีขึ้น แต่ไม่ขจัดความไม่แน่นอนหรือรับประกันกำไร"
+        ]
+      }
+    },
+    {
+      "id": "rebalancing-decision",
+      "applied": true,
+      "english": {
+        "question": "A beginner is making a decision involving rebalancing. What is the strongest next step?",
+        "options": [
+          "Use a time or tolerance-band rule and include taxes, fees, spreads, and new contributions before trading.",
+          "Act immediately because waiting means the opportunity is certainly lost.",
+          "Copy the most profitable-looking person without checking whether their goal and risks differ."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Use a time or tolerance-band rule and include taxes, fees, spreads, and new contributions before trading.",
+          "Urgency is not evidence. A sound process leaves room to check the purpose, risks, and missing information.",
+          "Another person's outcome does not establish that the same choice fits this learner's goal, horizon, or capacity."
+        ]
+      },
+      "thai": {
+        "question": "ผู้เริ่มต้นกำลังตัดสินใจเกี่ยวกับการปรับสมดุลพอร์ต ขั้นตอนใดเหมาะสมที่สุด?",
+        "options": [
+          "ใช้กติกาตามเวลาหรือช่วงเบี่ยงเบน และรวมภาษี ค่าธรรมเนียม ส่วนต่างราคา และเงินเติมก่อนซื้อขาย",
+          "ลงมือทันที เพราะการรอหมายถึงพลาดโอกาสแน่นอน",
+          "ทำตามคนที่ดูมีกำไรมากที่สุดโดยไม่ตรวจว่าเป้าหมายและความเสี่ยงต่างกันหรือไม่"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง ใช้กติกาตามเวลาหรือช่วงเบี่ยงเบน และรวมภาษี ค่าธรรมเนียม ส่วนต่างราคา และเงินเติมก่อนซื้อขาย",
+          "ความเร่งไม่ใช่หลักฐาน กระบวนการที่ดีต้องเหลือเวลาให้ตรวจเป้าหมาย ความเสี่ยง และข้อมูลที่ขาด",
+          "ผลของคนอื่นไม่ได้พิสูจน์ว่าทางเลือกเดียวกันเหมาะกับเป้าหมาย กรอบเวลา หรือความสามารถรับความเสี่ยงของผู้เรียน"
+        ]
+      }
+    },
+    {
+      "id": "rebalancing-term",
+      "applied": false,
+      "english": {
+        "question": "In this lesson, what does “Rebalancing band” mean?",
+        "options": [
+          "A permitted deviation from target weight before action is considered.",
+          "A promise that the investment cannot lose money.",
+          "A label for whichever asset rose most recently."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Rebalancing band means: A permitted deviation from target weight before action is considered.",
+          "No key term in this curriculum promises safety or a guaranteed return.",
+          "A recent price move does not define this term or establish future value."
+        ]
+      },
+      "thai": {
+        "question": "ในบทนี้ “ช่วงปรับสมดุล” หมายถึงอะไร?",
+        "options": [
+          "ช่วงที่ยอมให้สัดส่วนต่างจากเป้าหมายก่อนพิจารณาปรับ",
+          "คำสัญญาว่าการลงทุนจะไม่ขาดทุน",
+          "ชื่อเรียกสินทรัพย์ใดก็ตามที่เพิ่งขึ้นมากที่สุด"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง ช่วงปรับสมดุล หมายถึง: ช่วงที่ยอมให้สัดส่วนต่างจากเป้าหมายก่อนพิจารณาปรับ",
+          "คำศัพท์สำคัญในหลักสูตรนี้ไม่มีคำใดรับประกันความปลอดภัยหรือผลตอบแทน",
+          "การเปลี่ยนราคาล่าสุดไม่ได้กำหนดความหมายของคำนี้หรือพิสูจน์มูลค่าอนาคต"
+        ]
+      }
+    },
+    {
+      "id": "rebalancing-scenario",
+      "applied": true,
+      "english": {
+        "question": "A fictional market event creates uncertainty around rebalancing. Which response best protects the quality of the decision?",
+        "options": [
+          "Pause and apply this check: Use a time or tolerance-band rule and include taxes, fees, spreads, and new contributions before trading.",
+          "Increase the position until a previous loss has been recovered.",
+          "Treat a lucky gain as proof that no further review is needed."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. The scenario should be handled through a repeatable check: Use a time or tolerance-band rule and include taxes, fees, spreads, and new contributions before trading.",
+          "Increasing exposure to recover a loss changes risk without improving the evidence.",
+          "A lucky result does not prove that the process was sound or that the risk disappeared."
+        ]
+      },
+      "thai": {
+        "question": "เหตุการณ์ตลาดสมมติสร้างความไม่แน่นอนเกี่ยวกับการปรับสมดุลพอร์ต การตอบสนองใดรักษาคุณภาพการตัดสินใจได้ดีที่สุด?",
+        "options": [
+          "หยุดและใช้จุดตรวจนี้: ใช้กติกาตามเวลาหรือช่วงเบี่ยงเบน และรวมภาษี ค่าธรรมเนียม ส่วนต่างราคา และเงินเติมก่อนซื้อขาย",
+          "เพิ่มขนาดสถานะจนกว่าจะเอาขาดทุนครั้งก่อนคืนมาได้",
+          "ถือว่ากำไรจากโชคพิสูจน์แล้วว่าไม่ต้องทบทวนอีก"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง ควรรับมือสถานการณ์ด้วยจุดตรวจที่ทำซ้ำได้: ใช้กติกาตามเวลาหรือช่วงเบี่ยงเบน และรวมภาษี ค่าธรรมเนียม ส่วนต่างราคา และเงินเติมก่อนซื้อขาย",
+          "การเพิ่มความเสี่ยงเพื่อเอาขาดทุนคืนเปลี่ยนระดับความเสี่ยงโดยไม่ได้ทำให้หลักฐานดีขึ้น",
+          "ผลกำไรจากโชคไม่ได้พิสูจน์ว่ากระบวนการดีหรือความเสี่ยงหายไป"
+        ]
+      }
+    }
+  ]
+}

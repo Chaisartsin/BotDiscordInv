@@ -18,6 +18,7 @@ from .RAG_Reliability import (
     looks_like_personal_advice,
     prefer_uncertainty,
     validate_citations,
+    validate_source_to_claim_support,
 )
 from .RAG_Store import retrieve
 
@@ -83,7 +84,7 @@ def answer_investing_question(
     language = "thai" if str(language).lower() == "thai" else "english"
     policy = personalization_policy(experience_level, reading_mode)
     no_knowledge_answer = NO_KNOWLEDGE_ANSWERS[language]
-    retrieved_hits = retrieve(question, k=k)
+    retrieved_hits = retrieve(question, k=k, language=language)
     hits = [hit for hit in retrieved_hits if not hit.get("source_outdated")]
     category = classify_question(question, retrieved_hits)
     top_score = float(hits[0].get("score", 0.0)) if hits else 0.0
@@ -128,7 +129,7 @@ def answer_investing_question(
         )
         hits = [
             hit
-            for hit in retrieve(principle_query, k=k)
+            for hit in retrieve(principle_query, k=k, language=language)
             if not hit.get("source_outdated")
         ]
         citation = " [1]" if hits else ""
@@ -295,12 +296,23 @@ def answer_investing_question(
             if timed_out
             else "service_unavailable"
         )
+        usage = {
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "estimated_cost_usd": 0.0,
+        }
 
     citation_report = validate_citations(answer, len(hits))
     uncited_claims = (
         detect_uncited_factual_claims(answer)
         if generation_status == "generated"
         else []
+    )
+    support_report = (
+        validate_source_to_claim_support(answer, hits)
+        if generation_status == "generated"
+        else {"unsupported_claims": [], "all_cited_claims_supported": True, "checked_claims": 0}
     )
     reliability = prefer_uncertainty(
         answer=answer,
@@ -309,6 +321,7 @@ def answer_investing_question(
         uncited_claims=uncited_claims,
         language=language,
         top_score=top_score,
+        unsupported_claims=support_report.get("unsupported_claims") or [],
     )
     if reliability["replaced"] and generation_status == "generated":
         answer = reliability["answer"]
@@ -332,6 +345,7 @@ def answer_investing_question(
                 "แหล่งความรู้ที่ใช้" if language == "thai" else "Knowledge sources"
             ),
             "citation_report": citation_report,
+            "source_support_report": support_report,
             "uncited_claims": uncited_claims,
             "reliability_reasons": reliability.get("reasons", []),
             **usage,

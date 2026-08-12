@@ -134,6 +134,69 @@ def detect_uncited_factual_claims(answer: str) -> list[str]:
     return findings[:8]
 
 
+def _claim_tokens(text: str) -> set[str]:
+    lowered = str(text or "").lower()
+    latin = set(re.findall(r"[a-z0-9][a-z0-9._%-]{2,}", lowered))
+    thai = set()
+    for run in re.findall(r"[ก-๙]+", lowered):
+        if len(run) <= 4:
+            thai.add(run)
+        else:
+            thai.update(run[index : index + 3] for index in range(len(run) - 2))
+    return {token for token in (latin | thai) if token not in {"the", "and", "for", "with", "that", "this"}}
+
+
+def validate_source_to_claim_support(
+    answer: str,
+    hits: list[dict],
+    *,
+    min_overlap: float = 0.18,
+) -> dict[str, Any]:
+    """Require cited claims to share substantive tokens with the cited source text."""
+    unsupported: list[dict[str, Any]] = []
+    checked = 0
+    for sentence in _sentence_chunks(answer):
+        citations = [int(match) for match in CITATION_PATTERN.findall(sentence)]
+        if not citations:
+            continue
+        claim = CITATION_PATTERN.sub(" ", sentence)
+        claim_tokens = _claim_tokens(claim)
+        if len(claim_tokens) < 3 and not NUMBER_CLAIM_PATTERN.search(sentence):
+            continue
+        checked += 1
+        supported = False
+        best_overlap = 0.0
+        for number in citations:
+            index = number - 1
+            if index < 0 or index >= len(hits):
+                continue
+            source_text = " ".join(
+                str(hits[index].get(key, "") or "")
+                for key in ("title", "text", "key_points", "example")
+            )
+            source_tokens = _claim_tokens(source_text)
+            if not claim_tokens or not source_tokens:
+                continue
+            overlap = len(claim_tokens & source_tokens) / max(1, len(claim_tokens))
+            best_overlap = max(best_overlap, overlap)
+            if overlap >= min_overlap:
+                supported = True
+                break
+        if not supported:
+            unsupported.append(
+                {
+                    "sentence": sentence[:180],
+                    "citations": citations,
+                    "overlap": round(best_overlap, 3),
+                }
+            )
+    return {
+        "checked_claims": checked,
+        "unsupported_claims": unsupported,
+        "all_cited_claims_supported": not unsupported,
+    }
+
+
 def filter_cited_refs(hits: list[dict], citation_report: dict[str, Any]) -> list[dict]:
     """Keep only sources the answer actually cited when citations are valid."""
     valid = citation_report.get("valid_numbers") or []
@@ -185,6 +248,7 @@ def prefer_uncertainty(
     uncited_claims: list[str],
     language: object = "english",
     top_score: float = 0.0,
+    unsupported_claims: list[dict] | None = None,
 ) -> dict[str, Any]:
     """Downgrade weakly supported answers to an explicit uncertainty response."""
     language = normalize_language(language)
@@ -199,12 +263,15 @@ def prefer_uncertainty(
         reasons.append("invalid_citation_numbers")
     if uncited_claims:
         reasons.append("uncited_factual_claims")
+    if unsupported_claims:
+        reasons.append("unsupported_source_claims")
 
     # Soft answers with no hard claim issues and valid citations stay.
     hard_reasons = {
         "no_reliable_sources",
         "invalid_citation_numbers",
         "uncited_factual_claims",
+        "unsupported_source_claims",
         "weak_retrieval",
     }
     if not any(reason in hard_reasons for reason in reasons):

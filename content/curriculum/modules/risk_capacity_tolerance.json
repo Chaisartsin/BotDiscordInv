@@ -1,0 +1,256 @@
+{
+  "schema_version": 1,
+  "slug": "risk_capacity_tolerance",
+  "group": "foundation",
+  "tier": "core",
+  "module_version": "1.1.0",
+  "title": {
+    "english": "Risk capacity versus risk tolerance",
+    "thai": "ความสามารถรับความเสี่ยงเทียบกับความเต็มใจ"
+  },
+  "objective": {
+    "english": "Explain risk capacity versus risk tolerance and use it in a beginner investment decision.",
+    "thai": "อธิบายเรื่องความสามารถรับความเสี่ยงเทียบกับความเต็มใจและนำไปใช้กับการตัดสินใจลงทุนระดับเริ่มต้น"
+  },
+  "body": {
+    "english": "Risk tolerance describes emotional willingness to face losses. Risk capacity describes financial ability to absorb them without missing essential goals; the two can point in different directions.\n\nPractice lens: Use the lower practical limit when willingness is high but the money cannot safely absorb a large decline.\n\n**Deep practice**\n1. Explain in your own words: What problem does risk capacity versus risk tolerance help you solve?\n2. Name one decision you would change after learning this.\n3. Name one unfamiliar situation where the same check still applies.",
+    "thai": "ความเต็มใจรับความเสี่ยงบอกความรู้สึกเมื่อเผชิญการขาดทุน ส่วนความสามารถรับความเสี่ยงบอกฐานะทางการเงินว่าสามารถรับได้โดยไม่กระทบเป้าหมายจำเป็น ทั้งสองอาจไม่ตรงกัน\n\nแนวทางฝึกใช้: ใช้ข้อจำกัดที่ต่ำกว่าเมื่อใจพร้อมเสี่ยงสูงแต่สถานะการเงินไม่สามารถรับการลดลงมากได้อย่างปลอดภัย\n\n**แบบฝึกเชิงลึก**\n1. อธิบายด้วยคำของคุณเอง: บทนี้ช่วยแก้ปัญหาอะไร?\n2. ระบุการตัดสินใจหนึ่งอย่างที่คุณจะเปลี่ยนหลังเรียนบทนี้\n3. ยกสถานการณ์ที่ไม่คุ้นเคยหนึ่งอย่างที่ยังใช้จุดตรวจเดียวกันได้"
+  },
+  "why_it_matters": {
+    "english": "Use the lower practical limit when willingness is high but the money cannot safely absorb a large decline.",
+    "thai": "ใช้ข้อจำกัดที่ต่ำกว่าเมื่อใจพร้อมเสี่ยงสูงแต่สถานะการเงินไม่สามารถรับการลดลงมากได้อย่างปลอดภัย"
+  },
+  "terms": {
+    "english": {
+      "Risk capacity": "Financial ability to withstand loss without harming essential needs.",
+      "Decision check": "Use the lower practical limit when willingness is high but the money cannot safely absorb a large decline."
+    },
+    "thai": {
+      "ความสามารถรับความเสี่ยง (Risk capacity)": "ความสามารถทางการเงินในการรับขาดทุนโดยไม่กระทบความจำเป็นหลัก",
+      "จุดตรวจการตัดสินใจ (Decision check)": "ใช้ข้อจำกัดที่ต่ำกว่าเมื่อใจพร้อมเสี่ยงสูงแต่สถานะการเงินไม่สามารถรับการลดลงมากได้อย่างปลอดภัย"
+    }
+  },
+  "legacy_quiz": {
+    "question": {
+      "english": "Which statement best applies the lesson on risk capacity versus risk tolerance?",
+      "thai": "ข้อใดนำแนวคิดเรื่องความสามารถรับความเสี่ยงเทียบกับความเต็มใจไปใช้ได้เหมาะสมที่สุด?"
+    },
+    "options": {
+      "english": [
+        "Use only the most recent result and ignore the original purpose.",
+        "Use the lower practical limit when willingness is high but the money cannot safely absorb a large decline.",
+        "Assume this concept removes uncertainty and guarantees a profit."
+      ],
+      "thai": [
+        "ใช้เฉพาะผลลัพธ์ล่าสุดและไม่สนใจจุดประสงค์เดิม",
+        "ใช้ข้อจำกัดที่ต่ำกว่าเมื่อใจพร้อมเสี่ยงสูงแต่สถานะการเงินไม่สามารถรับการลดลงมากได้อย่างปลอดภัย",
+        "ถือว่าแนวคิดนี้ขจัดความไม่แน่นอนและรับประกันกำไร"
+      ]
+    },
+    "explanation": {
+      "english": "Correct — Use the lower practical limit when willingness is high but the money cannot safely absorb a large decline.",
+      "thai": "ถูกต้อง — ใช้ข้อจำกัดที่ต่ำกว่าเมื่อใจพร้อมเสี่ยงสูงแต่สถานะการเงินไม่สามารถรับการลดลงมากได้อย่างปลอดภัย"
+    },
+    "correct": 1
+  },
+  "question_bank": [
+    {
+      "id": "risk_capacity_tolerance-concept",
+      "kind": "concept",
+      "applied": false,
+      "english": {
+        "question": "Which statement best captures risk capacity vs tolerance?",
+        "options": [
+          "Capacity is what your finances can bear; tolerance is what you can emotionally endure",
+          "This topic guarantees profits if memorized.",
+          "Only the most recent price move defines this topic."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. capacity is what your finances can bear; tolerance is what you can emotionally endure.",
+          "Education improves process quality; it never guarantees profit.",
+          "A recent price move is not a definition of the concept."
+        ]
+      },
+      "thai": {
+        "question": "ข้อใดสรุปเรื่องความสามารถรับความเสี่ยงกับความทนทานได้ดีที่สุด?",
+        "options": [
+          "ความสามารถคือสิ่งที่ฐานะรับไหว ความทนทานคือสิ่งที่อารมณ์ทนได้",
+          "ท่องจำหัวข้อนี้แล้วจะได้กำไรแน่นอน",
+          "มีเพียงการเคลื่อนไหวราคาล่าสุดที่กำหนดหัวข้อนี้"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง ความสามารถคือสิ่งที่ฐานะรับไหว ความทนทานคือสิ่งที่อารมณ์ทนได้",
+          "ความรู้ช่วยกระบวนการ แต่ไม่รับประกันกำไร",
+          "ราคาล่าสุดไม่ได้ให้คำจำกัดความของแนวคิด"
+        ]
+      }
+    },
+    {
+      "id": "risk_capacity_tolerance-term",
+      "kind": "term",
+      "applied": false,
+      "english": {
+        "question": "What does the core term for risk capacity vs tolerance emphasize?",
+        "options": [
+          "Capacity is what your finances can bear; tolerance is what you can emotionally endure",
+          "A promise that losses are impossible.",
+          "A ranking of other people's wealth."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. capacity is what your finances can bear; tolerance is what you can emotionally endure.",
+          "No curriculum term promises zero loss.",
+          "Other people's wealth is not the definition."
+        ]
+      },
+      "thai": {
+        "question": "คำศัพท์หลักของเรื่องความสามารถรับความเสี่ยงกับความทนทานเน้นอะไร?",
+        "options": [
+          "ความสามารถคือสิ่งที่ฐานะรับไหว ความทนทานคือสิ่งที่อารมณ์ทนได้",
+          "คำสัญญาว่าจะไม่ขาดทุน",
+          "การจัดอันดับความมั่งคั่งของคนอื่น"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง ความสามารถคือสิ่งที่ฐานะรับไหว ความทนทานคือสิ่งที่อารมณ์ทนได้",
+          "คำศัพท์ในหลักสูตรไม่ได้รับประกันว่าไม่ขาดทุน",
+          "ความมั่งคั่งของคนอื่นไม่ใช่คำจำกัดความ"
+        ]
+      }
+    },
+    {
+      "id": "risk_capacity_tolerance-numerical",
+      "kind": "numerical",
+      "applied": true,
+      "english": {
+        "question": "Numerical check for risk capacity vs tolerance: which reading is sound?",
+        "options": [
+          "A household with unstable income has lower capacity even if the person feels brave",
+          "Ignore the numbers and copy the loudest tip.",
+          "Treat any large positive number as proof the risk disappeared."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. A household with unstable income has lower capacity even if the person feels brave.",
+          "Loud tips are not calculations.",
+          "A large positive number can still hide capacity and process failures."
+        ]
+      },
+      "thai": {
+        "question": "จุดตรวจเชิงตัวเลขเรื่องความสามารถรับความเสี่ยงกับความทนทาน: ข้อใดสมเหตุสมผล?",
+        "options": [
+          "ครัวเรือนรายได้ไม่นิ่งมีความสามารถรับความเสี่ยงต่ำแม้ผู้เรียนรู้สึกกล้า",
+          "ไม่ต้องดูตัวเลข แค่ทำตามคำแนะนำที่ดังที่สุด",
+          "ถือว่าตัวเลขบวกมาก ๆ พิสูจน์ว่าความเสี่ยงหายไป"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง ครัวเรือนรายได้ไม่นิ่งมีความสามารถรับความเสี่ยงต่ำแม้ผู้เรียนรู้สึกกล้า",
+          "คำแนะนำที่ดังไม่ใช่การคำนวณ",
+          "ตัวเลขบวกมากยังซ่อนความล้มเหลวของความสามารถรับความเสี่ยงและกระบวนการได้"
+        ]
+      }
+    },
+    {
+      "id": "risk_capacity_tolerance-document",
+      "kind": "document",
+      "applied": true,
+      "english": {
+        "question": "A fictional one-page summary about risk capacity vs tolerance lists a claim without sources. What should you do?",
+        "options": [
+          "Pause, demand verifiable evidence, and refuse to act on unsourced urgency.",
+          "Trust the page because it uses confident language.",
+          "Share it immediately so others can act first."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Document-based practice starts with evidence quality.",
+          "Confidence is not a source.",
+          "Speed without verification spreads risk."
+        ]
+      },
+      "thai": {
+        "question": "สรุปหนึ่งหน้าสมมติเรื่องความสามารถรับความเสี่ยงกับความทนทานมีคำกล่าวอ้างโดยไม่มีแหล่ง ควรทำอย่างไร?",
+        "options": [
+          "หยุด ขอหลักฐานตรวจสอบได้ และไม่ลงมือเพราะความเร่งที่ไม่มีแหล่ง",
+          "เชื่อหน้ากระดาษเพราะใช้ภาษามั่นใจ",
+          "แชร์ทันทีเพื่อให้คนอื่นลงมือก่อน"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง แบบฝึกจากเอกสารเริ่มที่คุณภาพหลักฐาน",
+          "ความมั่นใจไม่ใช่แหล่งอ้างอิง",
+          "ความเร็วโดยไม่ตรวจคือการกระจายความเสี่ยง"
+        ]
+      }
+    },
+    {
+      "id": "risk_capacity_tolerance-applied",
+      "kind": "applied",
+      "applied": true,
+      "english": {
+        "question": "When making a beginner decision involving risk capacity vs tolerance, what is the strongest next step?",
+        "options": [
+          "Apply the lesson check: capacity is what your finances can bear; tolerance is what you can emotionally endure.",
+          "Act immediately so you do not ‘miss out’.",
+          "Copy another person's portfolio without comparing goals."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Use a repeatable check: capacity is what your finances can bear; tolerance is what you can emotionally endure.",
+          "FOMO is not evidence.",
+          "Another person's portfolio may not match your horizon or capacity."
+        ]
+      },
+      "thai": {
+        "question": "เมื่อตัดสินใจระดับเริ่มต้นเกี่ยวกับความสามารถรับความเสี่ยงกับความทนทาน ขั้นตอนใดแข็งแรงที่สุด?",
+        "options": [
+          "ใช้จุดตรวจของบท: ความสามารถคือสิ่งที่ฐานะรับไหว ความทนทานคือสิ่งที่อารมณ์ทนได้",
+          "ลงมือทันทีเพื่อไม่ให้ ‘พลาดโอกาส’",
+          "ก็อปพอร์ตคนอื่นโดยไม่เทียบเป้าหมาย"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง ใช้จุดตรวจที่ทำซ้ำได้: ความสามารถคือสิ่งที่ฐานะรับไหว ความทนทานคือสิ่งที่อารมณ์ทนได้",
+          "ความกลัวพลาดไม่ใช่หลักฐาน",
+          "พอร์ตของคนอื่นอาจไม่เข้ากับกรอบเวลาหรือความสามารถของคุณ"
+        ]
+      }
+    },
+    {
+      "id": "risk_capacity_tolerance-transfer",
+      "kind": "transfer",
+      "applied": true,
+      "english": {
+        "question": "You later meet an unfamiliar product marketed with risk capacity vs tolerance-sounding claims. Which transfer is best?",
+        "options": [
+          "Reuse the same check—capacity is what your finances can bear; tolerance is what you can emotionally endure—and refuse action you cannot explain under a loss.",
+          "Assume the new label resets all previous risk lessons.",
+          "Skip reflections because transfer situations are exempt."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Transfer means applying the same process to a new surface.",
+          "New labels do not erase risk principles.",
+          "Unfamiliar scenarios need more reflection, not less."
+        ]
+      },
+      "thai": {
+        "question": "คุณเจอผลิตภัณฑ์ใหม่ที่โฆษณาด้วยถ้อยคำคล้ายความสามารถรับความเสี่ยงกับความทนทาน การโอนใช้ใดดีที่สุด?",
+        "options": [
+          "ใช้จุดตรวจเดิม—ความสามารถคือสิ่งที่ฐานะรับไหว ความทนทานคือสิ่งที่อารมณ์ทนได้—และไม่ลงมือถ้าอธิบายตอนขาดทุนไม่ได้",
+          "ถือว่าชื่อใหม่ล้างบทเรียนความเสี่ยงทั้งหมด",
+          "ข้ามการสะท้อนคิด เพราะสถานการณ์โอนใช้ได้รับการยกเว้น"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง การโอนใช้คือการใช้กระบวนการเดิมกับหน้าตาใหม่",
+          "ป้ายใหม่ไม่ได้ลบหลักความเสี่ยง",
+          "สถานการณ์ไม่คุ้นเคยต้องการการสะท้อนคิดมากขึ้น ไม่ใช่น้อยลง"
+        ]
+      }
+    }
+  ]
+}

@@ -103,7 +103,7 @@ COMMANDS = (
         "getting_started",
         "Choose language, reading style, charts, privacy, and personal-data controls",
         "/settings",
-        "English is the default. Choose English or Thai for generated teaching content, simple or standard detail, charts or text only, and private or public replies. Settings and learning data are separated by server. You can privately export or permanently delete your data for the current server here.",
+        "English is the default. Choose English or Thai for generated teaching content, simple or standard detail, charts or text only, and private or public replies. Learning progress is global across servers; ranking visibility stays per server. You can privately export or permanently delete your global data, or leave one server without deleting progress.",
         (
             "ตั้งค่า",
             "language",
@@ -118,12 +118,25 @@ COMMANDS = (
         ),
     ),
     CommandEntry(
+        "server-settings",
+        "getting_started",
+        "Optional server defaults for join acknowledgement and leaderboards",
+        "/server-settings",
+        "Servers work with zero configuration. Manage Server members may optionally set join acknowledgement to compact, silent, or full, and enable the opt-in learning board (off by default). Learners still control their own ranking visibility, and boards stay hidden until enough learners opt in.",
+        (
+            "server settings",
+            "join message",
+            "leaderboard",
+            "ตั้งค่าเซิร์ฟเวอร์",
+        ),
+    ),
+    CommandEntry(
         "start",
         "getting_started",
-        "รับบทบาท Student แล้วเริ่มบทแนะนำและเลือกระดับประสบการณ์",
+        "Begin learning and open the new-user tutorial",
         "/start",
-        "คำสั่งแรกสำหรับผู้ใช้ใหม่ บอตจะสร้างหรือมอบบทบาท Invest Student ให้ทันที จากนั้นผู้ใช้จึงเปิดคำสั่งอื่นได้ และสามารถทำบทแนะนำต่อเพื่อเตรียมพร้อมสำหรับสถานการณ์จำลอง 5 วัน",
-        ("เริ่ม", "onboarding", "beginner", "student role", "สมัครเรียน"),
+        "No Student role or administrator action is required. Creates or opens your global learner profile, then continues the tutorial. Portfolio and simulation unlock after tutorial completion.",
+        ("เริ่ม", "onboarding", "beginner", "tutorial", "สมัครเรียน"),
     ),
     CommandEntry(
         "learn",
@@ -181,9 +194,9 @@ COMMANDS = (
     CommandEntry(
         "research",
         "knowledge",
-        "เปิด Research Center สำหรับคำถามที่มีแหล่งอ้างอิง ข่าวฝึกสมมติ คำศัพท์ และหัวข้อไทย",
+        "เปิด Research Center สำหรับคำถามที่มีแหล่งอ้างอิง ห้องปฏิบัติการข่าวสมมติ คำศัพท์ และหัวข้อไทย",
         "/research",
-        "ใช้ปุ่มถามคลังความรู้ที่มีเวอร์ชันและวันที่ทบทวน คำตอบแสดงสถานะอ้างอิงและให้คะแนน Helpful, Unclear หรือ Incorrect แบบส่วนตัวได้ ข่าวฝึกจาก AI เป็นเรื่องสมมติที่แยกจากความรู้มีแหล่งอ้างอิงอย่างชัดเจน ระบบไม่เดาเมื่อหลักฐานไม่พอ",
+        "ใช้ปุ่มถามคลังความรู้ที่มีเวอร์ชันและวันที่ทบทวน คำตอบแสดงสถานะอ้างอิงและให้คะแนน Helpful, Unclear หรือ Incorrect แบบส่วนตัวได้ ห้องปฏิบัติการข่าวสมมติแยกจากความรู้มีแหล่งอ้างอิงอย่างชัดเจน ระบบไม่เดาเมื่อหลักฐานไม่พอ",
         (
             "ถาม",
             "rag",

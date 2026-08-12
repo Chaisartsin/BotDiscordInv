@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "slug": "panic_selling",
+  "group": "risk_behavior",
+  "tier": "supporting",
+  "module_version": "1.0.0",
+  "title": {
+    "english": "Panic selling",
+    "thai": "การขายด้วยความตื่นตระหนก"
+  },
+  "objective": {
+    "english": "Explain panic selling and use it in a beginner investment decision.",
+    "thai": "อธิบายเรื่องการขายด้วยความตื่นตระหนกและนำไปใช้กับการตัดสินใจลงทุนระดับเริ่มต้น"
+  },
+  "body": {
+    "english": "Panic selling is an urgent sale driven mainly by fear during a decline. Selling can be rational when facts or needs changed, but price movement alone does not prove the original plan failed.\n\nPractice lens: Use prewritten review triggers, liquidity reserves, and position limits so decisions can be based on evidence under stress.",
+    "thai": "การขายด้วยความตื่นตระหนกคือการรีบขายเพราะกลัวระหว่างราคาลด การขายอาจสมเหตุผลเมื่อข้อเท็จจริงหรือความจำเป็นเปลี่ยน แต่ราคาลงอย่างเดียวไม่พิสูจน์ว่าแผนเดิมผิด\n\nแนวทางฝึกใช้: ใช้เงื่อนไขทบทวนที่เขียนล่วงหน้า เงินสำรอง และขีดจำกัดสถานะเพื่อให้ตัดสินใจจากหลักฐานยามกดดัน"
+  },
+  "why_it_matters": {
+    "english": "Use prewritten review triggers, liquidity reserves, and position limits so decisions can be based on evidence under stress.",
+    "thai": "ใช้เงื่อนไขทบทวนที่เขียนล่วงหน้า เงินสำรอง และขีดจำกัดสถานะเพื่อให้ตัดสินใจจากหลักฐานยามกดดัน"
+  },
+  "terms": {
+    "english": {
+      "Panic selling": "Fear-led selling without a structured reassessment.",
+      "Decision check": "Use prewritten review triggers, liquidity reserves, and position limits so decisions can be based on evidence under stress."
+    },
+    "thai": {
+      "การขายด้วยความตื่นตระหนก (Panic selling)": "การขายที่ขับเคลื่อนด้วยความกลัวโดยไม่ประเมินใหม่อย่างมีโครงสร้าง",
+      "จุดตรวจการตัดสินใจ (Decision check)": "ใช้เงื่อนไขทบทวนที่เขียนล่วงหน้า เงินสำรอง และขีดจำกัดสถานะเพื่อให้ตัดสินใจจากหลักฐานยามกดดัน"
+    }
+  },
+  "legacy_quiz": {
+    "question": {
+      "english": "Which statement best applies the lesson on panic selling?",
+      "thai": "ข้อใดนำแนวคิดเรื่องการขายด้วยความตื่นตระหนกไปใช้ได้เหมาะสมที่สุด?"
+    },
+    "options": {
+      "english": [
+        "Use prewritten review triggers, liquidity reserves, and position limits so decisions can be based on evidence under stress.",
+        "Use only the most recent result and ignore the original purpose.",
+        "Assume this concept removes uncertainty and guarantees a profit."
+      ],
+      "thai": [
+        "ใช้เงื่อนไขทบทวนที่เขียนล่วงหน้า เงินสำรอง และขีดจำกัดสถานะเพื่อให้ตัดสินใจจากหลักฐานยามกดดัน",
+        "ใช้เฉพาะผลลัพธ์ล่าสุดและไม่สนใจจุดประสงค์เดิม",
+        "ถือว่าแนวคิดนี้ขจัดความไม่แน่นอนและรับประกันกำไร"
+      ]
+    },
+    "explanation": {
+      "english": "Correct — Use prewritten review triggers, liquidity reserves, and position limits so decisions can be based on evidence under stress.",
+      "thai": "ถูกต้อง — ใช้เงื่อนไขทบทวนที่เขียนล่วงหน้า เงินสำรอง และขีดจำกัดสถานะเพื่อให้ตัดสินใจจากหลักฐานยามกดดัน"
+    },
+    "correct": 0
+  },
+  "question_bank": [
+    {
+      "id": "panic_selling-concept",
+      "applied": false,
+      "english": {
+        "question": "Which statement accurately summarizes panic selling?",
+        "options": [
+          "Panic selling is an urgent sale driven mainly by fear during a decline. Selling can be rational when facts or needs changed, but price movement alone does not prove the original plan failed.",
+          "Only the latest outcome matters; the original purpose can be ignored.",
+          "Understanding this topic guarantees that an investment will be profitable."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Panic selling is an urgent sale driven mainly by fear during a decline. Selling can be rational when facts or needs changed, but price movement alone does not prove the original plan failed.",
+          "This is incorrect because a recent outcome cannot replace the goal, evidence, and original decision context.",
+          "This is incorrect because education improves a process but never removes uncertainty or guarantees profit."
+        ]
+      },
+      "thai": {
+        "question": "ข้อใดสรุปเรื่องการขายด้วยความตื่นตระหนกได้ถูกต้อง?",
+        "options": [
+          "การขายด้วยความตื่นตระหนกคือการรีบขายเพราะกลัวระหว่างราคาลด การขายอาจสมเหตุผลเมื่อข้อเท็จจริงหรือความจำเป็นเปลี่ยน แต่ราคาลงอย่างเดียวไม่พิสูจน์ว่าแผนเดิมผิด",
+          "ดูเฉพาะผลล่าสุดก็พอ และไม่ต้องสนใจจุดประสงค์เดิม",
+          "เมื่อเข้าใจเรื่องนี้แล้ว การลงทุนจะมีกำไรแน่นอน"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง การขายด้วยความตื่นตระหนกคือการรีบขายเพราะกลัวระหว่างราคาลด การขายอาจสมเหตุผลเมื่อข้อเท็จจริงหรือความจำเป็นเปลี่ยน แต่ราคาลงอย่างเดียวไม่พิสูจน์ว่าแผนเดิมผิด",
+          "ยังไม่ถูก เพราะผลล่าสุดไม่สามารถแทนเป้าหมาย หลักฐาน และบริบทตอนตัดสินใจได้",
+          "ยังไม่ถูก เพราะความรู้ช่วยให้กระบวนการดีขึ้น แต่ไม่ขจัดความไม่แน่นอนหรือรับประกันกำไร"
+        ]
+      }
+    },
+    {
+      "id": "panic_selling-decision",
+      "applied": true,
+      "english": {
+        "question": "A beginner is making a decision involving panic selling. What is the strongest next step?",
+        "options": [
+          "Use prewritten review triggers, liquidity reserves, and position limits so decisions can be based on evidence under stress.",
+          "Act immediately because waiting means the opportunity is certainly lost.",
+          "Copy the most profitable-looking person without checking whether their goal and risks differ."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Use prewritten review triggers, liquidity reserves, and position limits so decisions can be based on evidence under stress.",
+          "Urgency is not evidence. A sound process leaves room to check the purpose, risks, and missing information.",
+          "Another person's outcome does not establish that the same choice fits this learner's goal, horizon, or capacity."
+        ]
+      },
+      "thai": {
+        "question": "ผู้เริ่มต้นกำลังตัดสินใจเกี่ยวกับการขายด้วยความตื่นตระหนก ขั้นตอนใดเหมาะสมที่สุด?",
+        "options": [
+          "ใช้เงื่อนไขทบทวนที่เขียนล่วงหน้า เงินสำรอง และขีดจำกัดสถานะเพื่อให้ตัดสินใจจากหลักฐานยามกดดัน",
+          "ลงมือทันที เพราะการรอหมายถึงพลาดโอกาสแน่นอน",
+          "ทำตามคนที่ดูมีกำไรมากที่สุดโดยไม่ตรวจว่าเป้าหมายและความเสี่ยงต่างกันหรือไม่"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง ใช้เงื่อนไขทบทวนที่เขียนล่วงหน้า เงินสำรอง และขีดจำกัดสถานะเพื่อให้ตัดสินใจจากหลักฐานยามกดดัน",
+          "ความเร่งไม่ใช่หลักฐาน กระบวนการที่ดีต้องเหลือเวลาให้ตรวจเป้าหมาย ความเสี่ยง และข้อมูลที่ขาด",
+          "ผลของคนอื่นไม่ได้พิสูจน์ว่าทางเลือกเดียวกันเหมาะกับเป้าหมาย กรอบเวลา หรือความสามารถรับความเสี่ยงของผู้เรียน"
+        ]
+      }
+    },
+    {
+      "id": "panic_selling-term",
+      "applied": false,
+      "english": {
+        "question": "In this lesson, what does “Panic selling” mean?",
+        "options": [
+          "Fear-led selling without a structured reassessment.",
+          "A promise that the investment cannot lose money.",
+          "A label for whichever asset rose most recently."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Panic selling means: Fear-led selling without a structured reassessment.",
+          "No key term in this curriculum promises safety or a guaranteed return.",
+          "A recent price move does not define this term or establish future value."
+        ]
+      },
+      "thai": {
+        "question": "ในบทนี้ “การขายด้วยความตื่นตระหนก” หมายถึงอะไร?",
+        "options": [
+          "การขายที่ขับเคลื่อนด้วยความกลัวโดยไม่ประเมินใหม่อย่างมีโครงสร้าง",
+          "คำสัญญาว่าการลงทุนจะไม่ขาดทุน",
+          "ชื่อเรียกสินทรัพย์ใดก็ตามที่เพิ่งขึ้นมากที่สุด"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง การขายด้วยความตื่นตระหนก หมายถึง: การขายที่ขับเคลื่อนด้วยความกลัวโดยไม่ประเมินใหม่อย่างมีโครงสร้าง",
+          "คำศัพท์สำคัญในหลักสูตรนี้ไม่มีคำใดรับประกันความปลอดภัยหรือผลตอบแทน",
+          "การเปลี่ยนราคาล่าสุดไม่ได้กำหนดความหมายของคำนี้หรือพิสูจน์มูลค่าอนาคต"
+        ]
+      }
+    },
+    {
+      "id": "panic_selling-scenario",
+      "applied": true,
+      "english": {
+        "question": "A fictional market event creates uncertainty around panic selling. Which response best protects the quality of the decision?",
+        "options": [
+          "Pause and apply this check: Use prewritten review triggers, liquidity reserves, and position limits so decisions can be based on evidence under stress.",
+          "Increase the position until a previous loss has been recovered.",
+          "Treat a lucky gain as proof that no further review is needed."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. The scenario should be handled through a repeatable check: Use prewritten review triggers, liquidity reserves, and position limits so decisions can be based on evidence under stress.",
+          "Increasing exposure to recover a loss changes risk without improving the evidence.",
+          "A lucky result does not prove that the process was sound or that the risk disappeared."
+        ]
+      },
+      "thai": {
+        "question": "เหตุการณ์ตลาดสมมติสร้างความไม่แน่นอนเกี่ยวกับการขายด้วยความตื่นตระหนก การตอบสนองใดรักษาคุณภาพการตัดสินใจได้ดีที่สุด?",
+        "options": [
+          "หยุดและใช้จุดตรวจนี้: ใช้เงื่อนไขทบทวนที่เขียนล่วงหน้า เงินสำรอง และขีดจำกัดสถานะเพื่อให้ตัดสินใจจากหลักฐานยามกดดัน",
+          "เพิ่มขนาดสถานะจนกว่าจะเอาขาดทุนครั้งก่อนคืนมาได้",
+          "ถือว่ากำไรจากโชคพิสูจน์แล้วว่าไม่ต้องทบทวนอีก"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง ควรรับมือสถานการณ์ด้วยจุดตรวจที่ทำซ้ำได้: ใช้เงื่อนไขทบทวนที่เขียนล่วงหน้า เงินสำรอง และขีดจำกัดสถานะเพื่อให้ตัดสินใจจากหลักฐานยามกดดัน",
+          "การเพิ่มความเสี่ยงเพื่อเอาขาดทุนคืนเปลี่ยนระดับความเสี่ยงโดยไม่ได้ทำให้หลักฐานดีขึ้น",
+          "ผลกำไรจากโชคไม่ได้พิสูจน์ว่ากระบวนการดีหรือความเสี่ยงหายไป"
+        ]
+      }
+    }
+  ]
+}

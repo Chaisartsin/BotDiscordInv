@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "slug": "etfs",
+  "group": "building_blocks",
+  "tier": "supporting",
+  "module_version": "1.0.0",
+  "title": {
+    "english": "ETFs",
+    "thai": "กองทุน ETF"
+  },
+  "objective": {
+    "english": "Explain etfs and use it in a beginner investment decision.",
+    "thai": "อธิบายเรื่องกองทุน ETFและนำไปใช้กับการตัดสินใจลงทุนระดับเริ่มต้น"
+  },
+  "body": {
+    "english": "An ETF is a pooled fund whose units trade on an exchange during the day. The market price can differ from net asset value, and trading spreads join the fund's ongoing fees as costs.\n\nPractice lens: Check holdings, index method, liquidity, spread, currency, and total cost—not merely the ETF label.",
+    "thai": "ETF คือกองทุนรวมที่หน่วยซื้อขายในตลาดระหว่างวัน ราคาตลาดอาจต่างจากมูลค่าทรัพย์สินสุทธิ และส่วนต่างราคาเสนอซื้อขายเป็นต้นทุนนอกเหนือจากค่าธรรมเนียมกองทุน\n\nแนวทางฝึกใช้: ตรวจสินทรัพย์ วิธีดัชนี สภาพคล่อง ส่วนต่างราคา สกุลเงิน และต้นทุนรวม ไม่ดูแค่คำว่า ETF"
+  },
+  "why_it_matters": {
+    "english": "Check holdings, index method, liquidity, spread, currency, and total cost—not merely the ETF label.",
+    "thai": "ตรวจสินทรัพย์ วิธีดัชนี สภาพคล่อง ส่วนต่างราคา สกุลเงิน และต้นทุนรวม ไม่ดูแค่คำว่า ETF"
+  },
+  "terms": {
+    "english": {
+      "Bid-ask spread": "The difference between the highest bid and lowest asking price.",
+      "Decision check": "Check holdings, index method, liquidity, spread, currency, and total cost—not merely the ETF label."
+    },
+    "thai": {
+      "ส่วนต่างราคาเสนอซื้อขาย (Bid-ask spread)": "ความต่างระหว่างราคาเสนอซื้อสูงสุดกับราคาเสนอขายต่ำสุด",
+      "จุดตรวจการตัดสินใจ (Decision check)": "ตรวจสินทรัพย์ วิธีดัชนี สภาพคล่อง ส่วนต่างราคา สกุลเงิน และต้นทุนรวม ไม่ดูแค่คำว่า ETF"
+    }
+  },
+  "legacy_quiz": {
+    "question": {
+      "english": "Which statement best applies the lesson on etfs?",
+      "thai": "ข้อใดนำแนวคิดเรื่องกองทุน ETFไปใช้ได้เหมาะสมที่สุด?"
+    },
+    "options": {
+      "english": [
+        "Use only the most recent result and ignore the original purpose.",
+        "Assume this concept removes uncertainty and guarantees a profit.",
+        "Check holdings, index method, liquidity, spread, currency, and total cost—not merely the ETF label."
+      ],
+      "thai": [
+        "ใช้เฉพาะผลลัพธ์ล่าสุดและไม่สนใจจุดประสงค์เดิม",
+        "ถือว่าแนวคิดนี้ขจัดความไม่แน่นอนและรับประกันกำไร",
+        "ตรวจสินทรัพย์ วิธีดัชนี สภาพคล่อง ส่วนต่างราคา สกุลเงิน และต้นทุนรวม ไม่ดูแค่คำว่า ETF"
+      ]
+    },
+    "explanation": {
+      "english": "Correct — Check holdings, index method, liquidity, spread, currency, and total cost—not merely the ETF label.",
+      "thai": "ถูกต้อง — ตรวจสินทรัพย์ วิธีดัชนี สภาพคล่อง ส่วนต่างราคา สกุลเงิน และต้นทุนรวม ไม่ดูแค่คำว่า ETF"
+    },
+    "correct": 2
+  },
+  "question_bank": [
+    {
+      "id": "etfs-concept",
+      "applied": false,
+      "english": {
+        "question": "Which statement accurately summarizes etfs?",
+        "options": [
+          "An ETF is a pooled fund whose units trade on an exchange during the day. The market price can differ from net asset value, and trading spreads join the fund's ongoing fees as costs.",
+          "Only the latest outcome matters; the original purpose can be ignored.",
+          "Understanding this topic guarantees that an investment will be profitable."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. An ETF is a pooled fund whose units trade on an exchange during the day. The market price can differ from net asset value, and trading spreads join the fund's ongoing fees as costs.",
+          "This is incorrect because a recent outcome cannot replace the goal, evidence, and original decision context.",
+          "This is incorrect because education improves a process but never removes uncertainty or guarantees profit."
+        ]
+      },
+      "thai": {
+        "question": "ข้อใดสรุปเรื่องกองทุน ETFได้ถูกต้อง?",
+        "options": [
+          "ETF คือกองทุนรวมที่หน่วยซื้อขายในตลาดระหว่างวัน ราคาตลาดอาจต่างจากมูลค่าทรัพย์สินสุทธิ และส่วนต่างราคาเสนอซื้อขายเป็นต้นทุนนอกเหนือจากค่าธรรมเนียมกองทุน",
+          "ดูเฉพาะผลล่าสุดก็พอ และไม่ต้องสนใจจุดประสงค์เดิม",
+          "เมื่อเข้าใจเรื่องนี้แล้ว การลงทุนจะมีกำไรแน่นอน"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง ETF คือกองทุนรวมที่หน่วยซื้อขายในตลาดระหว่างวัน ราคาตลาดอาจต่างจากมูลค่าทรัพย์สินสุทธิ และส่วนต่างราคาเสนอซื้อขายเป็นต้นทุนนอกเหนือจากค่าธรรมเนียมกองทุน",
+          "ยังไม่ถูก เพราะผลล่าสุดไม่สามารถแทนเป้าหมาย หลักฐาน และบริบทตอนตัดสินใจได้",
+          "ยังไม่ถูก เพราะความรู้ช่วยให้กระบวนการดีขึ้น แต่ไม่ขจัดความไม่แน่นอนหรือรับประกันกำไร"
+        ]
+      }
+    },
+    {
+      "id": "etfs-decision",
+      "applied": true,
+      "english": {
+        "question": "A beginner is making a decision involving etfs. What is the strongest next step?",
+        "options": [
+          "Check holdings, index method, liquidity, spread, currency, and total cost—not merely the ETF label.",
+          "Act immediately because waiting means the opportunity is certainly lost.",
+          "Copy the most profitable-looking person without checking whether their goal and risks differ."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Check holdings, index method, liquidity, spread, currency, and total cost—not merely the ETF label.",
+          "Urgency is not evidence. A sound process leaves room to check the purpose, risks, and missing information.",
+          "Another person's outcome does not establish that the same choice fits this learner's goal, horizon, or capacity."
+        ]
+      },
+      "thai": {
+        "question": "ผู้เริ่มต้นกำลังตัดสินใจเกี่ยวกับกองทุน ETF ขั้นตอนใดเหมาะสมที่สุด?",
+        "options": [
+          "ตรวจสินทรัพย์ วิธีดัชนี สภาพคล่อง ส่วนต่างราคา สกุลเงิน และต้นทุนรวม ไม่ดูแค่คำว่า ETF",
+          "ลงมือทันที เพราะการรอหมายถึงพลาดโอกาสแน่นอน",
+          "ทำตามคนที่ดูมีกำไรมากที่สุดโดยไม่ตรวจว่าเป้าหมายและความเสี่ยงต่างกันหรือไม่"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง ตรวจสินทรัพย์ วิธีดัชนี สภาพคล่อง ส่วนต่างราคา สกุลเงิน และต้นทุนรวม ไม่ดูแค่คำว่า ETF",
+          "ความเร่งไม่ใช่หลักฐาน กระบวนการที่ดีต้องเหลือเวลาให้ตรวจเป้าหมาย ความเสี่ยง และข้อมูลที่ขาด",
+          "ผลของคนอื่นไม่ได้พิสูจน์ว่าทางเลือกเดียวกันเหมาะกับเป้าหมาย กรอบเวลา หรือความสามารถรับความเสี่ยงของผู้เรียน"
+        ]
+      }
+    },
+    {
+      "id": "etfs-term",
+      "applied": false,
+      "english": {
+        "question": "In this lesson, what does “Bid-ask spread” mean?",
+        "options": [
+          "The difference between the highest bid and lowest asking price.",
+          "A promise that the investment cannot lose money.",
+          "A label for whichever asset rose most recently."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Bid-ask spread means: The difference between the highest bid and lowest asking price.",
+          "No key term in this curriculum promises safety or a guaranteed return.",
+          "A recent price move does not define this term or establish future value."
+        ]
+      },
+      "thai": {
+        "question": "ในบทนี้ “ส่วนต่างราคาเสนอซื้อขาย” หมายถึงอะไร?",
+        "options": [
+          "ความต่างระหว่างราคาเสนอซื้อสูงสุดกับราคาเสนอขายต่ำสุด",
+          "คำสัญญาว่าการลงทุนจะไม่ขาดทุน",
+          "ชื่อเรียกสินทรัพย์ใดก็ตามที่เพิ่งขึ้นมากที่สุด"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง ส่วนต่างราคาเสนอซื้อขาย หมายถึง: ความต่างระหว่างราคาเสนอซื้อสูงสุดกับราคาเสนอขายต่ำสุด",
+          "คำศัพท์สำคัญในหลักสูตรนี้ไม่มีคำใดรับประกันความปลอดภัยหรือผลตอบแทน",
+          "การเปลี่ยนราคาล่าสุดไม่ได้กำหนดความหมายของคำนี้หรือพิสูจน์มูลค่าอนาคต"
+        ]
+      }
+    },
+    {
+      "id": "etfs-scenario",
+      "applied": true,
+      "english": {
+        "question": "A fictional market event creates uncertainty around etfs. Which response best protects the quality of the decision?",
+        "options": [
+          "Pause and apply this check: Check holdings, index method, liquidity, spread, currency, and total cost—not merely the ETF label.",
+          "Increase the position until a previous loss has been recovered.",
+          "Treat a lucky gain as proof that no further review is needed."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. The scenario should be handled through a repeatable check: Check holdings, index method, liquidity, spread, currency, and total cost—not merely the ETF label.",
+          "Increasing exposure to recover a loss changes risk without improving the evidence.",
+          "A lucky result does not prove that the process was sound or that the risk disappeared."
+        ]
+      },
+      "thai": {
+        "question": "เหตุการณ์ตลาดสมมติสร้างความไม่แน่นอนเกี่ยวกับกองทุน ETF การตอบสนองใดรักษาคุณภาพการตัดสินใจได้ดีที่สุด?",
+        "options": [
+          "หยุดและใช้จุดตรวจนี้: ตรวจสินทรัพย์ วิธีดัชนี สภาพคล่อง ส่วนต่างราคา สกุลเงิน และต้นทุนรวม ไม่ดูแค่คำว่า ETF",
+          "เพิ่มขนาดสถานะจนกว่าจะเอาขาดทุนครั้งก่อนคืนมาได้",
+          "ถือว่ากำไรจากโชคพิสูจน์แล้วว่าไม่ต้องทบทวนอีก"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง ควรรับมือสถานการณ์ด้วยจุดตรวจที่ทำซ้ำได้: ตรวจสินทรัพย์ วิธีดัชนี สภาพคล่อง ส่วนต่างราคา สกุลเงิน และต้นทุนรวม ไม่ดูแค่คำว่า ETF",
+          "การเพิ่มความเสี่ยงเพื่อเอาขาดทุนคืนเปลี่ยนระดับความเสี่ยงโดยไม่ได้ทำให้หลักฐานดีขึ้น",
+          "ผลกำไรจากโชคไม่ได้พิสูจน์ว่ากระบวนการดีหรือความเสี่ยงหายไป"
+        ]
+      }
+    }
+  ]
+}

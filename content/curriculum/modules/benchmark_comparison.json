@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "slug": "benchmark_comparison",
+  "group": "portfolio_skills",
+  "tier": "supporting",
+  "module_version": "1.0.0",
+  "title": {
+    "english": "Benchmark comparison",
+    "thai": "การเปรียบเทียบดัชนีอ้างอิง"
+  },
+  "objective": {
+    "english": "Explain benchmark comparison and use it in a beginner investment decision.",
+    "thai": "อธิบายเรื่องการเปรียบเทียบดัชนีอ้างอิงและนำไปใช้กับการตัดสินใจลงทุนระดับเริ่มต้น"
+  },
+  "body": {
+    "english": "A benchmark is a transparent comparison representing a relevant opportunity set or strategy. An unsuitable benchmark can make performance appear better or worse without revealing skill.\n\nPractice lens: Match currency, asset mix, risk, cash flows, period, and reinvested income before drawing conclusions.",
+    "thai": "ดัชนีอ้างอิงคือเกณฑ์เปรียบเทียบที่โปร่งใสและแทนโอกาสหรือกลยุทธ์ที่เกี่ยวข้อง เกณฑ์ที่ไม่เหมาะอาจทำให้ผลงานดูดีหรือแย่โดยไม่ได้บอกทักษะ\n\nแนวทางฝึกใช้: จับคู่สกุลเงิน ส่วนผสมสินทรัพย์ ความเสี่ยง กระแสเงิน ช่วงเวลา และรายได้ที่นำกลับลงทุนก่อนสรุป"
+  },
+  "why_it_matters": {
+    "english": "Match currency, asset mix, risk, cash flows, period, and reinvested income before drawing conclusions.",
+    "thai": "จับคู่สกุลเงิน ส่วนผสมสินทรัพย์ ความเสี่ยง กระแสเงิน ช่วงเวลา และรายได้ที่นำกลับลงทุนก่อนสรุป"
+  },
+  "terms": {
+    "english": {
+      "Benchmark": "A standard used to compare a portfolio's results and risk.",
+      "Decision check": "Match currency, asset mix, risk, cash flows, period, and reinvested income before drawing conclusions."
+    },
+    "thai": {
+      "ดัชนีอ้างอิง (Benchmark)": "มาตรฐานที่ใช้เปรียบเทียบผลและความเสี่ยงของพอร์ต",
+      "จุดตรวจการตัดสินใจ (Decision check)": "จับคู่สกุลเงิน ส่วนผสมสินทรัพย์ ความเสี่ยง กระแสเงิน ช่วงเวลา และรายได้ที่นำกลับลงทุนก่อนสรุป"
+    }
+  },
+  "legacy_quiz": {
+    "question": {
+      "english": "Which statement best applies the lesson on benchmark comparison?",
+      "thai": "ข้อใดนำแนวคิดเรื่องการเปรียบเทียบดัชนีอ้างอิงไปใช้ได้เหมาะสมที่สุด?"
+    },
+    "options": {
+      "english": [
+        "Use only the most recent result and ignore the original purpose.",
+        "Assume this concept removes uncertainty and guarantees a profit.",
+        "Match currency, asset mix, risk, cash flows, period, and reinvested income before drawing conclusions."
+      ],
+      "thai": [
+        "ใช้เฉพาะผลลัพธ์ล่าสุดและไม่สนใจจุดประสงค์เดิม",
+        "ถือว่าแนวคิดนี้ขจัดความไม่แน่นอนและรับประกันกำไร",
+        "จับคู่สกุลเงิน ส่วนผสมสินทรัพย์ ความเสี่ยง กระแสเงิน ช่วงเวลา และรายได้ที่นำกลับลงทุนก่อนสรุป"
+      ]
+    },
+    "explanation": {
+      "english": "Correct — Match currency, asset mix, risk, cash flows, period, and reinvested income before drawing conclusions.",
+      "thai": "ถูกต้อง — จับคู่สกุลเงิน ส่วนผสมสินทรัพย์ ความเสี่ยง กระแสเงิน ช่วงเวลา และรายได้ที่นำกลับลงทุนก่อนสรุป"
+    },
+    "correct": 2
+  },
+  "question_bank": [
+    {
+      "id": "benchmark_comparison-concept",
+      "applied": false,
+      "english": {
+        "question": "Which statement accurately summarizes benchmark comparison?",
+        "options": [
+          "A benchmark is a transparent comparison representing a relevant opportunity set or strategy. An unsuitable benchmark can make performance appear better or worse without revealing skill.",
+          "Only the latest outcome matters; the original purpose can be ignored.",
+          "Understanding this topic guarantees that an investment will be profitable."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. A benchmark is a transparent comparison representing a relevant opportunity set or strategy. An unsuitable benchmark can make performance appear better or worse without revealing skill.",
+          "This is incorrect because a recent outcome cannot replace the goal, evidence, and original decision context.",
+          "This is incorrect because education improves a process but never removes uncertainty or guarantees profit."
+        ]
+      },
+      "thai": {
+        "question": "ข้อใดสรุปเรื่องการเปรียบเทียบดัชนีอ้างอิงได้ถูกต้อง?",
+        "options": [
+          "ดัชนีอ้างอิงคือเกณฑ์เปรียบเทียบที่โปร่งใสและแทนโอกาสหรือกลยุทธ์ที่เกี่ยวข้อง เกณฑ์ที่ไม่เหมาะอาจทำให้ผลงานดูดีหรือแย่โดยไม่ได้บอกทักษะ",
+          "ดูเฉพาะผลล่าสุดก็พอ และไม่ต้องสนใจจุดประสงค์เดิม",
+          "เมื่อเข้าใจเรื่องนี้แล้ว การลงทุนจะมีกำไรแน่นอน"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง ดัชนีอ้างอิงคือเกณฑ์เปรียบเทียบที่โปร่งใสและแทนโอกาสหรือกลยุทธ์ที่เกี่ยวข้อง เกณฑ์ที่ไม่เหมาะอาจทำให้ผลงานดูดีหรือแย่โดยไม่ได้บอกทักษะ",
+          "ยังไม่ถูก เพราะผลล่าสุดไม่สามารถแทนเป้าหมาย หลักฐาน และบริบทตอนตัดสินใจได้",
+          "ยังไม่ถูก เพราะความรู้ช่วยให้กระบวนการดีขึ้น แต่ไม่ขจัดความไม่แน่นอนหรือรับประกันกำไร"
+        ]
+      }
+    },
+    {
+      "id": "benchmark_comparison-decision",
+      "applied": true,
+      "english": {
+        "question": "A beginner is making a decision involving benchmark comparison. What is the strongest next step?",
+        "options": [
+          "Match currency, asset mix, risk, cash flows, period, and reinvested income before drawing conclusions.",
+          "Act immediately because waiting means the opportunity is certainly lost.",
+          "Copy the most profitable-looking person without checking whether their goal and risks differ."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Match currency, asset mix, risk, cash flows, period, and reinvested income before drawing conclusions.",
+          "Urgency is not evidence. A sound process leaves room to check the purpose, risks, and missing information.",
+          "Another person's outcome does not establish that the same choice fits this learner's goal, horizon, or capacity."
+        ]
+      },
+      "thai": {
+        "question": "ผู้เริ่มต้นกำลังตัดสินใจเกี่ยวกับการเปรียบเทียบดัชนีอ้างอิง ขั้นตอนใดเหมาะสมที่สุด?",
+        "options": [
+          "จับคู่สกุลเงิน ส่วนผสมสินทรัพย์ ความเสี่ยง กระแสเงิน ช่วงเวลา และรายได้ที่นำกลับลงทุนก่อนสรุป",
+          "ลงมือทันที เพราะการรอหมายถึงพลาดโอกาสแน่นอน",
+          "ทำตามคนที่ดูมีกำไรมากที่สุดโดยไม่ตรวจว่าเป้าหมายและความเสี่ยงต่างกันหรือไม่"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง จับคู่สกุลเงิน ส่วนผสมสินทรัพย์ ความเสี่ยง กระแสเงิน ช่วงเวลา และรายได้ที่นำกลับลงทุนก่อนสรุป",
+          "ความเร่งไม่ใช่หลักฐาน กระบวนการที่ดีต้องเหลือเวลาให้ตรวจเป้าหมาย ความเสี่ยง และข้อมูลที่ขาด",
+          "ผลของคนอื่นไม่ได้พิสูจน์ว่าทางเลือกเดียวกันเหมาะกับเป้าหมาย กรอบเวลา หรือความสามารถรับความเสี่ยงของผู้เรียน"
+        ]
+      }
+    },
+    {
+      "id": "benchmark_comparison-term",
+      "applied": false,
+      "english": {
+        "question": "In this lesson, what does “Benchmark” mean?",
+        "options": [
+          "A standard used to compare a portfolio's results and risk.",
+          "A promise that the investment cannot lose money.",
+          "A label for whichever asset rose most recently."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Benchmark means: A standard used to compare a portfolio's results and risk.",
+          "No key term in this curriculum promises safety or a guaranteed return.",
+          "A recent price move does not define this term or establish future value."
+        ]
+      },
+      "thai": {
+        "question": "ในบทนี้ “ดัชนีอ้างอิง” หมายถึงอะไร?",
+        "options": [
+          "มาตรฐานที่ใช้เปรียบเทียบผลและความเสี่ยงของพอร์ต",
+          "คำสัญญาว่าการลงทุนจะไม่ขาดทุน",
+          "ชื่อเรียกสินทรัพย์ใดก็ตามที่เพิ่งขึ้นมากที่สุด"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง ดัชนีอ้างอิง หมายถึง: มาตรฐานที่ใช้เปรียบเทียบผลและความเสี่ยงของพอร์ต",
+          "คำศัพท์สำคัญในหลักสูตรนี้ไม่มีคำใดรับประกันความปลอดภัยหรือผลตอบแทน",
+          "การเปลี่ยนราคาล่าสุดไม่ได้กำหนดความหมายของคำนี้หรือพิสูจน์มูลค่าอนาคต"
+        ]
+      }
+    },
+    {
+      "id": "benchmark_comparison-scenario",
+      "applied": true,
+      "english": {
+        "question": "A fictional market event creates uncertainty around benchmark comparison. Which response best protects the quality of the decision?",
+        "options": [
+          "Pause and apply this check: Match currency, asset mix, risk, cash flows, period, and reinvested income before drawing conclusions.",
+          "Increase the position until a previous loss has been recovered.",
+          "Treat a lucky gain as proof that no further review is needed."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. The scenario should be handled through a repeatable check: Match currency, asset mix, risk, cash flows, period, and reinvested income before drawing conclusions.",
+          "Increasing exposure to recover a loss changes risk without improving the evidence.",
+          "A lucky result does not prove that the process was sound or that the risk disappeared."
+        ]
+      },
+      "thai": {
+        "question": "เหตุการณ์ตลาดสมมติสร้างความไม่แน่นอนเกี่ยวกับการเปรียบเทียบดัชนีอ้างอิง การตอบสนองใดรักษาคุณภาพการตัดสินใจได้ดีที่สุด?",
+        "options": [
+          "หยุดและใช้จุดตรวจนี้: จับคู่สกุลเงิน ส่วนผสมสินทรัพย์ ความเสี่ยง กระแสเงิน ช่วงเวลา และรายได้ที่นำกลับลงทุนก่อนสรุป",
+          "เพิ่มขนาดสถานะจนกว่าจะเอาขาดทุนครั้งก่อนคืนมาได้",
+          "ถือว่ากำไรจากโชคพิสูจน์แล้วว่าไม่ต้องทบทวนอีก"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง ควรรับมือสถานการณ์ด้วยจุดตรวจที่ทำซ้ำได้: จับคู่สกุลเงิน ส่วนผสมสินทรัพย์ ความเสี่ยง กระแสเงิน ช่วงเวลา และรายได้ที่นำกลับลงทุนก่อนสรุป",
+          "การเพิ่มความเสี่ยงเพื่อเอาขาดทุนคืนเปลี่ยนระดับความเสี่ยงโดยไม่ได้ทำให้หลักฐานดีขึ้น",
+          "ผลกำไรจากโชคไม่ได้พิสูจน์ว่ากระบวนการดีหรือความเสี่ยงหายไป"
+        ]
+      }
+    }
+  ]
+}

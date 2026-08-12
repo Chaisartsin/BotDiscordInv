@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "slug": "liquidity_risk",
+  "group": "risk_behavior",
+  "tier": "supporting",
+  "module_version": "1.0.0",
+  "title": {
+    "english": "Liquidity risk",
+    "thai": "ความเสี่ยงสภาพคล่อง"
+  },
+  "objective": {
+    "english": "Explain liquidity risk and use it in a beginner investment decision.",
+    "thai": "อธิบายเรื่องความเสี่ยงสภาพคล่องและนำไปใช้กับการตัดสินใจลงทุนระดับเริ่มต้น"
+  },
+  "body": {
+    "english": "Liquidity risk is the possibility that an asset cannot be sold quickly near a fair price. It can worsen during stress as buyers disappear, spreads widen, or withdrawals face restrictions.\n\nPractice lens: Do not fund a fixed near-term obligation with an asset whose exit depends on calm markets or another buyer.",
+    "thai": "ความเสี่ยงสภาพคล่องคือโอกาสที่ขายสินทรัพย์เร็วใกล้ราคายุติธรรมไม่ได้ ซึ่งรุนแรงขึ้นยามวิกฤตเมื่อผู้ซื้อหาย ส่วนต่างราคากว้าง หรือมีข้อจำกัดถอน\n\nแนวทางฝึกใช้: ไม่ใช้สินทรัพย์ที่ต้องพึ่งตลาดสงบหรือผู้ซื้อรายอื่นรองรับรายจ่ายใกล้ตัวที่กำหนดแน่นอน"
+  },
+  "why_it_matters": {
+    "english": "Do not fund a fixed near-term obligation with an asset whose exit depends on calm markets or another buyer.",
+    "thai": "ไม่ใช้สินทรัพย์ที่ต้องพึ่งตลาดสงบหรือผู้ซื้อรายอื่นรองรับรายจ่ายใกล้ตัวที่กำหนดแน่นอน"
+  },
+  "terms": {
+    "english": {
+      "Market depth": "Available buying and selling interest across different prices.",
+      "Decision check": "Do not fund a fixed near-term obligation with an asset whose exit depends on calm markets or another buyer."
+    },
+    "thai": {
+      "ความลึกของตลาด (Market depth)": "ปริมาณความต้องการซื้อขายที่มีอยู่ในหลายระดับราคา",
+      "จุดตรวจการตัดสินใจ (Decision check)": "ไม่ใช้สินทรัพย์ที่ต้องพึ่งตลาดสงบหรือผู้ซื้อรายอื่นรองรับรายจ่ายใกล้ตัวที่กำหนดแน่นอน"
+    }
+  },
+  "legacy_quiz": {
+    "question": {
+      "english": "Which statement best applies the lesson on liquidity risk?",
+      "thai": "ข้อใดนำแนวคิดเรื่องความเสี่ยงสภาพคล่องไปใช้ได้เหมาะสมที่สุด?"
+    },
+    "options": {
+      "english": [
+        "Use only the most recent result and ignore the original purpose.",
+        "Assume this concept removes uncertainty and guarantees a profit.",
+        "Do not fund a fixed near-term obligation with an asset whose exit depends on calm markets or another buyer."
+      ],
+      "thai": [
+        "ใช้เฉพาะผลลัพธ์ล่าสุดและไม่สนใจจุดประสงค์เดิม",
+        "ถือว่าแนวคิดนี้ขจัดความไม่แน่นอนและรับประกันกำไร",
+        "ไม่ใช้สินทรัพย์ที่ต้องพึ่งตลาดสงบหรือผู้ซื้อรายอื่นรองรับรายจ่ายใกล้ตัวที่กำหนดแน่นอน"
+      ]
+    },
+    "explanation": {
+      "english": "Correct — Do not fund a fixed near-term obligation with an asset whose exit depends on calm markets or another buyer.",
+      "thai": "ถูกต้อง — ไม่ใช้สินทรัพย์ที่ต้องพึ่งตลาดสงบหรือผู้ซื้อรายอื่นรองรับรายจ่ายใกล้ตัวที่กำหนดแน่นอน"
+    },
+    "correct": 2
+  },
+  "question_bank": [
+    {
+      "id": "liquidity_risk-concept",
+      "applied": false,
+      "english": {
+        "question": "Which statement accurately summarizes liquidity risk?",
+        "options": [
+          "Liquidity risk is the possibility that an asset cannot be sold quickly near a fair price. It can worsen during stress as buyers disappear, spreads widen, or withdrawals face restrictions.",
+          "Only the latest outcome matters; the original purpose can be ignored.",
+          "Understanding this topic guarantees that an investment will be profitable."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Liquidity risk is the possibility that an asset cannot be sold quickly near a fair price. It can worsen during stress as buyers disappear, spreads widen, or withdrawals face restrictions.",
+          "This is incorrect because a recent outcome cannot replace the goal, evidence, and original decision context.",
+          "This is incorrect because education improves a process but never removes uncertainty or guarantees profit."
+        ]
+      },
+      "thai": {
+        "question": "ข้อใดสรุปเรื่องความเสี่ยงสภาพคล่องได้ถูกต้อง?",
+        "options": [
+          "ความเสี่ยงสภาพคล่องคือโอกาสที่ขายสินทรัพย์เร็วใกล้ราคายุติธรรมไม่ได้ ซึ่งรุนแรงขึ้นยามวิกฤตเมื่อผู้ซื้อหาย ส่วนต่างราคากว้าง หรือมีข้อจำกัดถอน",
+          "ดูเฉพาะผลล่าสุดก็พอ และไม่ต้องสนใจจุดประสงค์เดิม",
+          "เมื่อเข้าใจเรื่องนี้แล้ว การลงทุนจะมีกำไรแน่นอน"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง ความเสี่ยงสภาพคล่องคือโอกาสที่ขายสินทรัพย์เร็วใกล้ราคายุติธรรมไม่ได้ ซึ่งรุนแรงขึ้นยามวิกฤตเมื่อผู้ซื้อหาย ส่วนต่างราคากว้าง หรือมีข้อจำกัดถอน",
+          "ยังไม่ถูก เพราะผลล่าสุดไม่สามารถแทนเป้าหมาย หลักฐาน และบริบทตอนตัดสินใจได้",
+          "ยังไม่ถูก เพราะความรู้ช่วยให้กระบวนการดีขึ้น แต่ไม่ขจัดความไม่แน่นอนหรือรับประกันกำไร"
+        ]
+      }
+    },
+    {
+      "id": "liquidity_risk-decision",
+      "applied": true,
+      "english": {
+        "question": "A beginner is making a decision involving liquidity risk. What is the strongest next step?",
+        "options": [
+          "Do not fund a fixed near-term obligation with an asset whose exit depends on calm markets or another buyer.",
+          "Act immediately because waiting means the opportunity is certainly lost.",
+          "Copy the most profitable-looking person without checking whether their goal and risks differ."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Do not fund a fixed near-term obligation with an asset whose exit depends on calm markets or another buyer.",
+          "Urgency is not evidence. A sound process leaves room to check the purpose, risks, and missing information.",
+          "Another person's outcome does not establish that the same choice fits this learner's goal, horizon, or capacity."
+        ]
+      },
+      "thai": {
+        "question": "ผู้เริ่มต้นกำลังตัดสินใจเกี่ยวกับความเสี่ยงสภาพคล่อง ขั้นตอนใดเหมาะสมที่สุด?",
+        "options": [
+          "ไม่ใช้สินทรัพย์ที่ต้องพึ่งตลาดสงบหรือผู้ซื้อรายอื่นรองรับรายจ่ายใกล้ตัวที่กำหนดแน่นอน",
+          "ลงมือทันที เพราะการรอหมายถึงพลาดโอกาสแน่นอน",
+          "ทำตามคนที่ดูมีกำไรมากที่สุดโดยไม่ตรวจว่าเป้าหมายและความเสี่ยงต่างกันหรือไม่"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง ไม่ใช้สินทรัพย์ที่ต้องพึ่งตลาดสงบหรือผู้ซื้อรายอื่นรองรับรายจ่ายใกล้ตัวที่กำหนดแน่นอน",
+          "ความเร่งไม่ใช่หลักฐาน กระบวนการที่ดีต้องเหลือเวลาให้ตรวจเป้าหมาย ความเสี่ยง และข้อมูลที่ขาด",
+          "ผลของคนอื่นไม่ได้พิสูจน์ว่าทางเลือกเดียวกันเหมาะกับเป้าหมาย กรอบเวลา หรือความสามารถรับความเสี่ยงของผู้เรียน"
+        ]
+      }
+    },
+    {
+      "id": "liquidity_risk-term",
+      "applied": false,
+      "english": {
+        "question": "In this lesson, what does “Market depth” mean?",
+        "options": [
+          "Available buying and selling interest across different prices.",
+          "A promise that the investment cannot lose money.",
+          "A label for whichever asset rose most recently."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Market depth means: Available buying and selling interest across different prices.",
+          "No key term in this curriculum promises safety or a guaranteed return.",
+          "A recent price move does not define this term or establish future value."
+        ]
+      },
+      "thai": {
+        "question": "ในบทนี้ “ความลึกของตลาด” หมายถึงอะไร?",
+        "options": [
+          "ปริมาณความต้องการซื้อขายที่มีอยู่ในหลายระดับราคา",
+          "คำสัญญาว่าการลงทุนจะไม่ขาดทุน",
+          "ชื่อเรียกสินทรัพย์ใดก็ตามที่เพิ่งขึ้นมากที่สุด"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง ความลึกของตลาด หมายถึง: ปริมาณความต้องการซื้อขายที่มีอยู่ในหลายระดับราคา",
+          "คำศัพท์สำคัญในหลักสูตรนี้ไม่มีคำใดรับประกันความปลอดภัยหรือผลตอบแทน",
+          "การเปลี่ยนราคาล่าสุดไม่ได้กำหนดความหมายของคำนี้หรือพิสูจน์มูลค่าอนาคต"
+        ]
+      }
+    },
+    {
+      "id": "liquidity_risk-scenario",
+      "applied": true,
+      "english": {
+        "question": "A fictional market event creates uncertainty around liquidity risk. Which response best protects the quality of the decision?",
+        "options": [
+          "Pause and apply this check: Do not fund a fixed near-term obligation with an asset whose exit depends on calm markets or another buyer.",
+          "Increase the position until a previous loss has been recovered.",
+          "Treat a lucky gain as proof that no further review is needed."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. The scenario should be handled through a repeatable check: Do not fund a fixed near-term obligation with an asset whose exit depends on calm markets or another buyer.",
+          "Increasing exposure to recover a loss changes risk without improving the evidence.",
+          "A lucky result does not prove that the process was sound or that the risk disappeared."
+        ]
+      },
+      "thai": {
+        "question": "เหตุการณ์ตลาดสมมติสร้างความไม่แน่นอนเกี่ยวกับความเสี่ยงสภาพคล่อง การตอบสนองใดรักษาคุณภาพการตัดสินใจได้ดีที่สุด?",
+        "options": [
+          "หยุดและใช้จุดตรวจนี้: ไม่ใช้สินทรัพย์ที่ต้องพึ่งตลาดสงบหรือผู้ซื้อรายอื่นรองรับรายจ่ายใกล้ตัวที่กำหนดแน่นอน",
+          "เพิ่มขนาดสถานะจนกว่าจะเอาขาดทุนครั้งก่อนคืนมาได้",
+          "ถือว่ากำไรจากโชคพิสูจน์แล้วว่าไม่ต้องทบทวนอีก"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง ควรรับมือสถานการณ์ด้วยจุดตรวจที่ทำซ้ำได้: ไม่ใช้สินทรัพย์ที่ต้องพึ่งตลาดสงบหรือผู้ซื้อรายอื่นรองรับรายจ่ายใกล้ตัวที่กำหนดแน่นอน",
+          "การเพิ่มความเสี่ยงเพื่อเอาขาดทุนคืนเปลี่ยนระดับความเสี่ยงโดยไม่ได้ทำให้หลักฐานดีขึ้น",
+          "ผลกำไรจากโชคไม่ได้พิสูจน์ว่ากระบวนการดีหรือความเสี่ยงหายไป"
+        ]
+      }
+    }
+  ]
+}

@@ -179,57 +179,16 @@ def reasoning_comparison(
 
     ``correct_action`` is accepted only for backward-compatible call sites and
     is intentionally ignored so the bot never grades a single Buy/Hold answer.
+    Matching the later path is never scored.
     """
+    from .Simulation_Process import reasoning_vs_events_without_hindsight
+
     _ = correct_action
-    language = normalize_language(language)
-    reason = str(learner_reason or "").strip()
-    event_labels = []
-    for event in events or []:
-        if not isinstance(event, dict):
-            continue
-        label = (
-            event.get("label")
-            if language == "thai"
-            else event.get("label_english", event.get("label", ""))
-        )
-        if label:
-            event_labels.append(str(label))
-    later = "; ".join(event_labels[:3]) if event_labels else (
-        "ไม่มีเหตุการณ์เด่นที่บันทึกไว้"
-        if language == "thai"
-        else "no standout recorded events"
-    )
-    display_choice = (
-        "พักเงินสด"
-        if language == "thai" and str(choice).strip().lower() in {"hold", "stay in cash"}
-        else "Stay in Cash"
-        if str(choice).strip().lower() in {"hold", "stay in cash"}
-        else str(choice)
-    )
-    if not reason:
-        if language == "thai":
-            return (
-                f"คุณเลือก **{display_choice}** โดยยังไม่ได้บันทึกเหตุผล\n"
-                f"สิ่งที่เกิดหลังตัดสินใจ: {later}\n"
-                "ครั้งหน้าลองเขียนเหตุผลสั้น ๆ ก่อนเลือก เพื่อเทียบกับเหตุการณ์จริงของรอบ"
-            )
-        return (
-            f"You chose **{display_choice}** without a saved reason.\n"
-            f"What happened afterward: {later}\n"
-            "Next time, write a short reason before choosing so you can compare it with the round's events."
-        )
-    if language == "thai":
-        return (
-            f"**เหตุผลของคุณก่อนผลลัพธ์:** {reason}\n"
-            f"**สิ่งที่เกิดหลังตัดสินใจ:** {later}\n"
-            f"**ตัวเลือกของคุณ:** {display_choice}\n"
-            "เทียบว่าเหตุผลอธิบายเหตุการณ์ได้หรือไม่ ไม่ใช่ดูแค่กำไรหรือขาดทุน และไม่มีคำตอบเดียวที่ถูกเสมอ"
-        )
-    return (
-        f"**Your reason before the outcome:** {reason}\n"
-        f"**What happened afterward:** {later}\n"
-        f"**Your choice:** {display_choice}\n"
-        "Compare whether the reason explained the events—not only whether P&L was positive. There is no single always-correct action."
+    return reasoning_vs_events_without_hindsight(
+        learner_reason,
+        events,
+        choice,
+        language,
     )
 
 
@@ -274,7 +233,7 @@ def ai_unavailable_fallback(
         return {
             "tone": "mixed",
             "summary": summary,
-            "correct_action": "Hold",
+            "defensible_actions": ("Buy", "Hold"),
         }
     business_line = f"Main business: {business_text}. " if business_text else ""
     summary = (
@@ -288,7 +247,7 @@ def ai_unavailable_fallback(
     return {
         "tone": "mixed",
         "summary": summary,
-        "correct_action": "Hold",
+        "defensible_actions": ("Buy", "Hold"),
     }
 
 

@@ -706,7 +706,7 @@ def command_detail_embed(
         else (
             "ผู้ใช้ทุกคนสามารถเปิดคำสั่งนี้ได้"
             if language == "thai"
-            else "Available to every enrolled student."
+            else "Available to every server member."
         )
     )
     em = Embed(
@@ -781,10 +781,10 @@ def bot_introduction_embed(
         em.add_field(
             name="🚀 Getting started",
             value=(
-                "1. Use `/start` to receive the Invest Student role and begin the tutorial\n"
+                "1. Use `/start` to begin the tutorial — no Student role or admin setup required\n"
                 "2. Use `/settings` to choose English or Thai and adjust accessibility\n"
-                "3. Use `/learn` for lessons or `/simulate` for a five-day scenario\n"
-                "4. Use `/portfolio` to explore the market and manage simulated holdings"
+                "3. Finish the tutorial, then use `/learn`, `/simulate`, or `/portfolio`\n"
+                "4. Your private progress follows you across servers; optional `/server-settings`"
             ),
             inline=False,
         )
@@ -854,12 +854,10 @@ def bot_introduction_embed(
     em.add_field(
         name="🚀 เริ่มต้นอย่างไร",
         value=(
-            "1. ใช้ `/start` เพื่อรับบทบาท Invest Student และเริ่มบทแนะนำ\n"
-            "2. ใช้ `/settings` เพื่อปรับการอ่านและการแสดงผล\n"
-            "3. ใช้ `/learn` เพื่อดูเส้นทางการเรียน\n"
-            "4. เปิด `/learn` แล้วกด **ภารกิจวันนี้** เพื่อดูเป้าหมายฝึก\n"
-            "5. ใช้ `/simulate` เพื่อเปิดสถานการณ์จำลอง 5 วันโดยตรง\n"
-            "6. กำหนดขนาดสถานะ แล้วเลือก Buy พักเงินสด หรือขอข้อมูลเพิ่ม"
+            "1. ใช้ `/start` เพื่อเริ่มบทแนะนำ — ไม่ต้องมีบทบาท Student หรือแอดมินตั้งค่า\n"
+            "2. ใช้ `/settings` เพื่อเลือกภาษาและปรับการอ่าน\n"
+            "3. จบบทแนะนำ แล้วใช้ `/learn`, `/simulate` หรือ `/portfolio`\n"
+            "4. ความก้าวหน้าส่วนตัวติดตามไปทุกเซิร์ฟเวอร์; ตั้งค่าเสริมด้วย `/server-settings`"
         ),
         inline=False,
     )

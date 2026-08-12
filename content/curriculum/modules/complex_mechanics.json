@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "slug": "complex_mechanics",
+  "group": "advanced_readiness",
+  "tier": "supporting",
+  "module_version": "1.0.0",
+  "title": {
+    "english": "Why complex mechanics need more knowledge",
+    "thai": "เหตุผลที่กลไกซับซ้อนต้องใช้ความรู้เพิ่ม"
+  },
+  "objective": {
+    "english": "Explain why complex mechanics need more knowledge and use it in a beginner investment decision.",
+    "thai": "อธิบายเรื่องเหตุผลที่กลไกซับซ้อนต้องใช้ความรู้เพิ่มและนำไปใช้กับการตัดสินใจลงทุนระดับเริ่มต้น"
+  },
+  "body": {
+    "english": "Leverage and margin amplify exposure and can force sales; options add expiry and non-linear payoffs; short selling can have open-ended loss and borrowing constraints; crypto can add custody, protocol, venue, and regulatory risks.\n\nPractice lens: Treat each mechanism as a separate curriculum requiring mechanics, failure modes, and operational practice before simulated or real use.",
+    "thai": "เลเวอเรจและมาร์จินขยายความเสี่ยงและอาจบังคับขาย ออปชันมีวันหมดอายุและผลตอบแทนไม่เป็นเส้นตรง ชอร์ตอาจขาดทุนไม่จำกัดและติดข้อจำกัดยืม ส่วนคริปโตเพิ่มความเสี่ยงการเก็บรักษา โปรโตคอล ตลาด และกฎ\n\nแนวทางฝึกใช้: ถือแต่ละกลไกเป็นหลักสูตรแยกที่ต้องเรียนวิธีทำงาน จุดล้มเหลว และการปฏิบัติการก่อนใช้ในแบบจำลองหรือเงินจริง"
+  },
+  "why_it_matters": {
+    "english": "Treat each mechanism as a separate curriculum requiring mechanics, failure modes, and operational practice before simulated or real use.",
+    "thai": "ถือแต่ละกลไกเป็นหลักสูตรแยกที่ต้องเรียนวิธีทำงาน จุดล้มเหลว และการปฏิบัติการก่อนใช้ในแบบจำลองหรือเงินจริง"
+  },
+  "terms": {
+    "english": {
+      "Leverage": "Exposure larger than the capital committed, often created through borrowing or derivatives.",
+      "Decision check": "Treat each mechanism as a separate curriculum requiring mechanics, failure modes, and operational practice before simulated or real use."
+    },
+    "thai": {
+      "เลเวอเรจ (Leverage)": "ความเสี่ยงที่มากกว่าเงินทุนที่ใส่ มักเกิดจากการกู้หรืออนุพันธ์",
+      "จุดตรวจการตัดสินใจ (Decision check)": "ถือแต่ละกลไกเป็นหลักสูตรแยกที่ต้องเรียนวิธีทำงาน จุดล้มเหลว และการปฏิบัติการก่อนใช้ในแบบจำลองหรือเงินจริง"
+    }
+  },
+  "legacy_quiz": {
+    "question": {
+      "english": "Which statement best applies the lesson on why complex mechanics need more knowledge?",
+      "thai": "ข้อใดนำแนวคิดเรื่องเหตุผลที่กลไกซับซ้อนต้องใช้ความรู้เพิ่มไปใช้ได้เหมาะสมที่สุด?"
+    },
+    "options": {
+      "english": [
+        "Treat each mechanism as a separate curriculum requiring mechanics, failure modes, and operational practice before simulated or real use.",
+        "Use only the most recent result and ignore the original purpose.",
+        "Assume this concept removes uncertainty and guarantees a profit."
+      ],
+      "thai": [
+        "ถือแต่ละกลไกเป็นหลักสูตรแยกที่ต้องเรียนวิธีทำงาน จุดล้มเหลว และการปฏิบัติการก่อนใช้ในแบบจำลองหรือเงินจริง",
+        "ใช้เฉพาะผลลัพธ์ล่าสุดและไม่สนใจจุดประสงค์เดิม",
+        "ถือว่าแนวคิดนี้ขจัดความไม่แน่นอนและรับประกันกำไร"
+      ]
+    },
+    "explanation": {
+      "english": "Correct — Treat each mechanism as a separate curriculum requiring mechanics, failure modes, and operational practice before simulated or real use.",
+      "thai": "ถูกต้อง — ถือแต่ละกลไกเป็นหลักสูตรแยกที่ต้องเรียนวิธีทำงาน จุดล้มเหลว และการปฏิบัติการก่อนใช้ในแบบจำลองหรือเงินจริง"
+    },
+    "correct": 0
+  },
+  "question_bank": [
+    {
+      "id": "complex_mechanics-concept",
+      "applied": false,
+      "english": {
+        "question": "Which statement accurately summarizes why complex mechanics need more knowledge?",
+        "options": [
+          "Leverage and margin amplify exposure and can force sales; options add expiry and non-linear payoffs; short selling can have open-ended loss and borrowing constraints; crypto can add custody, protocol, venue, and regulatory risks.",
+          "Only the latest outcome matters; the original purpose can be ignored.",
+          "Understanding this topic guarantees that an investment will be profitable."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Leverage and margin amplify exposure and can force sales; options add expiry and non-linear payoffs; short selling can have open-ended loss and borrowing constraints; crypto can add custody, protocol, venue, and regulatory risks.",
+          "This is incorrect because a recent outcome cannot replace the goal, evidence, and original decision context.",
+          "This is incorrect because education improves a process but never removes uncertainty or guarantees profit."
+        ]
+      },
+      "thai": {
+        "question": "ข้อใดสรุปเรื่องเหตุผลที่กลไกซับซ้อนต้องใช้ความรู้เพิ่มได้ถูกต้อง?",
+        "options": [
+          "เลเวอเรจและมาร์จินขยายความเสี่ยงและอาจบังคับขาย ออปชันมีวันหมดอายุและผลตอบแทนไม่เป็นเส้นตรง ชอร์ตอาจขาดทุนไม่จำกัดและติดข้อจำกัดยืม ส่วนคริปโตเพิ่มความเสี่ยงการเก็บรักษา โปรโตคอล ตลาด และกฎ",
+          "ดูเฉพาะผลล่าสุดก็พอ และไม่ต้องสนใจจุดประสงค์เดิม",
+          "เมื่อเข้าใจเรื่องนี้แล้ว การลงทุนจะมีกำไรแน่นอน"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง เลเวอเรจและมาร์จินขยายความเสี่ยงและอาจบังคับขาย ออปชันมีวันหมดอายุและผลตอบแทนไม่เป็นเส้นตรง ชอร์ตอาจขาดทุนไม่จำกัดและติดข้อจำกัดยืม ส่วนคริปโตเพิ่มความเสี่ยงการเก็บรักษา โปรโตคอล ตลาด และกฎ",
+          "ยังไม่ถูก เพราะผลล่าสุดไม่สามารถแทนเป้าหมาย หลักฐาน และบริบทตอนตัดสินใจได้",
+          "ยังไม่ถูก เพราะความรู้ช่วยให้กระบวนการดีขึ้น แต่ไม่ขจัดความไม่แน่นอนหรือรับประกันกำไร"
+        ]
+      }
+    },
+    {
+      "id": "complex_mechanics-decision",
+      "applied": true,
+      "english": {
+        "question": "A beginner is making a decision involving why complex mechanics need more knowledge. What is the strongest next step?",
+        "options": [
+          "Treat each mechanism as a separate curriculum requiring mechanics, failure modes, and operational practice before simulated or real use.",
+          "Act immediately because waiting means the opportunity is certainly lost.",
+          "Copy the most profitable-looking person without checking whether their goal and risks differ."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Treat each mechanism as a separate curriculum requiring mechanics, failure modes, and operational practice before simulated or real use.",
+          "Urgency is not evidence. A sound process leaves room to check the purpose, risks, and missing information.",
+          "Another person's outcome does not establish that the same choice fits this learner's goal, horizon, or capacity."
+        ]
+      },
+      "thai": {
+        "question": "ผู้เริ่มต้นกำลังตัดสินใจเกี่ยวกับเหตุผลที่กลไกซับซ้อนต้องใช้ความรู้เพิ่ม ขั้นตอนใดเหมาะสมที่สุด?",
+        "options": [
+          "ถือแต่ละกลไกเป็นหลักสูตรแยกที่ต้องเรียนวิธีทำงาน จุดล้มเหลว และการปฏิบัติการก่อนใช้ในแบบจำลองหรือเงินจริง",
+          "ลงมือทันที เพราะการรอหมายถึงพลาดโอกาสแน่นอน",
+          "ทำตามคนที่ดูมีกำไรมากที่สุดโดยไม่ตรวจว่าเป้าหมายและความเสี่ยงต่างกันหรือไม่"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง ถือแต่ละกลไกเป็นหลักสูตรแยกที่ต้องเรียนวิธีทำงาน จุดล้มเหลว และการปฏิบัติการก่อนใช้ในแบบจำลองหรือเงินจริง",
+          "ความเร่งไม่ใช่หลักฐาน กระบวนการที่ดีต้องเหลือเวลาให้ตรวจเป้าหมาย ความเสี่ยง และข้อมูลที่ขาด",
+          "ผลของคนอื่นไม่ได้พิสูจน์ว่าทางเลือกเดียวกันเหมาะกับเป้าหมาย กรอบเวลา หรือความสามารถรับความเสี่ยงของผู้เรียน"
+        ]
+      }
+    },
+    {
+      "id": "complex_mechanics-term",
+      "applied": false,
+      "english": {
+        "question": "In this lesson, what does “Leverage” mean?",
+        "options": [
+          "Exposure larger than the capital committed, often created through borrowing or derivatives.",
+          "A promise that the investment cannot lose money.",
+          "A label for whichever asset rose most recently."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Leverage means: Exposure larger than the capital committed, often created through borrowing or derivatives.",
+          "No key term in this curriculum promises safety or a guaranteed return.",
+          "A recent price move does not define this term or establish future value."
+        ]
+      },
+      "thai": {
+        "question": "ในบทนี้ “เลเวอเรจ” หมายถึงอะไร?",
+        "options": [
+          "ความเสี่ยงที่มากกว่าเงินทุนที่ใส่ มักเกิดจากการกู้หรืออนุพันธ์",
+          "คำสัญญาว่าการลงทุนจะไม่ขาดทุน",
+          "ชื่อเรียกสินทรัพย์ใดก็ตามที่เพิ่งขึ้นมากที่สุด"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง เลเวอเรจ หมายถึง: ความเสี่ยงที่มากกว่าเงินทุนที่ใส่ มักเกิดจากการกู้หรืออนุพันธ์",
+          "คำศัพท์สำคัญในหลักสูตรนี้ไม่มีคำใดรับประกันความปลอดภัยหรือผลตอบแทน",
+          "การเปลี่ยนราคาล่าสุดไม่ได้กำหนดความหมายของคำนี้หรือพิสูจน์มูลค่าอนาคต"
+        ]
+      }
+    },
+    {
+      "id": "complex_mechanics-scenario",
+      "applied": true,
+      "english": {
+        "question": "A fictional market event creates uncertainty around why complex mechanics need more knowledge. Which response best protects the quality of the decision?",
+        "options": [
+          "Pause and apply this check: Treat each mechanism as a separate curriculum requiring mechanics, failure modes, and operational practice before simulated or real use.",
+          "Increase the position until a previous loss has been recovered.",
+          "Treat a lucky gain as proof that no further review is needed."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. The scenario should be handled through a repeatable check: Treat each mechanism as a separate curriculum requiring mechanics, failure modes, and operational practice before simulated or real use.",
+          "Increasing exposure to recover a loss changes risk without improving the evidence.",
+          "A lucky result does not prove that the process was sound or that the risk disappeared."
+        ]
+      },
+      "thai": {
+        "question": "เหตุการณ์ตลาดสมมติสร้างความไม่แน่นอนเกี่ยวกับเหตุผลที่กลไกซับซ้อนต้องใช้ความรู้เพิ่ม การตอบสนองใดรักษาคุณภาพการตัดสินใจได้ดีที่สุด?",
+        "options": [
+          "หยุดและใช้จุดตรวจนี้: ถือแต่ละกลไกเป็นหลักสูตรแยกที่ต้องเรียนวิธีทำงาน จุดล้มเหลว และการปฏิบัติการก่อนใช้ในแบบจำลองหรือเงินจริง",
+          "เพิ่มขนาดสถานะจนกว่าจะเอาขาดทุนครั้งก่อนคืนมาได้",
+          "ถือว่ากำไรจากโชคพิสูจน์แล้วว่าไม่ต้องทบทวนอีก"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง ควรรับมือสถานการณ์ด้วยจุดตรวจที่ทำซ้ำได้: ถือแต่ละกลไกเป็นหลักสูตรแยกที่ต้องเรียนวิธีทำงาน จุดล้มเหลว และการปฏิบัติการก่อนใช้ในแบบจำลองหรือเงินจริง",
+          "การเพิ่มความเสี่ยงเพื่อเอาขาดทุนคืนเปลี่ยนระดับความเสี่ยงโดยไม่ได้ทำให้หลักฐานดีขึ้น",
+          "ผลกำไรจากโชคไม่ได้พิสูจน์ว่ากระบวนการดีหรือความเสี่ยงหายไป"
+        ]
+      }
+    }
+  ]
+}

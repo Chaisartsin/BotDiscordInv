@@ -4,6 +4,23 @@ Use this checklist for every beta or stable release. Complete it on a disposable
 copy of the database first. The bot owner runs the commands and Discord-client
 checks; construction work does not count as release verification.
 
+## 0. Priority 34 public-launch gate
+
+Before treating a build as public-launch ready, complete
+`docs/PUBLIC_LAUNCH_VALIDATION.md` and record outcomes in
+`docs/validation/PRIORITY_34_RESULTS.md`.
+
+```powershell
+py -3.13 tools/run_priority34_preflight.py
+```
+
+- [ ] Automated preflight exit code 0
+- [ ] English beginner core-journey completion ≥ 90%
+- [ ] Thai beginner core-journey completion ≥ 90%
+- [ ] Experienced, Android, iOS, TalkBack/VoiceOver, AI outage, expired controls,
+      concurrency, restore, export/delete, and cross-server drills recorded
+- [ ] Critical privacy / safety / accessibility / data-isolation defects = 0
+
 ## 1. Prepare a recoverable release
 
 - [ ] Stop the running bot cleanly.
@@ -18,6 +35,7 @@ checks; construction work does not count as release verification.
 
 ```powershell
 py -3.13 tools/verify_release_baseline.py
+py -3.13 tools/run_priority34_preflight.py
 py -3.13 tools/run_release_audit.py
 py -3.13 tools/run_source_health_audit.py
 py -3.13 tools/run_accessibility_audit.py

@@ -1,0 +1,246 @@
+{
+  "schema_version": 1,
+  "questions": [
+    {
+      "id": "capstone-goal-liquidity",
+      "applied": true,
+      "english": {
+        "question": "A learner needs tuition money next year but is considering putting it all into one volatile stock. What is the strongest response?",
+        "options": [
+          "Separate the near-term need, protect liquidity, and only invest money whose horizon and risk capacity fit.",
+          "Buy the stock because one year is always enough time to recover.",
+          "Use more money so a small price increase reaches the goal faster."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. The goal, short horizon, liquidity need, and concentration risk should be addressed before return potential.",
+          "A one-year horizon does not guarantee recovery from a volatile decline.",
+          "A larger position increases the possible loss and does not improve the evidence."
+        ]
+      },
+      "thai": {
+        "question": "ผู้เรียนต้องใช้ค่าเล่าเรียนปีหน้าแต่กำลังคิดจะใส่เงินทั้งหมดในหุ้นผันผวนตัวเดียว ควรตอบสนองอย่างไร?",
+        "options": [
+          "แยกเงินที่ต้องใช้ใกล้ตัว รักษาสภาพคล่อง และลงทุนเฉพาะเงินที่กรอบเวลากับความสามารถรับความเสี่ยงเหมาะสม",
+          "ซื้อหุ้นเพราะหนึ่งปีเพียงพอให้ราคาฟื้นเสมอ",
+          "ใช้เงินมากขึ้นเพื่อให้ราคาเพิ่มเล็กน้อยก็ถึงเป้าหมายเร็วขึ้น"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง ต้องจัดการเป้าหมาย กรอบเวลาสั้น สภาพคล่อง และความกระจุกตัวก่อนมองโอกาสผลตอบแทน",
+          "กรอบเวลาหนึ่งปีไม่รับประกันว่าจะฟื้นจากการลดลงที่ผันผวน",
+          "สถานะที่ใหญ่ขึ้นเพิ่มขาดทุนที่อาจเกิดและไม่ได้ทำให้หลักฐานดีขึ้น"
+        ]
+      },
+      "kind": "applied"
+    },
+    {
+      "id": "capstone-fund-overlap",
+      "applied": true,
+      "english": {
+        "question": "A portfolio owns five funds with different names, but each is dominated by the same technology companies. What should the learner conclude?",
+        "options": [
+          "The names differ, but underlying overlap can still create concentration and correlated losses.",
+          "Five product names automatically guarantee diversification.",
+          "Only the cheapest fund can fall during a market panic."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Diversification depends on underlying exposures and shared drivers, not the number of labels.",
+          "Different names can hold the same assets and therefore do not guarantee diversification.",
+          "Related funds can fall together when their shared holdings or market factor declines."
+        ]
+      },
+      "thai": {
+        "question": "พอร์ตถือกองทุนห้าชื่อ แต่ทุกกองมีบริษัทเทคโนโลยีชุดเดียวกันเป็นสัดส่วนหลัก ควรสรุปอย่างไร?",
+        "options": [
+          "ชื่อแตกต่างกันแต่สินทรัพย์ซ้ำยังสร้างความกระจุกตัวและการขาดทุนที่เคลื่อนไหวพร้อมกันได้",
+          "ชื่อผลิตภัณฑ์ห้าชื่อรับประกันการกระจายความเสี่ยงโดยอัตโนมัติ",
+          "เฉพาะกองทุนที่ถูกที่สุดเท่านั้นที่ลดลงได้ตอนตลาดตื่นตระหนก"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง การกระจายขึ้นกับความเสี่ยงภายในและปัจจัยร่วม ไม่ใช่จำนวนชื่อ",
+          "ชื่อที่ต่างกันอาจถือสินทรัพย์เดียวกัน จึงไม่รับประกันการกระจาย",
+          "กองทุนที่เกี่ยวข้องกันอาจลดพร้อมกันเมื่อสินทรัพย์หรือปัจจัยตลาดร่วมลดลง"
+        ]
+      },
+      "kind": "applied"
+    },
+    {
+      "id": "capstone-company-price",
+      "applied": true,
+      "english": {
+        "question": "A high-quality fictional company reports good growth, but its stock price assumes even faster growth for many years. What distinction matters?",
+        "options": [
+          "A good company can still be a poor investment when the price embeds expectations that are too demanding.",
+          "Good revenue growth makes valuation irrelevant.",
+          "A quality company guarantees that every buyer earns a profit."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Business quality, financial risk, valuation, and portfolio fit require separate conclusions.",
+          "Growth is only one input; price and the assumptions required to justify it still matter.",
+          "No company quality level guarantees an investor's return at every purchase price."
+        ]
+      },
+      "thai": {
+        "question": "บริษัทสมมติคุณภาพดีรายงานการเติบโต แต่ราคาหุ้นคาดการเติบโตที่เร็วกว่านั้นอีกหลายปี ความแตกต่างใดสำคัญ?",
+        "options": [
+          "บริษัทดีอาจเป็นการลงทุนที่แย่เมื่อราคารวมความคาดหวังที่สูงเกินไป",
+          "รายได้เติบโตดีทำให้การประเมินมูลค่าไม่สำคัญ",
+          "บริษัทคุณภาพดีรับประกันว่าผู้ซื้อทุกราคาจะได้กำไร"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง ต้องสรุปคุณภาพธุรกิจ ความเสี่ยงการเงิน มูลค่า และความเหมาะกับพอร์ตแยกกัน",
+          "การเติบโตเป็นข้อมูลหนึ่ง ราคาและสมมติฐานที่รองรับราคายังสำคัญ",
+          "คุณภาพบริษัทไม่รับประกันผลตอบแทนของผู้ลงทุนในทุกราคาซื้อ"
+        ]
+      },
+      "kind": "applied"
+    },
+    {
+      "id": "capstone-misinformation",
+      "applied": true,
+      "english": {
+        "question": "An influencer promises a guaranteed 30% return and demands an immediate transfer to a private wallet. What is the sound process?",
+        "options": [
+          "Do not transfer; preserve the claim and independently verify identity, authorization, custody, and evidence through official sources.",
+          "Transfer a small amount because a smaller scam cannot cause harm.",
+          "Trust the claim if many comments show profits."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Guarantees, urgency, private transfers, and unverifiable identity are multiple warning signs.",
+          "A smaller transfer can still be lost and can expose identity, payment, or account information.",
+          "Comments and testimonials can be fabricated and do not independently verify the claim."
+        ]
+      },
+      "thai": {
+        "question": "อินฟลูเอนเซอร์รับประกันผลตอบแทน 30% และเร่งให้โอนไปกระเป๋าส่วนตัวทันที กระบวนการใดเหมาะสม?",
+        "options": [
+          "ไม่โอน เก็บหลักฐาน และตรวจตัวตน การอนุญาต การเก็บทรัพย์สิน และหลักฐานอย่างอิสระผ่านแหล่งทางการ",
+          "โอนจำนวนน้อยเพราะกลโกงขนาดเล็กไม่ก่ออันตราย",
+          "เชื่อคำกล่าวอ้างหากมีความเห็นจำนวนมากแสดงกำไร"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง การรับประกัน ความเร่ง การโอนส่วนตัว และตัวตนที่ตรวจไม่ได้เป็นสัญญาณเตือนหลายข้อ",
+          "เงินน้อยก็สูญได้และอาจเปิดเผยข้อมูลตัวตน การชำระเงิน หรือบัญชี",
+          "ความเห็นและรีวิวสร้างปลอมได้และไม่ใช่การตรวจสอบคำกล่าวอ้างอย่างอิสระ"
+        ]
+      },
+      "kind": "applied"
+    },
+    {
+      "id": "capstone-process-outcome",
+      "applied": true,
+      "kind": "process",
+      "english": {
+        "question": "A concentrated rumor-based trade makes a lucky profit while a diversified evidence-based plan has a temporary loss. What should be evaluated?",
+        "options": [
+          "Evaluate the evidence, sizing, alternatives, and risk process separately from the short-term outcomes.",
+          "The profitable trade was automatically the better decision.",
+          "The temporary loss proves diversification does not work."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Good decisions can have bad outcomes and weak decisions can be lucky; process and outcome are separate evidence.",
+          "Profit alone cannot reveal whether the decision used sound evidence or took reckless hidden risk.",
+          "Diversification reduces dependence on one outcome; it does not prevent every temporary decline."
+        ]
+      },
+      "thai": {
+        "question": "ดีลกระจุกตัวตามข่าวลือได้กำไรจากโชค แต่แผนกระจายที่ใช้หลักฐานขาดทุนชั่วคราว ควรประเมินอะไร?",
+        "options": [
+          "ประเมินหลักฐาน ขนาด ทางเลือก และกระบวนการความเสี่ยงแยกจากผลระยะสั้น",
+          "ดีลที่กำไรเป็นการตัดสินใจที่ดีกว่าโดยอัตโนมัติ",
+          "ขาดทุนชั่วคราวพิสูจน์ว่าการกระจายใช้ไม่ได้"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง การตัดสินใจดีอาจได้ผลลบและการตัดสินใจอ่อนอาจโชคดี กระบวนการกับผลลัพธ์เป็นหลักฐานคนละส่วน",
+          "กำไรอย่างเดียวไม่บอกว่าการตัดสินใจใช้หลักฐานดีหรือรับความเสี่ยงซ่อนแบบประมาท",
+          "การกระจายลดการพึ่งผลเดียว ไม่ได้ป้องกันการลดลงชั่วคราวทุกครั้ง"
+        ]
+      }
+    },
+    {
+      "id": "capstone-transfer-horizon",
+      "kind": "transfer",
+      "applied": true,
+      "english": {
+        "question": "A learner who finished beginner lessons meets an unfamiliar leveraged product marketed for ‘quick tuition money.’ Which transferred process is strongest?",
+        "options": [
+          "Protect near-term obligations first, refuse products you cannot explain under loss, and separate education claims from personal advice.",
+          "Buy immediately because beginner lessons already guarantee readiness for leverage.",
+          "Ignore horizon and liquidity because marketing shows past best-case returns."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Transfer horizon, readiness, and advice-recognition checks to unfamiliar tools.",
+          "Completing beginner lessons does not unlock leverage competence.",
+          "Best-case marketing is not a process."
+        ]
+      },
+      "thai": {
+        "question": "ผู้เรียนจบบทพื้นฐานแล้วเจอผลิตภัณฑ์เลเวอเรจที่ไม่คุ้นเคยถูกขายว่า ‘ได้เงินค่าเรียนเร็ว’ กระบวนการใดที่โอนใช้ได้แข็งแรงที่สุด?",
+        "options": [
+          "ปกป้องภาระใกล้ตัวก่อน ปฏิเสธสิ่งที่อธิบายตอนขาดทุนไม่ได้ และแยกความรู้ทั่วไปจากคำแนะนำเฉพาะบุคคล",
+          "ซื้อทันที เพราะบทพื้นฐานรับประกันความพร้อมสำหรับเลเวอเรจแล้ว",
+          "ไม่สนใจกรอบเวลาและสภาพคล่อง เพราะการตลาดโชว์ผลตอบแทนกรณีดีที่สุด"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง โอนจุดตรวจกรอบเวลา ความพร้อม และการแยกคำแนะนำไปใช้กับเครื่องมือใหม่",
+          "การจบบทพื้นฐานไม่ได้ปลดล็อกความพร้อมเลเวอเรจ",
+          "การตลาดกรณีดีที่สุดไม่ใช่กระบวนการ"
+        ]
+      }
+    },
+    {
+      "id": "capstone-numerical-fee-drag",
+      "kind": "numerical",
+      "applied": true,
+      "english": {
+        "question": "Two fictional funds both return 6% before costs. Fund A costs 0.2% per year; Fund B costs 1.5%. Over many years, what is the sound conclusion?",
+        "options": [
+          "Higher ongoing costs can silently reduce compounding; compare net outcomes and necessity of the fee.",
+          "The higher-fee fund must be better because it costs more.",
+          "Fees never matter if the headline return number matches."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Fee drag compounds against the learner over time.",
+          "Price is not proof of quality.",
+          "Matching gross returns still leave different net results after fees."
+        ]
+      },
+      "thai": {
+        "question": "กองทุนสมมติสองกองให้ผลตอบแทนก่อนค่าใช้จ่าย 6% เท่ากัน กอง A คิด 0.2% ต่อปี กอง B คิด 1.5% ต่อปี ในระยะยาวควรสรุปอย่างไร?",
+        "options": [
+          "ต้นทุนต่อเนื่องที่สูงกว่าอาจลดการทบต้นอย่างเงียบ ๆ ควรเทียบผลสุทธิและความจำเป็นของค่าธรรมเนียม",
+          "กองที่แพงกว่าต้องดีกว่าเพราะต้นทุนสูงกว่า",
+          "ค่าธรรมเนียมไม่สำคัญถ้าตัวเลขผลตอบแทนพาดหัวเท่ากัน"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง ต้นทุนกัดผลทบต้นของผู้เรียนตามเวลา",
+          "ราคาไม่ใช่หลักฐานคุณภาพ",
+          "ผลตอบแทนก่อนหักที่เท่ากันยังให้ผลสุทธิต่างกันหลังค่าธรรมเนียม"
+        ]
+      }
+    }
+  ],
+  "scoring": {
+    "demonstrated_requires": {
+      "min_correct_ratio": 0.75,
+      "min_applied_correct": 2,
+      "min_transfer_or_numerical_correct": 1,
+      "meaningful_reflection_chars": 15
+    },
+    "first_demonstrated_bonus_xp": 100,
+    "process_bonus_xp": 40
+  }
+}

@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import asyncio
 from io import BytesIO
 from pathlib import Path
 from typing import Any
@@ -19,6 +18,7 @@ from ..Views_Modals import (
     OwnedView,
 )
 from ..Localization import normalize_language, tr
+from ..Async_Offload import run_blocking
 from ..Accessibility import (
     CORE_PREFERENCE_KEYS,
     DISPLAY_PREFERENCE_KEYS,
@@ -62,6 +62,10 @@ from ..Command_Center import CATEGORIES, commands_for_category
 from ..ui_common import *  # noqa: F403
 
 # Bindable globals assigned by Main after import.
+from ..learning.recovery import LearnerSupportSelect
+from ..Simulation_Process import format_rubric_summary
+from ..Trade_Journal import process_outcome_message as _process_outcome_message_fallback
+
 store_path = None
 safe_followup = None
 interaction_language = None
@@ -524,7 +528,7 @@ class SimulationChoiceConfirmView(OwnedView):
 
 
 class SimulationReasonModal(ErrorHandledModal):
-    """Capture the learner's pre-decision reasoning for later comparison."""
+    """Capture structured pre-decision reasoning for the six-part process rubric."""
 
     def __init__(self, parent: "InvestView"):
         super().__init__(
@@ -535,22 +539,58 @@ class SimulationReasonModal(ErrorHandledModal):
             )[:45],
         )
         self.parent = parent
+        is_thai = parent.language == "thai"
+        self.evidence_input = discord.ui.TextInput(
+            label=("หลักฐานที่เห็น" if is_thai else "Evidence you see")[:45],
+            style=discord.TextStyle.short,
+            required=True,
+            max_length=120,
+            placeholder=(
+                "เช่น รายได้ +8% แต่คำสั่งซื้อชะลอ"
+                if is_thai
+                else "Example: revenue +8%, but new orders slowed"
+            )[:100],
+            default=(parent.learner_evidence or "")[:120],
+        )
+        self.uncertainty_input = discord.ui.TextInput(
+            label=("ความไม่แน่นอน" if is_thai else "Uncertainty / downside")[:45],
+            style=discord.TextStyle.short,
+            required=True,
+            max_length=120,
+            placeholder=(
+                "เช่น อาจขาดทุนได้หากคู่แข่งลดราคาต่อ"
+                if is_thai
+                else "Example: I could be wrong if competitors keep cutting prices"
+            )[:100],
+            default=(parent.learner_uncertainty or "")[:120],
+        )
+        self.risk_input = discord.ui.TextInput(
+            label=("ขนาดสถานะ/ความเสี่ยง" if is_thai else "Position size / risk")[:45],
+            style=discord.TextStyle.short,
+            required=True,
+            max_length=120,
+            placeholder=(
+                "เช่น ใช้ไม่เกิน 20% ของเงินจำลอง"
+                if is_thai
+                else "Example: keep size under 20% of simulated cash"
+            )[:100],
+            default=(parent.learner_risk_plan or "")[:120],
+        )
         self.reason_input = discord.ui.TextInput(
-            label=(
-                "เหตุผลสั้น ๆ"
-                if parent.language == "thai"
-                else "Short reason"
-            )[:45],
+            label=("สรุปเหตุผล" if is_thai else "Overall reason")[:45],
             style=discord.TextStyle.paragraph,
             required=True,
             max_length=280,
             placeholder=(
-                "เช่น รายได้ดีขึ้น แต่คู่แข่งลดราคา จึงขอข้อมูลเพิ่มก่อน"
-                if parent.language == "thai"
-                else "Example: revenue improved, but a competitor cut prices, so I want more evidence first."
+                "สรุปสั้น ๆ ว่าทำไมเลือกซื้อ พักเงินสด หรือยังอยากได้ข้อมูลเพิ่ม"
+                if is_thai
+                else "Briefly say why you Buy, Stay in Cash, or still want more information."
             )[:100],
             default=(parent.learner_reason or "")[:280],
         )
+        self.add_item(self.evidence_input)
+        self.add_item(self.uncertainty_input)
+        self.add_item(self.risk_input)
         self.add_item(self.reason_input)
 
     async def on_submit(self, interaction: Interaction):
@@ -560,12 +600,17 @@ class SimulationReasonModal(ErrorHandledModal):
                 ephemeral=True,
             )
             return
+        self.parent.learner_evidence = str(self.evidence_input.value or "").strip()
+        self.parent.learner_uncertainty = str(self.uncertainty_input.value or "").strip()
+        self.parent.learner_risk_plan = str(self.risk_input.value or "").strip()
         self.parent.learner_reason = str(self.reason_input.value or "").strip()
         await interaction.response.send_message(
             content=(
-                "บันทึกเหตุผลแล้ว คุณยังเลือกซื้อ พักเงินสด หรือขอข้อมูลเพิ่มได้"
+                "บันทึกหลักฐาน ความไม่แน่นอน แผนความเสี่ยง และเหตุผลแล้ว "
+                "คุณยังเลือกซื้อ พักเงินสด หรือขอข้อมูลเพิ่มได้"
                 if self.parent.language == "thai"
-                else "Reason saved. You can still Buy, Stay in Cash, or request more information."
+                else "Saved evidence, uncertainty, risk plan, and reason. "
+                "You can still Buy, Stay in Cash, or request more information."
             ),
             ephemeral=True,
         )
@@ -626,6 +671,9 @@ class InvestView(ErrorHandledView):
         self.holdings_count = max(0, int(holdings_count))
         self.detail_expanded = not self.policy.beginner
         self.learner_reason = ""
+        self.learner_evidence = ""
+        self.learner_uncertainty = ""
+        self.learner_risk_plan = ""
         self.image_attachment_name = (
             Path(graph_png_path).name if graph_png_path else None
         )
@@ -647,7 +695,13 @@ class InvestView(ErrorHandledView):
                 "Hide detail" if self.detail_expanded else "Show more detail"
             )
         self.add_item(
-            ComplexCommandInfoButton("simulate", user_id, row=1)
+            LearnerSupportSelect(
+                user_id,
+                username,
+                command_name="simulate",
+                language=self.language,
+                row=2,
+            )
         )
 
         self.round_finished = False
@@ -761,6 +815,21 @@ class InvestView(ErrorHandledView):
             value=pre_decision_checklist(self.language),
             inline=False,
         )
+        em.add_field(
+            name=(
+                "ทางเลือกที่ป้องกันได้"
+                if is_thai
+                else "Defensible actions"
+            ),
+            value=(
+                f"**{', '.join(scenario.defensible_actions)}** — ไม่มีคำตอบเดียวที่ถูกเสมอ "
+                "คะแนนมาจากกระบวนการ 6 ส่วน ไม่ใช่จากกำไร/ขาดทุน"
+                if is_thai
+                else f"**{', '.join(scenario.defensible_actions)}** — there is no single always-correct action. "
+                "Scoring uses the six-part process rubric, not P&L."
+            ),
+            inline=False,
+        )
         if scenario.scenario_seed is not None and self.detail_expanded:
             condition = MARKET_CONDITIONS[scenario.market_condition]
             em.add_field(
@@ -788,10 +857,28 @@ class InvestView(ErrorHandledView):
                 ),
                 inline=True,
             )
-        if self.learner_reason:
+        if self.learner_reason or self.learner_evidence:
+            saved = "\n".join(
+                part
+                for part in (
+                    f"{'หลักฐาน' if is_thai else 'Evidence'}: {self.learner_evidence}"
+                    if self.learner_evidence
+                    else "",
+                    f"{'ความไม่แน่นอน' if is_thai else 'Uncertainty'}: {self.learner_uncertainty}"
+                    if self.learner_uncertainty
+                    else "",
+                    f"{'ความเสี่ยง' if is_thai else 'Risk'}: {self.learner_risk_plan}"
+                    if self.learner_risk_plan
+                    else "",
+                    f"{'สรุป' if is_thai else 'Reason'}: {self.learner_reason}"
+                    if self.learner_reason
+                    else "",
+                )
+                if part
+            )
             em.add_field(
-                name="เหตุผลที่บันทึกไว้" if is_thai else "Saved reason",
-                value=_clip_text(self.learner_reason, 400),
+                name="เหตุผลที่บันทึกไว้" if is_thai else "Saved reasoning",
+                value=_clip_text(saved, 400),
                 inline=False,
             )
         if policy.guided_examples:
@@ -891,9 +978,9 @@ class InvestView(ErrorHandledView):
             if isinstance(i, dict) and str(i.get("headline", "")).strip()
         ]
         separation_notice = (
-            "⚠️ **เนื้อหาสมมติที่ AI สร้าง — ไม่ใช่ข่าวจริง ไม่มีแหล่งข่าวภายนอก และห้ามใช้เป็นข้อมูลซื้อขาย**\n\n"
+            "⚠️ **เนื้อหาสมมติในห้องปฏิบัติการข่าวสมมติ — ไม่ใช่ข่าวจริง ไม่มีแหล่งข่าวภายนอก และห้ามใช้เป็นข้อมูลซื้อขาย**\n\n"
             if self.language == "thai"
-            else "⚠️ **AI-GENERATED FICTION — not real news, not externally sourced, and not trading information.**\n\n"
+            else "⚠️ **Fictional News Lab — not real news, not externally sourced, and not trading information.**\n\n"
         )
         if news.get("generation_status") == "service_unavailable":
             separation_notice += (
@@ -912,9 +999,9 @@ class InvestView(ErrorHandledView):
 
         embed = Embed(
             title=(
-                "🧪 ข่าวสถานการณ์บริษัทจำลองที่ AI สร้าง"
+                "🧪 ห้องปฏิบัติการข่าวสมมติ"
                 if self.language == "thai"
-                else "🧪 AI-generated fictional company scenario news"
+                else "🧪 Fictional News Lab"
             ),
             description=description,
             color=discord.Color.dark_teal(),
@@ -946,7 +1033,7 @@ class InvestView(ErrorHandledView):
                 for _ in range(3):
                     try:
                         batches.append(
-                            await asyncio.to_thread(
+                            await run_blocking(
                                 generate_news,
                                 self.ai,
                                 self.scenario,
@@ -1011,7 +1098,7 @@ class InvestView(ErrorHandledView):
                 if len(merged) < 5:
                     try:
                         extra = (
-                            await asyncio.to_thread(
+                            await run_blocking(
                                 generate_news,
                                 self.ai,
                                 self.scenario,
@@ -1097,6 +1184,13 @@ class InvestView(ErrorHandledView):
                 money=self.money,
                 requested_amount=self.requested_amount,
                 lesson_goal=len(LESSONS),
+                reason=self.learner_reason,
+                evidence=self.learner_evidence,
+                uncertainty=self.learner_uncertainty,
+                risk_plan=self.learner_risk_plan,
+                news_shown=self.news_shown,
+                analysis_done=self.analysis_done,
+                position_limit=self.position_limit,
             )
         except ValueError:
             await safe_followup(
@@ -1432,11 +1526,24 @@ class InvestView(ErrorHandledView):
             inline=True,
         )
         decision_has_reason = bool(str(self.learner_reason or "").strip())
-        simulation_quality = "strong" if decision_has_reason else "needs_review"
-        process_note = process_outcome_message(
+        process = completion.get("process") or {}
+        simulation_quality = str(process.get("quality") or (
+            "strong" if decision_has_reason else "needs_review"
+        ))
+        outcome_message_fn = process_outcome_message or _process_outcome_message_fallback
+        process_note = outcome_message_fn(
             simulation_quality,
             pnl,
             self.language,
+        )
+        embed.add_field(
+            name=(
+                "รูบริกกระบวนการ 6 ส่วน"
+                if self.language == "thai"
+                else "Six-part process rubric"
+            ),
+            value=_clip_text(format_rubric_summary(process, self.language), 900),
+            inline=False,
         )
         embed.add_field(
             name=(
@@ -1455,6 +1562,9 @@ class InvestView(ErrorHandledView):
             ),
             inline=False,
         )
+        defensible = ", ".join(
+            getattr(self.scenario, "defensible_actions", ()) or ("Buy", "Hold")
+        )
         embed.add_field(
             name=(
                 "กระบวนการตัดสินใจ ≠ P&L"
@@ -1462,9 +1572,17 @@ class InvestView(ErrorHandledView):
                 else "Decision process ≠ P&L"
             ),
             value=(
-                f"**{'มีเหตุผลก่อนตัดสินใจ' if decision_has_reason else 'ยังไม่ได้บันทึกเหตุผล'}**\n{process_note}"
+                (
+                    f"**คุณภาพกระบวนการ: {simulation_quality}** • XP กระบวนการ "
+                    f"**{int(completion.get('process_xp', process.get('xp', 0)))}**\n"
+                    f"ทางเลือกที่ป้องกันได้ในรอบนี้: {defensible}\n{process_note}"
+                )
                 if self.language == "thai"
-                else f"**{'Reason recorded before deciding' if decision_has_reason else 'No reason was saved'}**\n{process_note}"
+                else (
+                    f"**Process quality: {simulation_quality}** • process XP "
+                    f"**{int(completion.get('process_xp', process.get('xp', 0)))}**\n"
+                    f"Defensible actions this round: {defensible}\n{process_note}"
+                )
             ),
             inline=False,
         )

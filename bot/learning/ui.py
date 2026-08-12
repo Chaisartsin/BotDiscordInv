@@ -44,9 +44,14 @@ from ..User_Data import (
     get_user_preferences,
     get_user_stats,
     reset_user_preferences,
+    save_tutorial_progress,
     set_experience_level,
     set_ranking_visibility,
     set_user_preference,
+)
+from ..learning.recovery import (
+    LearnerSupportSelect,
+    private_progress_explanation,
 )
 from ..Personalization import (
     PersonalizationPolicy,
@@ -266,6 +271,15 @@ class ExperienceLevelView(OwnedView):
             )
         )
         self.beginner.label, self.familiar.label, self.experienced.label = labels
+        self.add_item(
+            LearnerSupportSelect(
+                user_id,
+                username,
+                command_name="start",
+                language=language,
+                row=1,
+            )
+        )
 
     async def _choose(self, interaction: Interaction, level: str):
         set_experience_level(
@@ -273,6 +287,15 @@ class ExperienceLevelView(OwnedView):
             self.username,
             store_path,
             level,
+        )
+        save_tutorial_progress(
+            self.user_id,
+            self.username,
+            store_path,
+            page_index=0,
+            practice_complete=False,
+            checkpoint_index=0,
+            started=True,
         )
         view = TutorialView(
             self.user_id,
@@ -365,10 +388,21 @@ class TutorialView(OwnedView):
         self.language = language
         self.reading_mode = reading_mode
         existing_progress = get_learning_progress(user_id, username, store_path)
-        self.practice_complete = bool(existing_progress.get("onboarding_complete"))
+        page_count = len(TUTORIAL_PAGES_EN if language == "english" else TUTORIAL_PAGES)
+        saved_page = int(existing_progress.get("tutorial_page_index", 0) or 0)
+        self.page_index = max(0, min(page_count - 1, saved_page))
+        self.practice_complete = bool(
+            existing_progress.get("tutorial_practice_complete")
+            or existing_progress.get("onboarding_complete")
+        )
         self.practice_feedback = ""
-        self.checkpoint_index = 0
+        self.checkpoint_index = max(
+            0,
+            int(existing_progress.get("tutorial_checkpoint_index", 0) or 0),
+        )
         self.checkpoint_passed = bool(existing_progress.get("onboarding_complete"))
+        if self.checkpoint_passed:
+            self.practice_complete = True
         practice_labels = (
             ("ลงทุนตอนนี้", "พักเงินสด", "ขอข้อมูลเพิ่ม")
             if self.language == "thai"
@@ -397,8 +431,43 @@ class TutorialView(OwnedView):
         self.back_button.label = tr("tutorial_back", self.language)
         self.next_button.label = tr("tutorial_next", self.language)
         self.finish_button.label = tr("tutorial_finish", self.language)
-        self.page_index = 0
+        self.add_item(
+            LearnerSupportSelect(
+                user_id,
+                username,
+                command_name="start",
+                language=language,
+                row=2,
+            )
+        )
         self._sync_buttons()
+        self._persist()
+
+    def _persist(self) -> None:
+        progress = get_learning_progress(
+            self.user_id,
+            self.username,
+            store_path,
+        )
+        if progress.get("onboarding_complete"):
+            return
+        save_tutorial_progress(
+            self.user_id,
+            self.username,
+            store_path,
+            page_index=self.page_index,
+            practice_complete=self.practice_complete,
+            checkpoint_index=self.checkpoint_index,
+            started=True,
+        )
+
+    async def apply_simplified(self, interaction: Interaction):
+        self.reading_mode = "simple"
+        self._sync_buttons()
+        await interaction.response.edit_message(
+            embed=self._current_embed(),
+            view=self,
+        )
 
     def _sync_buttons(self):
         page_count = len(TUTORIAL_PAGES_EN if self.language == "english" else TUTORIAL_PAGES)
@@ -466,6 +535,7 @@ class TutorialView(OwnedView):
         return em
 
     async def _show_page(self, interaction: Interaction):
+        self._persist()
         self._sync_buttons()
         await interaction.response.edit_message(
             embed=self._current_embed(),
@@ -486,6 +556,7 @@ class TutorialView(OwnedView):
             )
             return
         self.practice_complete = True
+        self._persist()
         self.practice_feedback = (
             (
                 "การพักเงินสดเป็นการตัดสินใจที่ถูกต้องได้เมื่อหลักฐานยังไม่พอ คุณหลีกเลี่ยงการลงมือเพราะแรงกดดัน และยังกลับมาประเมินใหม่ได้"
@@ -521,6 +592,7 @@ class TutorialView(OwnedView):
             )
             return
         self.checkpoint_index += 1
+        self._persist()
         if self.checkpoint_index >= len(checkpoints):
             self.checkpoint_passed = True
             # Persist immediately after demonstrated understanding so an
@@ -809,6 +881,7 @@ class AssessmentQuestionView(OwnedView):
                 "question_id": question["id"],
                 "correct": is_correct,
                 "applied": bool(question["applied"]),
+                "kind": str(question.get("kind") or ("applied" if question.get("applied") else "concept")),
                 "confidence": self.session.confidence,
             }
         )
@@ -1030,6 +1103,8 @@ class LessonQuizView(OwnedView):
             progress.get("reading_mode"),
         )
         state = progress.get("assessment_states", {}).get(str(lesson_number), "introduced")
+        self.prefer_depth = state in {"needs_review", "practiced", "demonstrated"}
+        self.require_depth = bool(LESSONS[lesson_number - 1].get("tier") == "core")
         self.start_practice.label = tr(
             "button_delayed_review"
             if state == "needs_review"
@@ -1040,6 +1115,15 @@ class LessonQuizView(OwnedView):
         )
         self.show_terms.label = tr("button_view_terms", self.language)
         self.back_to_curriculum.label = tr("button_back_curriculum", self.language)
+        self.add_item(
+            LearnerSupportSelect(
+                user_id,
+                username,
+                command_name="learn",
+                language=self.language,
+                row=1,
+            )
+        )
 
     @discord.ui.button(label="Start practice", style=discord.ButtonStyle.success)
     async def start_practice(
@@ -1057,6 +1141,8 @@ class LessonQuizView(OwnedView):
                 self.language,
                 self.policy.lesson_question_count,
                 self.policy.experience_level,
+                prefer_depth=self.prefer_depth,
+                ensure_kinds=("transfer",) if self.require_depth else None,
             ),
             title=lesson_text(lesson, "title", self.language),
             lesson_number=self.lesson_number,
@@ -1119,10 +1205,10 @@ def capstone_intro_embed(progress: dict) -> Embed:
     return Embed(
         title="สถานการณ์สรุปท้ายหลักสูตร" if is_thai else "Curriculum capstone scenario",
         description=(
-            "คำถามประยุกต์ 5 ข้อเชื่อมเป้าหมาย พอร์ต บริษัท กลโกง และกระบวนการตัดสินใจ คุณให้คะแนนความมั่นใจก่อนทุกข้อและสะท้อนสิ่งที่เปลี่ยนความคิดตอนจบ\n\n"
+            "คำถามสรุป 5 ข้อจากคลังสถานการณ์ รวมการโอนใช้ การคิดเชิงตัวเลข และกระบวนการตัดสินใจ คุณให้คะแนนความมั่นใจก่อนทุกข้อและสะท้อนสิ่งที่เปลี่ยนความคิดตอนจบ\n\n"
             f"สถานะส่วนตัว: **{assessment_state_label(state, language)}** • เปิดทำได้ทุกเมื่อและทบทวนได้ไม่จำกัด"
             if is_thai
-            else "Five applied questions connect goals, portfolios, companies, scams, and decision process. You rate confidence before every answer and reflect on what changed your mind at the end.\n\n"
+            else "Five questions drawn from a deeper bank spanning transfer, numerical reasoning, and decision process. You rate confidence before every answer and reflect on what changed your mind at the end.\n\n"
             f"Private state: **{assessment_state_label(state, language)}** • available at any time with unlimited review"
         ),
         color=discord.Color.dark_gold(),
@@ -1145,6 +1231,8 @@ class CapstoneStartView(OwnedView):
             self.language,
             5,
             progress.get("experience_level", "beginner"),
+            prefer_depth=True,
+            ensure_kinds=("transfer", "numerical"),
         )
         session = AssessmentSession(
             user_id=self.user_id,
@@ -1490,9 +1578,6 @@ class LearningHomeView(OwnedView):
             )
         self.selected_group = selected_group
         self.add_item(
-            ComplexCommandInfoButton("learn", user_id, row=4)
-        )
-        self.add_item(
             CurriculumGroupSelect(
                 user_id,
                 username,
@@ -1516,15 +1601,22 @@ class LearningHomeView(OwnedView):
                 selected_group,
             )
         )
+        self.add_item(
+            LearnerSupportSelect(
+                user_id,
+                username,
+                command_name="learn",
+                language=self.language,
+                row=4,
+            )
+        )
         if not 1 <= last_lesson <= len(LESSONS):
             self.continue_lesson_button.disabled = True
         self.continue_lesson_button.label = tr("button_continue_lesson", self.language)
         self.show_path.label = tr("button_view_curriculum", self.language)
         self.daily_missions.label = tr("button_daily_missions", self.language)
         self.achievements.label = tr("button_achievements", self.language)
-        self.glossary_search.label = tr("button_glossary", self.language)
         self.capstone.label = tr("button_capstone", self.language)
-        self.topics_to_review.label = tr("button_topics_review", self.language)
 
     @discord.ui.button(
         label="Continue where I stopped",
@@ -1614,7 +1706,7 @@ class LearningHomeView(OwnedView):
         emoji="🎯",
         style=discord.ButtonStyle.secondary,
         custom_id="learning-missions",
-        row=4,
+        row=3,
     )
     async def daily_missions(
         self,
@@ -1636,7 +1728,7 @@ class LearningHomeView(OwnedView):
         emoji="🏅",
         style=discord.ButtonStyle.secondary,
         custom_id="learning-achievements",
-        row=4,
+        row=3,
     )
     async def achievements(
         self,
@@ -1652,41 +1744,6 @@ class LearningHomeView(OwnedView):
         await interaction.response.edit_message(
             embed=achievements_embed(progress, self.username),
             view=self,
-        )
-
-    @discord.ui.button(
-        label="คำศัพท์",
-        emoji="📚",
-        style=discord.ButtonStyle.secondary,
-        custom_id="learning-glossary",
-        row=4,
-    )
-    async def glossary_search(
-        self,
-        interaction: Interaction,
-        button: discord.ui.Button,
-    ):
-        await interaction.response.send_modal(GlossarySearchModal(self.language))
-
-    @discord.ui.button(
-        label="Topics to review",
-        style=discord.ButtonStyle.secondary,
-        custom_id="learning-topics-review",
-        row=4,
-    )
-    async def topics_to_review(
-        self,
-        interaction: Interaction,
-        button: discord.ui.Button,
-    ):
-        progress = get_learning_progress(
-            self.user_id,
-            self.username,
-            store_path,
-        )
-        await interaction.response.send_message(
-            embed=topics_to_review_embed(progress),
-            ephemeral=True,
         )
 
 

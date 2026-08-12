@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "slug": "valuation_basics",
+  "group": "company_evaluation",
+  "tier": "supporting",
+  "module_version": "1.0.0",
+  "title": {
+    "english": "Valuation basics",
+    "thai": "พื้นฐานการประเมินมูลค่า"
+  },
+  "objective": {
+    "english": "Explain valuation basics and use it in a beginner investment decision.",
+    "thai": "อธิบายเรื่องพื้นฐานการประเมินมูลค่าและนำไปใช้กับการตัดสินใจลงทุนระดับเริ่มต้น"
+  },
+  "body": {
+    "english": "Valuation connects price to expected future cash, growth, risk, and time. Multiples and discounted-cash-flow models summarize assumptions; they do not reveal one objectively correct price.\n\nPractice lens: Test a range of assumptions and identify which variable must be unusually optimistic to justify the price.",
+    "thai": "การประเมินมูลค่าเชื่อมราคากับเงินสดอนาคต การเติบโต ความเสี่ยง และเวลา ตัวคูณและแบบจำลองคิดลดสรุปสมมติฐาน ไม่ได้เผยราคาถูกต้องเพียงค่าเดียว\n\nแนวทางฝึกใช้: ทดสอบสมมติฐานหลายช่วงและระบุตัวแปรที่ต้องมองโลกดีผิดปกติเพื่อรองรับราคา"
+  },
+  "why_it_matters": {
+    "english": "Test a range of assumptions and identify which variable must be unusually optimistic to justify the price.",
+    "thai": "ทดสอบสมมติฐานหลายช่วงและระบุตัวแปรที่ต้องมองโลกดีผิดปกติเพื่อรองรับราคา"
+  },
+  "terms": {
+    "english": {
+      "Valuation multiple": "Price divided by a business measure such as earnings, sales, or book value.",
+      "Decision check": "Test a range of assumptions and identify which variable must be unusually optimistic to justify the price."
+    },
+    "thai": {
+      "ตัวคูณมูลค่า (Valuation multiple)": "ราคาหารด้วยตัววัดธุรกิจ เช่น กำไร รายได้ หรือมูลค่าบัญชี",
+      "จุดตรวจการตัดสินใจ (Decision check)": "ทดสอบสมมติฐานหลายช่วงและระบุตัวแปรที่ต้องมองโลกดีผิดปกติเพื่อรองรับราคา"
+    }
+  },
+  "legacy_quiz": {
+    "question": {
+      "english": "Which statement best applies the lesson on valuation basics?",
+      "thai": "ข้อใดนำแนวคิดเรื่องพื้นฐานการประเมินมูลค่าไปใช้ได้เหมาะสมที่สุด?"
+    },
+    "options": {
+      "english": [
+        "Use only the most recent result and ignore the original purpose.",
+        "Assume this concept removes uncertainty and guarantees a profit.",
+        "Test a range of assumptions and identify which variable must be unusually optimistic to justify the price."
+      ],
+      "thai": [
+        "ใช้เฉพาะผลลัพธ์ล่าสุดและไม่สนใจจุดประสงค์เดิม",
+        "ถือว่าแนวคิดนี้ขจัดความไม่แน่นอนและรับประกันกำไร",
+        "ทดสอบสมมติฐานหลายช่วงและระบุตัวแปรที่ต้องมองโลกดีผิดปกติเพื่อรองรับราคา"
+      ]
+    },
+    "explanation": {
+      "english": "Correct — Test a range of assumptions and identify which variable must be unusually optimistic to justify the price.",
+      "thai": "ถูกต้อง — ทดสอบสมมติฐานหลายช่วงและระบุตัวแปรที่ต้องมองโลกดีผิดปกติเพื่อรองรับราคา"
+    },
+    "correct": 2
+  },
+  "question_bank": [
+    {
+      "id": "valuation_basics-concept",
+      "applied": false,
+      "english": {
+        "question": "Which statement accurately summarizes valuation basics?",
+        "options": [
+          "Valuation connects price to expected future cash, growth, risk, and time. Multiples and discounted-cash-flow models summarize assumptions; they do not reveal one objectively correct price.",
+          "Only the latest outcome matters; the original purpose can be ignored.",
+          "Understanding this topic guarantees that an investment will be profitable."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Valuation connects price to expected future cash, growth, risk, and time. Multiples and discounted-cash-flow models summarize assumptions; they do not reveal one objectively correct price.",
+          "This is incorrect because a recent outcome cannot replace the goal, evidence, and original decision context.",
+          "This is incorrect because education improves a process but never removes uncertainty or guarantees profit."
+        ]
+      },
+      "thai": {
+        "question": "ข้อใดสรุปเรื่องพื้นฐานการประเมินมูลค่าได้ถูกต้อง?",
+        "options": [
+          "การประเมินมูลค่าเชื่อมราคากับเงินสดอนาคต การเติบโต ความเสี่ยง และเวลา ตัวคูณและแบบจำลองคิดลดสรุปสมมติฐาน ไม่ได้เผยราคาถูกต้องเพียงค่าเดียว",
+          "ดูเฉพาะผลล่าสุดก็พอ และไม่ต้องสนใจจุดประสงค์เดิม",
+          "เมื่อเข้าใจเรื่องนี้แล้ว การลงทุนจะมีกำไรแน่นอน"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง การประเมินมูลค่าเชื่อมราคากับเงินสดอนาคต การเติบโต ความเสี่ยง และเวลา ตัวคูณและแบบจำลองคิดลดสรุปสมมติฐาน ไม่ได้เผยราคาถูกต้องเพียงค่าเดียว",
+          "ยังไม่ถูก เพราะผลล่าสุดไม่สามารถแทนเป้าหมาย หลักฐาน และบริบทตอนตัดสินใจได้",
+          "ยังไม่ถูก เพราะความรู้ช่วยให้กระบวนการดีขึ้น แต่ไม่ขจัดความไม่แน่นอนหรือรับประกันกำไร"
+        ]
+      }
+    },
+    {
+      "id": "valuation_basics-decision",
+      "applied": true,
+      "english": {
+        "question": "A beginner is making a decision involving valuation basics. What is the strongest next step?",
+        "options": [
+          "Test a range of assumptions and identify which variable must be unusually optimistic to justify the price.",
+          "Act immediately because waiting means the opportunity is certainly lost.",
+          "Copy the most profitable-looking person without checking whether their goal and risks differ."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Test a range of assumptions and identify which variable must be unusually optimistic to justify the price.",
+          "Urgency is not evidence. A sound process leaves room to check the purpose, risks, and missing information.",
+          "Another person's outcome does not establish that the same choice fits this learner's goal, horizon, or capacity."
+        ]
+      },
+      "thai": {
+        "question": "ผู้เริ่มต้นกำลังตัดสินใจเกี่ยวกับพื้นฐานการประเมินมูลค่า ขั้นตอนใดเหมาะสมที่สุด?",
+        "options": [
+          "ทดสอบสมมติฐานหลายช่วงและระบุตัวแปรที่ต้องมองโลกดีผิดปกติเพื่อรองรับราคา",
+          "ลงมือทันที เพราะการรอหมายถึงพลาดโอกาสแน่นอน",
+          "ทำตามคนที่ดูมีกำไรมากที่สุดโดยไม่ตรวจว่าเป้าหมายและความเสี่ยงต่างกันหรือไม่"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง ทดสอบสมมติฐานหลายช่วงและระบุตัวแปรที่ต้องมองโลกดีผิดปกติเพื่อรองรับราคา",
+          "ความเร่งไม่ใช่หลักฐาน กระบวนการที่ดีต้องเหลือเวลาให้ตรวจเป้าหมาย ความเสี่ยง และข้อมูลที่ขาด",
+          "ผลของคนอื่นไม่ได้พิสูจน์ว่าทางเลือกเดียวกันเหมาะกับเป้าหมาย กรอบเวลา หรือความสามารถรับความเสี่ยงของผู้เรียน"
+        ]
+      }
+    },
+    {
+      "id": "valuation_basics-term",
+      "applied": false,
+      "english": {
+        "question": "In this lesson, what does “Valuation multiple” mean?",
+        "options": [
+          "Price divided by a business measure such as earnings, sales, or book value.",
+          "A promise that the investment cannot lose money.",
+          "A label for whichever asset rose most recently."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Valuation multiple means: Price divided by a business measure such as earnings, sales, or book value.",
+          "No key term in this curriculum promises safety or a guaranteed return.",
+          "A recent price move does not define this term or establish future value."
+        ]
+      },
+      "thai": {
+        "question": "ในบทนี้ “ตัวคูณมูลค่า” หมายถึงอะไร?",
+        "options": [
+          "ราคาหารด้วยตัววัดธุรกิจ เช่น กำไร รายได้ หรือมูลค่าบัญชี",
+          "คำสัญญาว่าการลงทุนจะไม่ขาดทุน",
+          "ชื่อเรียกสินทรัพย์ใดก็ตามที่เพิ่งขึ้นมากที่สุด"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง ตัวคูณมูลค่า หมายถึง: ราคาหารด้วยตัววัดธุรกิจ เช่น กำไร รายได้ หรือมูลค่าบัญชี",
+          "คำศัพท์สำคัญในหลักสูตรนี้ไม่มีคำใดรับประกันความปลอดภัยหรือผลตอบแทน",
+          "การเปลี่ยนราคาล่าสุดไม่ได้กำหนดความหมายของคำนี้หรือพิสูจน์มูลค่าอนาคต"
+        ]
+      }
+    },
+    {
+      "id": "valuation_basics-scenario",
+      "applied": true,
+      "english": {
+        "question": "A fictional market event creates uncertainty around valuation basics. Which response best protects the quality of the decision?",
+        "options": [
+          "Pause and apply this check: Test a range of assumptions and identify which variable must be unusually optimistic to justify the price.",
+          "Increase the position until a previous loss has been recovered.",
+          "Treat a lucky gain as proof that no further review is needed."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. The scenario should be handled through a repeatable check: Test a range of assumptions and identify which variable must be unusually optimistic to justify the price.",
+          "Increasing exposure to recover a loss changes risk without improving the evidence.",
+          "A lucky result does not prove that the process was sound or that the risk disappeared."
+        ]
+      },
+      "thai": {
+        "question": "เหตุการณ์ตลาดสมมติสร้างความไม่แน่นอนเกี่ยวกับพื้นฐานการประเมินมูลค่า การตอบสนองใดรักษาคุณภาพการตัดสินใจได้ดีที่สุด?",
+        "options": [
+          "หยุดและใช้จุดตรวจนี้: ทดสอบสมมติฐานหลายช่วงและระบุตัวแปรที่ต้องมองโลกดีผิดปกติเพื่อรองรับราคา",
+          "เพิ่มขนาดสถานะจนกว่าจะเอาขาดทุนครั้งก่อนคืนมาได้",
+          "ถือว่ากำไรจากโชคพิสูจน์แล้วว่าไม่ต้องทบทวนอีก"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง ควรรับมือสถานการณ์ด้วยจุดตรวจที่ทำซ้ำได้: ทดสอบสมมติฐานหลายช่วงและระบุตัวแปรที่ต้องมองโลกดีผิดปกติเพื่อรองรับราคา",
+          "การเพิ่มความเสี่ยงเพื่อเอาขาดทุนคืนเปลี่ยนระดับความเสี่ยงโดยไม่ได้ทำให้หลักฐานดีขึ้น",
+          "ผลกำไรจากโชคไม่ได้พิสูจน์ว่ากระบวนการดีหรือความเสี่ยงหายไป"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "slug": "debt",
+  "group": "company_evaluation",
+  "tier": "supporting",
+  "module_version": "1.0.0",
+  "title": {
+    "english": "Debt",
+    "thai": "หนี้"
+  },
+  "objective": {
+    "english": "Explain debt and use it in a beginner investment decision.",
+    "thai": "อธิบายเรื่องหนี้และนำไปใช้กับการตัดสินใจลงทุนระดับเริ่มต้น"
+  },
+  "body": {
+    "english": "Debt can fund productive investment but creates fixed claims, maturity dates, covenants, and refinancing exposure. Risk depends on cash-flow stability, currency, interest type, collateral, and creditor priority.\n\nPractice lens: Compare interest and maturities with cash the business can generate under a weaker scenario, not only a good year.",
+    "thai": "หนี้ช่วยลงทุนที่สร้างผลผลิตได้แต่สร้างภาระคงที่ วันครบกำหนด เงื่อนไข และความเสี่ยงต่ออายุ ความเสี่ยงขึ้นกับเงินสด สกุลเงิน ดอกเบี้ย หลักประกัน และลำดับเจ้าหนี้\n\nแนวทางฝึกใช้: เปรียบเทียบดอกเบี้ยและวันครบกำหนดกับเงินสดที่ธุรกิจสร้างได้ในสถานการณ์อ่อนแอ ไม่ดูแค่ปีที่ดี"
+  },
+  "why_it_matters": {
+    "english": "Compare interest and maturities with cash the business can generate under a weaker scenario, not only a good year.",
+    "thai": "เปรียบเทียบดอกเบี้ยและวันครบกำหนดกับเงินสดที่ธุรกิจสร้างได้ในสถานการณ์อ่อนแอ ไม่ดูแค่ปีที่ดี"
+  },
+  "terms": {
+    "english": {
+      "Interest coverage": "A measure comparing earnings or cash flow with interest obligations.",
+      "Decision check": "Compare interest and maturities with cash the business can generate under a weaker scenario, not only a good year."
+    },
+    "thai": {
+      "ความสามารถชำระดอกเบี้ย (Interest coverage)": "ตัวชี้วัดที่เปรียบเทียบกำไรหรือเงินสดกับภาระดอกเบี้ย",
+      "จุดตรวจการตัดสินใจ (Decision check)": "เปรียบเทียบดอกเบี้ยและวันครบกำหนดกับเงินสดที่ธุรกิจสร้างได้ในสถานการณ์อ่อนแอ ไม่ดูแค่ปีที่ดี"
+    }
+  },
+  "legacy_quiz": {
+    "question": {
+      "english": "Which statement best applies the lesson on debt?",
+      "thai": "ข้อใดนำแนวคิดเรื่องหนี้ไปใช้ได้เหมาะสมที่สุด?"
+    },
+    "options": {
+      "english": [
+        "Use only the most recent result and ignore the original purpose.",
+        "Compare interest and maturities with cash the business can generate under a weaker scenario, not only a good year.",
+        "Assume this concept removes uncertainty and guarantees a profit."
+      ],
+      "thai": [
+        "ใช้เฉพาะผลลัพธ์ล่าสุดและไม่สนใจจุดประสงค์เดิม",
+        "เปรียบเทียบดอกเบี้ยและวันครบกำหนดกับเงินสดที่ธุรกิจสร้างได้ในสถานการณ์อ่อนแอ ไม่ดูแค่ปีที่ดี",
+        "ถือว่าแนวคิดนี้ขจัดความไม่แน่นอนและรับประกันกำไร"
+      ]
+    },
+    "explanation": {
+      "english": "Correct — Compare interest and maturities with cash the business can generate under a weaker scenario, not only a good year.",
+      "thai": "ถูกต้อง — เปรียบเทียบดอกเบี้ยและวันครบกำหนดกับเงินสดที่ธุรกิจสร้างได้ในสถานการณ์อ่อนแอ ไม่ดูแค่ปีที่ดี"
+    },
+    "correct": 1
+  },
+  "question_bank": [
+    {
+      "id": "debt-concept",
+      "applied": false,
+      "english": {
+        "question": "Which statement accurately summarizes debt?",
+        "options": [
+          "Debt can fund productive investment but creates fixed claims, maturity dates, covenants, and refinancing exposure. Risk depends on cash-flow stability, currency, interest type, collateral, and creditor priority.",
+          "Only the latest outcome matters; the original purpose can be ignored.",
+          "Understanding this topic guarantees that an investment will be profitable."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Debt can fund productive investment but creates fixed claims, maturity dates, covenants, and refinancing exposure. Risk depends on cash-flow stability, currency, interest type, collateral, and creditor priority.",
+          "This is incorrect because a recent outcome cannot replace the goal, evidence, and original decision context.",
+          "This is incorrect because education improves a process but never removes uncertainty or guarantees profit."
+        ]
+      },
+      "thai": {
+        "question": "ข้อใดสรุปเรื่องหนี้ได้ถูกต้อง?",
+        "options": [
+          "หนี้ช่วยลงทุนที่สร้างผลผลิตได้แต่สร้างภาระคงที่ วันครบกำหนด เงื่อนไข และความเสี่ยงต่ออายุ ความเสี่ยงขึ้นกับเงินสด สกุลเงิน ดอกเบี้ย หลักประกัน และลำดับเจ้าหนี้",
+          "ดูเฉพาะผลล่าสุดก็พอ และไม่ต้องสนใจจุดประสงค์เดิม",
+          "เมื่อเข้าใจเรื่องนี้แล้ว การลงทุนจะมีกำไรแน่นอน"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง หนี้ช่วยลงทุนที่สร้างผลผลิตได้แต่สร้างภาระคงที่ วันครบกำหนด เงื่อนไข และความเสี่ยงต่ออายุ ความเสี่ยงขึ้นกับเงินสด สกุลเงิน ดอกเบี้ย หลักประกัน และลำดับเจ้าหนี้",
+          "ยังไม่ถูก เพราะผลล่าสุดไม่สามารถแทนเป้าหมาย หลักฐาน และบริบทตอนตัดสินใจได้",
+          "ยังไม่ถูก เพราะความรู้ช่วยให้กระบวนการดีขึ้น แต่ไม่ขจัดความไม่แน่นอนหรือรับประกันกำไร"
+        ]
+      }
+    },
+    {
+      "id": "debt-decision",
+      "applied": true,
+      "english": {
+        "question": "A beginner is making a decision involving debt. What is the strongest next step?",
+        "options": [
+          "Compare interest and maturities with cash the business can generate under a weaker scenario, not only a good year.",
+          "Act immediately because waiting means the opportunity is certainly lost.",
+          "Copy the most profitable-looking person without checking whether their goal and risks differ."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Compare interest and maturities with cash the business can generate under a weaker scenario, not only a good year.",
+          "Urgency is not evidence. A sound process leaves room to check the purpose, risks, and missing information.",
+          "Another person's outcome does not establish that the same choice fits this learner's goal, horizon, or capacity."
+        ]
+      },
+      "thai": {
+        "question": "ผู้เริ่มต้นกำลังตัดสินใจเกี่ยวกับหนี้ ขั้นตอนใดเหมาะสมที่สุด?",
+        "options": [
+          "เปรียบเทียบดอกเบี้ยและวันครบกำหนดกับเงินสดที่ธุรกิจสร้างได้ในสถานการณ์อ่อนแอ ไม่ดูแค่ปีที่ดี",
+          "ลงมือทันที เพราะการรอหมายถึงพลาดโอกาสแน่นอน",
+          "ทำตามคนที่ดูมีกำไรมากที่สุดโดยไม่ตรวจว่าเป้าหมายและความเสี่ยงต่างกันหรือไม่"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง เปรียบเทียบดอกเบี้ยและวันครบกำหนดกับเงินสดที่ธุรกิจสร้างได้ในสถานการณ์อ่อนแอ ไม่ดูแค่ปีที่ดี",
+          "ความเร่งไม่ใช่หลักฐาน กระบวนการที่ดีต้องเหลือเวลาให้ตรวจเป้าหมาย ความเสี่ยง และข้อมูลที่ขาด",
+          "ผลของคนอื่นไม่ได้พิสูจน์ว่าทางเลือกเดียวกันเหมาะกับเป้าหมาย กรอบเวลา หรือความสามารถรับความเสี่ยงของผู้เรียน"
+        ]
+      }
+    },
+    {
+      "id": "debt-term",
+      "applied": false,
+      "english": {
+        "question": "In this lesson, what does “Interest coverage” mean?",
+        "options": [
+          "A measure comparing earnings or cash flow with interest obligations.",
+          "A promise that the investment cannot lose money.",
+          "A label for whichever asset rose most recently."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Interest coverage means: A measure comparing earnings or cash flow with interest obligations.",
+          "No key term in this curriculum promises safety or a guaranteed return.",
+          "A recent price move does not define this term or establish future value."
+        ]
+      },
+      "thai": {
+        "question": "ในบทนี้ “ความสามารถชำระดอกเบี้ย” หมายถึงอะไร?",
+        "options": [
+          "ตัวชี้วัดที่เปรียบเทียบกำไรหรือเงินสดกับภาระดอกเบี้ย",
+          "คำสัญญาว่าการลงทุนจะไม่ขาดทุน",
+          "ชื่อเรียกสินทรัพย์ใดก็ตามที่เพิ่งขึ้นมากที่สุด"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง ความสามารถชำระดอกเบี้ย หมายถึง: ตัวชี้วัดที่เปรียบเทียบกำไรหรือเงินสดกับภาระดอกเบี้ย",
+          "คำศัพท์สำคัญในหลักสูตรนี้ไม่มีคำใดรับประกันความปลอดภัยหรือผลตอบแทน",
+          "การเปลี่ยนราคาล่าสุดไม่ได้กำหนดความหมายของคำนี้หรือพิสูจน์มูลค่าอนาคต"
+        ]
+      }
+    },
+    {
+      "id": "debt-scenario",
+      "applied": true,
+      "english": {
+        "question": "A fictional market event creates uncertainty around debt. Which response best protects the quality of the decision?",
+        "options": [
+          "Pause and apply this check: Compare interest and maturities with cash the business can generate under a weaker scenario, not only a good year.",
+          "Increase the position until a previous loss has been recovered.",
+          "Treat a lucky gain as proof that no further review is needed."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. The scenario should be handled through a repeatable check: Compare interest and maturities with cash the business can generate under a weaker scenario, not only a good year.",
+          "Increasing exposure to recover a loss changes risk without improving the evidence.",
+          "A lucky result does not prove that the process was sound or that the risk disappeared."
+        ]
+      },
+      "thai": {
+        "question": "เหตุการณ์ตลาดสมมติสร้างความไม่แน่นอนเกี่ยวกับหนี้ การตอบสนองใดรักษาคุณภาพการตัดสินใจได้ดีที่สุด?",
+        "options": [
+          "หยุดและใช้จุดตรวจนี้: เปรียบเทียบดอกเบี้ยและวันครบกำหนดกับเงินสดที่ธุรกิจสร้างได้ในสถานการณ์อ่อนแอ ไม่ดูแค่ปีที่ดี",
+          "เพิ่มขนาดสถานะจนกว่าจะเอาขาดทุนครั้งก่อนคืนมาได้",
+          "ถือว่ากำไรจากโชคพิสูจน์แล้วว่าไม่ต้องทบทวนอีก"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง ควรรับมือสถานการณ์ด้วยจุดตรวจที่ทำซ้ำได้: เปรียบเทียบดอกเบี้ยและวันครบกำหนดกับเงินสดที่ธุรกิจสร้างได้ในสถานการณ์อ่อนแอ ไม่ดูแค่ปีที่ดี",
+          "การเพิ่มความเสี่ยงเพื่อเอาขาดทุนคืนเปลี่ยนระดับความเสี่ยงโดยไม่ได้ทำให้หลักฐานดีขึ้น",
+          "ผลกำไรจากโชคไม่ได้พิสูจน์ว่ากระบวนการดีหรือความเสี่ยงหายไป"
+        ]
+      }
+    }
+  ]
+}

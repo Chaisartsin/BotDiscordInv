@@ -17,6 +17,7 @@ from bot.RAG_Reliability import (
     review_expiry_warning,
     sanitize_unanswered_question,
     validate_citations,
+    validate_source_to_claim_support,
 )
 from bot.RAG_Quality import (
     is_personal_advice_request,
@@ -38,6 +39,24 @@ class CitationValidationTests(unittest.TestCase):
             "Fees are always 0.03%. Diversification can reduce concentration risk [1]."
         )
         self.assertTrue(any("0.03%" in item for item in findings))
+
+    def test_source_to_claim_support_requires_overlap_with_cited_source(self):
+        hits = [
+            {
+                "title": "Fees",
+                "text": "Ongoing fees reduce compounding over time.",
+            }
+        ]
+        ok = validate_source_to_claim_support(
+            "Ongoing fees reduce compounding over time [1].",
+            hits,
+        )
+        bad = validate_source_to_claim_support(
+            "This source proves a guaranteed 50% monthly return [1].",
+            hits,
+        )
+        self.assertTrue(ok["all_cited_claims_supported"])
+        self.assertFalse(bad["all_cited_claims_supported"])
 
     def test_prefer_uncertainty_replaces_weak_answers(self):
         result = prefer_uncertainty(
@@ -150,7 +169,7 @@ class AnswerPathFallbackTests(unittest.TestCase):
 
         original_retrieve = rag_chat.retrieve
 
-        def fake_retrieve(_question, k=6):
+        def fake_retrieve(_question, k=6, language=None):
             return [
                 {
                     "id": "F001",
@@ -163,6 +182,7 @@ class AnswerPathFallbackTests(unittest.TestCase):
                     "score": 0.9,
                     "source_outdated": False,
                     "category": "foundations",
+                    "language": language or "english",
                 }
             ][:k]
 

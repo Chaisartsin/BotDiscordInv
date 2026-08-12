@@ -392,8 +392,19 @@ def _title_match_bonus(query: str, title: str) -> float:
     return 0.12 if len(core) >= 4 and core in normalized_title else 0.0
 
 
-def retrieve(query: str, k: int = 6, min_score: float | None = None) -> List[Dict]:
-    """Return grounded rows, ranked by multilingual cosine + lexical overlap."""
+def retrieve(
+    query: str,
+    k: int = 6,
+    min_score: float | None = None,
+    *,
+    language: str | None = None,
+    include_outdated: bool = False,
+) -> List[Dict]:
+    """Return grounded rows, ranked by multilingual cosine + lexical overlap.
+
+    When ``language`` is set, only same-language approved entries are returned so
+    English and Thai corpora are evaluated independently.
+    """
     query = _clean(query)
     if not query or k <= 0:
         return []
@@ -402,6 +413,10 @@ def retrieve(query: str, k: int = 6, min_score: float | None = None) -> List[Dic
     docs = meta.get("docs", [])
     if index.ntotal == 0 or len(docs) != index.ntotal:
         return []
+
+    language_key = None
+    if language is not None:
+        language_key = "thai" if str(language).strip().lower() == "thai" else "english"
 
     candidate_count = min(index.ntotal, max(k * 8, 24))
     distances, indices = index.search(_encode([query]), candidate_count)
@@ -412,6 +427,10 @@ def retrieve(query: str, k: int = 6, min_score: float | None = None) -> List[Dic
         if doc_index < 0 or doc_index >= len(docs):
             continue
         doc = _document_with_governance(docs[int(doc_index)])
+        if language_key and doc.get("language") != language_key:
+            continue
+        if not include_outdated and doc.get("source_outdated"):
+            continue
         semantic = max(0.0, min(1.0, float(cosine)))
         lexical = _lexical_score(query, doc)
         title_bonus = _title_match_bonus(query, doc["title"])
@@ -436,6 +455,89 @@ def retrieve(query: str, k: int = 6, min_score: float | None = None) -> List[Dic
             }
         )
     return results
+
+
+FRESHNESS_REPORT_PATH = DATA_DIR / "freshness_report.json"
+
+
+def monitor_source_freshness(*, write_report: bool = True) -> dict[str, Any]:
+    """Automatically summarize review freshness by language without network calls."""
+    checks = _load_link_checks()
+    try:
+        _, docs = _read_approved_documents()
+    except ValueError:
+        index, meta = _load()
+        docs = list(meta.get("docs", []))
+        _ = index
+    governed = [_document_with_governance(doc, checks) for doc in docs]
+    by_language = {
+        "english": {"total": 0, "current": 0, "outdated": 0, "due_soon": 0, "broken_links": 0},
+        "thai": {"total": 0, "current": 0, "outdated": 0, "due_soon": 0, "broken_links": 0},
+    }
+    warnings = []
+    for doc in governed:
+        language = "thai" if doc.get("language") == "thai" else "english"
+        row = by_language[language]
+        row["total"] += 1
+        if doc.get("review_status") == "current":
+            row["current"] += 1
+        else:
+            row["outdated"] += 1
+        if doc.get("link_status") == "broken":
+            row["broken_links"] += 1
+        from .RAG_Reliability import days_until_review_due
+
+        remaining = days_until_review_due(doc.get("review_due_on"))
+        if remaining is not None and remaining <= REVIEW_WARNING_DAYS:
+            if remaining >= 0:
+                row["due_soon"] += 1
+            warnings.append(
+                {
+                    "id": doc.get("id"),
+                    "language": language,
+                    "title": str(doc.get("title", ""))[:120],
+                    "source_owner": doc.get("source_owner") or DEFAULT_SOURCE_OWNER,
+                    "reviewed_on": doc.get("reviewed_on"),
+                    "review_due_on": doc.get("review_due_on"),
+                    "days_remaining": remaining,
+                    "status": "overdue" if remaining < 0 else "due_soon",
+                }
+            )
+    warnings.sort(key=lambda item: (item["days_remaining"], item["id"]))
+    report = {
+        "checked_at": datetime.now(timezone.utc).isoformat(),
+        "review_max_age_days": REVIEW_MAX_AGE_DAYS,
+        "review_warning_days": REVIEW_WARNING_DAYS,
+        "by_language": by_language,
+        "warning_count": len(warnings),
+        "warnings": warnings[:50],
+        "approval_gate": "approved_for_rag=yes required for index inclusion",
+        "human_approval_required": True,
+    }
+    if write_report:
+        temp_path = FRESHNESS_REPORT_PATH.with_suffix(".json.tmp")
+        with temp_path.open("w", encoding="utf-8") as handle:
+            json.dump(report, handle, ensure_ascii=False, indent=2)
+        os.replace(temp_path, FRESHNESS_REPORT_PATH)
+    return report
+
+
+def corpus_language_counts() -> dict[str, Any]:
+    """Count approved knowledge rows independently for English and Thai."""
+    files, docs = _read_approved_documents()
+    counts = {"english": 0, "thai": 0}
+    categories: dict[str, dict[str, int]] = {"english": {}, "thai": {}}
+    for doc in docs:
+        language = "thai" if doc.get("language") == "thai" else "english"
+        counts[language] += 1
+        category = str(doc.get("category") or "unknown")
+        categories[language][category] = categories[language].get(category, 0) + 1
+    return {
+        "files": [path.name for path in files],
+        "counts": counts,
+        "categories": categories,
+        "parity_gap": abs(counts["english"] - counts["thai"]),
+    }
 
 
 def _request_citation(url: str, timeout: float) -> dict:
@@ -569,6 +671,10 @@ def get_knowledge_governance_status() -> Dict[str, Any]:
         docs,
         warning_days=REVIEW_WARNING_DAYS,
     )
+    try:
+        language_counts = corpus_language_counts()
+    except ValueError:
+        language_counts = {"counts": {"english": 0, "thai": 0}}
     return {
         "ready": index.ntotal > 0 and len(docs) == index.ntotal,
         "entries": len(docs),
@@ -581,10 +687,13 @@ def get_knowledge_governance_status() -> Dict[str, Any]:
         "outdated_entries": sum(bool(doc.get("source_outdated")) for doc in docs),
         "review_expiry_warnings": expiry_warnings[:20],
         "review_expiry_warning_count": len(expiry_warnings),
+        "freshness_monitor": monitor_source_freshness(write_report=False),
+        "corpus_language_counts": language_counts,
         "last_link_check": max(
             (str(doc.get("link_checked_on", "")) for doc in docs),
             default="",
         ),
+        "human_approval_required": True,
     }
 
 

@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "slug": "revenue_costs_profit",
+  "group": "company_evaluation",
+  "tier": "supporting",
+  "module_version": "1.0.0",
+  "title": {
+    "english": "Revenue, costs, and profit",
+    "thai": "รายได้ ต้นทุน และกำไร"
+  },
+  "objective": {
+    "english": "Explain revenue, costs, and profit and use it in a beginner investment decision.",
+    "thai": "อธิบายเรื่องรายได้ ต้นทุน และกำไรและนำไปใช้กับการตัดสินใจลงทุนระดับเริ่มต้น"
+  },
+  "body": {
+    "english": "Revenue records sales, while expenses reflect resources consumed; profit is what remains under accounting rules. Revenue growth can coexist with falling margins, losses, or weak cash collection.\n\nPractice lens: Trace changes in volume, price, product mix, gross margin, and operating costs rather than reading the top line alone.",
+    "thai": "รายได้บันทึกยอดขาย ค่าใช้จ่ายสะท้อนทรัพยากรที่ใช้ และกำไรคือส่วนที่เหลือตามกติกาบัญชี รายได้โตอาจเกิดพร้อมอัตรากำไรลด ขาดทุน หรือเก็บเงินสดได้น้อย\n\nแนวทางฝึกใช้: ติดตามปริมาณ ราคา ส่วนผสมสินค้า อัตรากำไรขั้นต้น และค่าใช้จ่ายดำเนินงาน ไม่อ่านเพียงยอดรายได้"
+  },
+  "why_it_matters": {
+    "english": "Trace changes in volume, price, product mix, gross margin, and operating costs rather than reading the top line alone.",
+    "thai": "ติดตามปริมาณ ราคา ส่วนผสมสินค้า อัตรากำไรขั้นต้น และค่าใช้จ่ายดำเนินงาน ไม่อ่านเพียงยอดรายได้"
+  },
+  "terms": {
+    "english": {
+      "Operating margin": "Operating profit divided by revenue.",
+      "Decision check": "Trace changes in volume, price, product mix, gross margin, and operating costs rather than reading the top line alone."
+    },
+    "thai": {
+      "อัตรากำไรจากการดำเนินงาน (Operating margin)": "กำไรจากการดำเนินงานหารด้วยรายได้",
+      "จุดตรวจการตัดสินใจ (Decision check)": "ติดตามปริมาณ ราคา ส่วนผสมสินค้า อัตรากำไรขั้นต้น และค่าใช้จ่ายดำเนินงาน ไม่อ่านเพียงยอดรายได้"
+    }
+  },
+  "legacy_quiz": {
+    "question": {
+      "english": "Which statement best applies the lesson on revenue, costs, and profit?",
+      "thai": "ข้อใดนำแนวคิดเรื่องรายได้ ต้นทุน และกำไรไปใช้ได้เหมาะสมที่สุด?"
+    },
+    "options": {
+      "english": [
+        "Use only the most recent result and ignore the original purpose.",
+        "Assume this concept removes uncertainty and guarantees a profit.",
+        "Trace changes in volume, price, product mix, gross margin, and operating costs rather than reading the top line alone."
+      ],
+      "thai": [
+        "ใช้เฉพาะผลลัพธ์ล่าสุดและไม่สนใจจุดประสงค์เดิม",
+        "ถือว่าแนวคิดนี้ขจัดความไม่แน่นอนและรับประกันกำไร",
+        "ติดตามปริมาณ ราคา ส่วนผสมสินค้า อัตรากำไรขั้นต้น และค่าใช้จ่ายดำเนินงาน ไม่อ่านเพียงยอดรายได้"
+      ]
+    },
+    "explanation": {
+      "english": "Correct — Trace changes in volume, price, product mix, gross margin, and operating costs rather than reading the top line alone.",
+      "thai": "ถูกต้อง — ติดตามปริมาณ ราคา ส่วนผสมสินค้า อัตรากำไรขั้นต้น และค่าใช้จ่ายดำเนินงาน ไม่อ่านเพียงยอดรายได้"
+    },
+    "correct": 2
+  },
+  "question_bank": [
+    {
+      "id": "revenue_costs_profit-concept",
+      "applied": false,
+      "english": {
+        "question": "Which statement accurately summarizes revenue, costs, and profit?",
+        "options": [
+          "Revenue records sales, while expenses reflect resources consumed; profit is what remains under accounting rules. Revenue growth can coexist with falling margins, losses, or weak cash collection.",
+          "Only the latest outcome matters; the original purpose can be ignored.",
+          "Understanding this topic guarantees that an investment will be profitable."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Revenue records sales, while expenses reflect resources consumed; profit is what remains under accounting rules. Revenue growth can coexist with falling margins, losses, or weak cash collection.",
+          "This is incorrect because a recent outcome cannot replace the goal, evidence, and original decision context.",
+          "This is incorrect because education improves a process but never removes uncertainty or guarantees profit."
+        ]
+      },
+      "thai": {
+        "question": "ข้อใดสรุปเรื่องรายได้ ต้นทุน และกำไรได้ถูกต้อง?",
+        "options": [
+          "รายได้บันทึกยอดขาย ค่าใช้จ่ายสะท้อนทรัพยากรที่ใช้ และกำไรคือส่วนที่เหลือตามกติกาบัญชี รายได้โตอาจเกิดพร้อมอัตรากำไรลด ขาดทุน หรือเก็บเงินสดได้น้อย",
+          "ดูเฉพาะผลล่าสุดก็พอ และไม่ต้องสนใจจุดประสงค์เดิม",
+          "เมื่อเข้าใจเรื่องนี้แล้ว การลงทุนจะมีกำไรแน่นอน"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง รายได้บันทึกยอดขาย ค่าใช้จ่ายสะท้อนทรัพยากรที่ใช้ และกำไรคือส่วนที่เหลือตามกติกาบัญชี รายได้โตอาจเกิดพร้อมอัตรากำไรลด ขาดทุน หรือเก็บเงินสดได้น้อย",
+          "ยังไม่ถูก เพราะผลล่าสุดไม่สามารถแทนเป้าหมาย หลักฐาน และบริบทตอนตัดสินใจได้",
+          "ยังไม่ถูก เพราะความรู้ช่วยให้กระบวนการดีขึ้น แต่ไม่ขจัดความไม่แน่นอนหรือรับประกันกำไร"
+        ]
+      }
+    },
+    {
+      "id": "revenue_costs_profit-decision",
+      "applied": true,
+      "english": {
+        "question": "A beginner is making a decision involving revenue, costs, and profit. What is the strongest next step?",
+        "options": [
+          "Trace changes in volume, price, product mix, gross margin, and operating costs rather than reading the top line alone.",
+          "Act immediately because waiting means the opportunity is certainly lost.",
+          "Copy the most profitable-looking person without checking whether their goal and risks differ."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Trace changes in volume, price, product mix, gross margin, and operating costs rather than reading the top line alone.",
+          "Urgency is not evidence. A sound process leaves room to check the purpose, risks, and missing information.",
+          "Another person's outcome does not establish that the same choice fits this learner's goal, horizon, or capacity."
+        ]
+      },
+      "thai": {
+        "question": "ผู้เริ่มต้นกำลังตัดสินใจเกี่ยวกับรายได้ ต้นทุน และกำไร ขั้นตอนใดเหมาะสมที่สุด?",
+        "options": [
+          "ติดตามปริมาณ ราคา ส่วนผสมสินค้า อัตรากำไรขั้นต้น และค่าใช้จ่ายดำเนินงาน ไม่อ่านเพียงยอดรายได้",
+          "ลงมือทันที เพราะการรอหมายถึงพลาดโอกาสแน่นอน",
+          "ทำตามคนที่ดูมีกำไรมากที่สุดโดยไม่ตรวจว่าเป้าหมายและความเสี่ยงต่างกันหรือไม่"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง ติดตามปริมาณ ราคา ส่วนผสมสินค้า อัตรากำไรขั้นต้น และค่าใช้จ่ายดำเนินงาน ไม่อ่านเพียงยอดรายได้",
+          "ความเร่งไม่ใช่หลักฐาน กระบวนการที่ดีต้องเหลือเวลาให้ตรวจเป้าหมาย ความเสี่ยง และข้อมูลที่ขาด",
+          "ผลของคนอื่นไม่ได้พิสูจน์ว่าทางเลือกเดียวกันเหมาะกับเป้าหมาย กรอบเวลา หรือความสามารถรับความเสี่ยงของผู้เรียน"
+        ]
+      }
+    },
+    {
+      "id": "revenue_costs_profit-term",
+      "applied": false,
+      "english": {
+        "question": "In this lesson, what does “Operating margin” mean?",
+        "options": [
+          "Operating profit divided by revenue.",
+          "A promise that the investment cannot lose money.",
+          "A label for whichever asset rose most recently."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Operating margin means: Operating profit divided by revenue.",
+          "No key term in this curriculum promises safety or a guaranteed return.",
+          "A recent price move does not define this term or establish future value."
+        ]
+      },
+      "thai": {
+        "question": "ในบทนี้ “อัตรากำไรจากการดำเนินงาน” หมายถึงอะไร?",
+        "options": [
+          "กำไรจากการดำเนินงานหารด้วยรายได้",
+          "คำสัญญาว่าการลงทุนจะไม่ขาดทุน",
+          "ชื่อเรียกสินทรัพย์ใดก็ตามที่เพิ่งขึ้นมากที่สุด"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง อัตรากำไรจากการดำเนินงาน หมายถึง: กำไรจากการดำเนินงานหารด้วยรายได้",
+          "คำศัพท์สำคัญในหลักสูตรนี้ไม่มีคำใดรับประกันความปลอดภัยหรือผลตอบแทน",
+          "การเปลี่ยนราคาล่าสุดไม่ได้กำหนดความหมายของคำนี้หรือพิสูจน์มูลค่าอนาคต"
+        ]
+      }
+    },
+    {
+      "id": "revenue_costs_profit-scenario",
+      "applied": true,
+      "english": {
+        "question": "A fictional market event creates uncertainty around revenue, costs, and profit. Which response best protects the quality of the decision?",
+        "options": [
+          "Pause and apply this check: Trace changes in volume, price, product mix, gross margin, and operating costs rather than reading the top line alone.",
+          "Increase the position until a previous loss has been recovered.",
+          "Treat a lucky gain as proof that no further review is needed."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. The scenario should be handled through a repeatable check: Trace changes in volume, price, product mix, gross margin, and operating costs rather than reading the top line alone.",
+          "Increasing exposure to recover a loss changes risk without improving the evidence.",
+          "A lucky result does not prove that the process was sound or that the risk disappeared."
+        ]
+      },
+      "thai": {
+        "question": "เหตุการณ์ตลาดสมมติสร้างความไม่แน่นอนเกี่ยวกับรายได้ ต้นทุน และกำไร การตอบสนองใดรักษาคุณภาพการตัดสินใจได้ดีที่สุด?",
+        "options": [
+          "หยุดและใช้จุดตรวจนี้: ติดตามปริมาณ ราคา ส่วนผสมสินค้า อัตรากำไรขั้นต้น และค่าใช้จ่ายดำเนินงาน ไม่อ่านเพียงยอดรายได้",
+          "เพิ่มขนาดสถานะจนกว่าจะเอาขาดทุนครั้งก่อนคืนมาได้",
+          "ถือว่ากำไรจากโชคพิสูจน์แล้วว่าไม่ต้องทบทวนอีก"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง ควรรับมือสถานการณ์ด้วยจุดตรวจที่ทำซ้ำได้: ติดตามปริมาณ ราคา ส่วนผสมสินค้า อัตรากำไรขั้นต้น และค่าใช้จ่ายดำเนินงาน ไม่อ่านเพียงยอดรายได้",
+          "การเพิ่มความเสี่ยงเพื่อเอาขาดทุนคืนเปลี่ยนระดับความเสี่ยงโดยไม่ได้ทำให้หลักฐานดีขึ้น",
+          "ผลกำไรจากโชคไม่ได้พิสูจน์ว่ากระบวนการดีหรือความเสี่ยงหายไป"
+        ]
+      }
+    }
+  ]
+}

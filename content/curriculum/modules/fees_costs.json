@@ -1,0 +1,256 @@
+{
+  "schema_version": 1,
+  "slug": "fees_costs",
+  "group": "portfolio_skills",
+  "tier": "core",
+  "module_version": "1.1.0",
+  "title": {
+    "english": "Fees and transaction costs",
+    "thai": "ค่าธรรมเนียมและต้นทุนธุรกรรม"
+  },
+  "objective": {
+    "english": "Explain fees and transaction costs and use it in a beginner investment decision.",
+    "thai": "อธิบายเรื่องค่าธรรมเนียมและต้นทุนธุรกรรมและนำไปใช้กับการตัดสินใจลงทุนระดับเริ่มต้น"
+  },
+  "body": {
+    "english": "Costs include management fees, commissions, spreads, slippage, taxes, and sometimes currency conversion. Repeated small costs compound against wealth and can turn frequent activity into underperformance.\n\nPractice lens: Compare total cost in money and percentage over the expected holding period, not just the most visible fee.\n\n**Deep practice**\n1. Explain in your own words: What problem does fees and transaction costs help you solve?\n2. Name one decision you would change after learning this.\n3. Name one unfamiliar situation where the same check still applies.",
+    "thai": "ต้นทุนรวมค่าบริหาร ค่านายหน้า ส่วนต่างราคา สลิปเพจ ภาษี และบางครั้งค่าแปลงสกุลเงิน ต้นทุนเล็กที่เกิดซ้ำทบลดความมั่งคั่งและอาจทำให้การซื้อขายบ่อยด้อยผล\n\nแนวทางฝึกใช้: เปรียบเทียบต้นทุนรวมทั้งจำนวนเงินและร้อยละตลอดช่วงถือ ไม่ดูเฉพาะค่าที่เห็นชัดที่สุด\n\n**แบบฝึกเชิงลึก**\n1. อธิบายด้วยคำของคุณเอง: บทนี้ช่วยแก้ปัญหาอะไร?\n2. ระบุการตัดสินใจหนึ่งอย่างที่คุณจะเปลี่ยนหลังเรียนบทนี้\n3. ยกสถานการณ์ที่ไม่คุ้นเคยหนึ่งอย่างที่ยังใช้จุดตรวจเดียวกันได้"
+  },
+  "why_it_matters": {
+    "english": "Compare total cost in money and percentage over the expected holding period, not just the most visible fee.",
+    "thai": "เปรียบเทียบต้นทุนรวมทั้งจำนวนเงินและร้อยละตลอดช่วงถือ ไม่ดูเฉพาะค่าที่เห็นชัดที่สุด"
+  },
+  "terms": {
+    "english": {
+      "Expense ratio": "A fund's recurring operating costs expressed as a percentage of assets.",
+      "Decision check": "Compare total cost in money and percentage over the expected holding period, not just the most visible fee."
+    },
+    "thai": {
+      "อัตราค่าใช้จ่าย (Expense ratio)": "ค่าใช้จ่ายดำเนินงานประจำของกองทุนคิดเป็นร้อยละของสินทรัพย์",
+      "จุดตรวจการตัดสินใจ (Decision check)": "เปรียบเทียบต้นทุนรวมทั้งจำนวนเงินและร้อยละตลอดช่วงถือ ไม่ดูเฉพาะค่าที่เห็นชัดที่สุด"
+    }
+  },
+  "legacy_quiz": {
+    "question": {
+      "english": "Which statement best applies the lesson on fees and transaction costs?",
+      "thai": "ข้อใดนำแนวคิดเรื่องค่าธรรมเนียมและต้นทุนธุรกรรมไปใช้ได้เหมาะสมที่สุด?"
+    },
+    "options": {
+      "english": [
+        "Use only the most recent result and ignore the original purpose.",
+        "Assume this concept removes uncertainty and guarantees a profit.",
+        "Compare total cost in money and percentage over the expected holding period, not just the most visible fee."
+      ],
+      "thai": [
+        "ใช้เฉพาะผลลัพธ์ล่าสุดและไม่สนใจจุดประสงค์เดิม",
+        "ถือว่าแนวคิดนี้ขจัดความไม่แน่นอนและรับประกันกำไร",
+        "เปรียบเทียบต้นทุนรวมทั้งจำนวนเงินและร้อยละตลอดช่วงถือ ไม่ดูเฉพาะค่าที่เห็นชัดที่สุด"
+      ]
+    },
+    "explanation": {
+      "english": "Correct — Compare total cost in money and percentage over the expected holding period, not just the most visible fee.",
+      "thai": "ถูกต้อง — เปรียบเทียบต้นทุนรวมทั้งจำนวนเงินและร้อยละตลอดช่วงถือ ไม่ดูเฉพาะค่าที่เห็นชัดที่สุด"
+    },
+    "correct": 2
+  },
+  "question_bank": [
+    {
+      "id": "fees_costs-concept",
+      "kind": "concept",
+      "applied": false,
+      "english": {
+        "question": "Which statement best captures fees and costs?",
+        "options": [
+          "Explicit and hidden costs that reduce net compounding over time",
+          "This topic guarantees profits if memorized.",
+          "Only the most recent price move defines this topic."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. explicit and hidden costs that reduce net compounding over time.",
+          "Education improves process quality; it never guarantees profit.",
+          "A recent price move is not a definition of the concept."
+        ]
+      },
+      "thai": {
+        "question": "ข้อใดสรุปเรื่องค่าธรรมเนียมและต้นทุนได้ดีที่สุด?",
+        "options": [
+          "ต้นทุนที่เห็นและไม่เห็นซึ่งลดผลทบต้นสุทธิตามเวลา",
+          "ท่องจำหัวข้อนี้แล้วจะได้กำไรแน่นอน",
+          "มีเพียงการเคลื่อนไหวราคาล่าสุดที่กำหนดหัวข้อนี้"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง ต้นทุนที่เห็นและไม่เห็นซึ่งลดผลทบต้นสุทธิตามเวลา",
+          "ความรู้ช่วยกระบวนการ แต่ไม่รับประกันกำไร",
+          "ราคาล่าสุดไม่ได้ให้คำจำกัดความของแนวคิด"
+        ]
+      }
+    },
+    {
+      "id": "fees_costs-term",
+      "kind": "term",
+      "applied": false,
+      "english": {
+        "question": "What does the core term for fees and costs emphasize?",
+        "options": [
+          "Explicit and hidden costs that reduce net compounding over time",
+          "A promise that losses are impossible.",
+          "A ranking of other people's wealth."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. explicit and hidden costs that reduce net compounding over time.",
+          "No curriculum term promises zero loss.",
+          "Other people's wealth is not the definition."
+        ]
+      },
+      "thai": {
+        "question": "คำศัพท์หลักของเรื่องค่าธรรมเนียมและต้นทุนเน้นอะไร?",
+        "options": [
+          "ต้นทุนที่เห็นและไม่เห็นซึ่งลดผลทบต้นสุทธิตามเวลา",
+          "คำสัญญาว่าจะไม่ขาดทุน",
+          "การจัดอันดับความมั่งคั่งของคนอื่น"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง ต้นทุนที่เห็นและไม่เห็นซึ่งลดผลทบต้นสุทธิตามเวลา",
+          "คำศัพท์ในหลักสูตรไม่ได้รับประกันว่าไม่ขาดทุน",
+          "ความมั่งคั่งของคนอื่นไม่ใช่คำจำกัดความ"
+        ]
+      }
+    },
+    {
+      "id": "fees_costs-numerical",
+      "kind": "numerical",
+      "applied": true,
+      "english": {
+        "question": "Numerical check for fees and costs: which reading is sound?",
+        "options": [
+          "A 1% annual fee on ฿100,000 is about ฿1,000 per year before considering compounding drag",
+          "Ignore the numbers and copy the loudest tip.",
+          "Treat any large positive number as proof the risk disappeared."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. A 1% annual fee on ฿100,000 is about ฿1,000 per year before considering compounding drag.",
+          "Loud tips are not calculations.",
+          "A large positive number can still hide capacity and process failures."
+        ]
+      },
+      "thai": {
+        "question": "จุดตรวจเชิงตัวเลขเรื่องค่าธรรมเนียมและต้นทุน: ข้อใดสมเหตุสมผล?",
+        "options": [
+          "ค่าธรรมเนียม 1% ต่อปีบน 100,000 บาทประมาณ 1,000 บาทต่อปี ยังไม่รวมผลกัดการทบต้น",
+          "ไม่ต้องดูตัวเลข แค่ทำตามคำแนะนำที่ดังที่สุด",
+          "ถือว่าตัวเลขบวกมาก ๆ พิสูจน์ว่าความเสี่ยงหายไป"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง ค่าธรรมเนียม 1% ต่อปีบน 100,000 บาทประมาณ 1,000 บาทต่อปี ยังไม่รวมผลกัดการทบต้น",
+          "คำแนะนำที่ดังไม่ใช่การคำนวณ",
+          "ตัวเลขบวกมากยังซ่อนความล้มเหลวของความสามารถรับความเสี่ยงและกระบวนการได้"
+        ]
+      }
+    },
+    {
+      "id": "fees_costs-document",
+      "kind": "document",
+      "applied": true,
+      "english": {
+        "question": "A fictional one-page summary about fees and costs lists a claim without sources. What should you do?",
+        "options": [
+          "Pause, demand verifiable evidence, and refuse to act on unsourced urgency.",
+          "Trust the page because it uses confident language.",
+          "Share it immediately so others can act first."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Document-based practice starts with evidence quality.",
+          "Confidence is not a source.",
+          "Speed without verification spreads risk."
+        ]
+      },
+      "thai": {
+        "question": "สรุปหนึ่งหน้าสมมติเรื่องค่าธรรมเนียมและต้นทุนมีคำกล่าวอ้างโดยไม่มีแหล่ง ควรทำอย่างไร?",
+        "options": [
+          "หยุด ขอหลักฐานตรวจสอบได้ และไม่ลงมือเพราะความเร่งที่ไม่มีแหล่ง",
+          "เชื่อหน้ากระดาษเพราะใช้ภาษามั่นใจ",
+          "แชร์ทันทีเพื่อให้คนอื่นลงมือก่อน"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง แบบฝึกจากเอกสารเริ่มที่คุณภาพหลักฐาน",
+          "ความมั่นใจไม่ใช่แหล่งอ้างอิง",
+          "ความเร็วโดยไม่ตรวจคือการกระจายความเสี่ยง"
+        ]
+      }
+    },
+    {
+      "id": "fees_costs-applied",
+      "kind": "applied",
+      "applied": true,
+      "english": {
+        "question": "When making a beginner decision involving fees and costs, what is the strongest next step?",
+        "options": [
+          "Apply the lesson check: explicit and hidden costs that reduce net compounding over time.",
+          "Act immediately so you do not ‘miss out’.",
+          "Copy another person's portfolio without comparing goals."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Use a repeatable check: explicit and hidden costs that reduce net compounding over time.",
+          "FOMO is not evidence.",
+          "Another person's portfolio may not match your horizon or capacity."
+        ]
+      },
+      "thai": {
+        "question": "เมื่อตัดสินใจระดับเริ่มต้นเกี่ยวกับค่าธรรมเนียมและต้นทุน ขั้นตอนใดแข็งแรงที่สุด?",
+        "options": [
+          "ใช้จุดตรวจของบท: ต้นทุนที่เห็นและไม่เห็นซึ่งลดผลทบต้นสุทธิตามเวลา",
+          "ลงมือทันทีเพื่อไม่ให้ ‘พลาดโอกาส’",
+          "ก็อปพอร์ตคนอื่นโดยไม่เทียบเป้าหมาย"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง ใช้จุดตรวจที่ทำซ้ำได้: ต้นทุนที่เห็นและไม่เห็นซึ่งลดผลทบต้นสุทธิตามเวลา",
+          "ความกลัวพลาดไม่ใช่หลักฐาน",
+          "พอร์ตของคนอื่นอาจไม่เข้ากับกรอบเวลาหรือความสามารถของคุณ"
+        ]
+      }
+    },
+    {
+      "id": "fees_costs-transfer",
+      "kind": "transfer",
+      "applied": true,
+      "english": {
+        "question": "You later meet an unfamiliar product marketed with fees and costs-sounding claims. Which transfer is best?",
+        "options": [
+          "Reuse the same check—explicit and hidden costs that reduce net compounding over time—and refuse action you cannot explain under a loss.",
+          "Assume the new label resets all previous risk lessons.",
+          "Skip reflections because transfer situations are exempt."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Transfer means applying the same process to a new surface.",
+          "New labels do not erase risk principles.",
+          "Unfamiliar scenarios need more reflection, not less."
+        ]
+      },
+      "thai": {
+        "question": "คุณเจอผลิตภัณฑ์ใหม่ที่โฆษณาด้วยถ้อยคำคล้ายค่าธรรมเนียมและต้นทุน การโอนใช้ใดดีที่สุด?",
+        "options": [
+          "ใช้จุดตรวจเดิม—ต้นทุนที่เห็นและไม่เห็นซึ่งลดผลทบต้นสุทธิตามเวลา—และไม่ลงมือถ้าอธิบายตอนขาดทุนไม่ได้",
+          "ถือว่าชื่อใหม่ล้างบทเรียนความเสี่ยงทั้งหมด",
+          "ข้ามการสะท้อนคิด เพราะสถานการณ์โอนใช้ได้รับการยกเว้น"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง การโอนใช้คือการใช้กระบวนการเดิมกับหน้าตาใหม่",
+          "ป้ายใหม่ไม่ได้ลบหลักความเสี่ยง",
+          "สถานการณ์ไม่คุ้นเคยต้องการการสะท้อนคิดมากขึ้น ไม่ใช่น้อยลง"
+        ]
+      }
+    }
+  ]
+}

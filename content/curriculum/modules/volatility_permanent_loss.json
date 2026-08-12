@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "slug": "volatility_permanent_loss",
+  "group": "risk_behavior",
+  "tier": "supporting",
+  "module_version": "1.0.0",
+  "title": {
+    "english": "Volatility versus permanent loss",
+    "thai": "ความผันผวนเทียบกับการสูญเสียถาวร"
+  },
+  "objective": {
+    "english": "Explain volatility versus permanent loss and use it in a beginner investment decision.",
+    "thai": "อธิบายเรื่องความผันผวนเทียบกับการสูญเสียถาวรและนำไปใช้กับการตัดสินใจลงทุนระดับเริ่มต้น"
+  },
+  "body": {
+    "english": "Volatility describes variation in price; permanent loss occurs when capital cannot recover because value was destroyed, an asset defaulted, dilution persisted, or the investor was forced to sell. They overlap but are not identical.\n\nPractice lens: Ask whether the thesis and financial capacity survived, and whether the holding period is truly flexible, before labeling a fall temporary.",
+    "thai": "ความผันผวนบอกการแกว่งราคา ส่วนการสูญเสียถาวรเกิดเมื่อทุนฟื้นไม่ได้เพราะมูลค่าถูกทำลาย ผิดนัด เพิ่มหุ้นต่อเนื่อง หรือถูกบังคับขาย ทั้งสองเกี่ยวข้องแต่ไม่เหมือนกัน\n\nแนวทางฝึกใช้: ถามว่าสมมติฐานและฐานะการเงินยังอยู่หรือไม่ และระยะถือยืดหยุ่นจริงหรือไม่ ก่อนเรียกการลดลงว่าชั่วคราว"
+  },
+  "why_it_matters": {
+    "english": "Ask whether the thesis and financial capacity survived, and whether the holding period is truly flexible, before labeling a fall temporary.",
+    "thai": "ถามว่าสมมติฐานและฐานะการเงินยังอยู่หรือไม่ และระยะถือยืดหยุ่นจริงหรือไม่ ก่อนเรียกการลดลงว่าชั่วคราว"
+  },
+  "terms": {
+    "english": {
+      "Permanent loss": "Capital impairment that cannot reasonably be recovered.",
+      "Decision check": "Ask whether the thesis and financial capacity survived, and whether the holding period is truly flexible, before labeling a fall temporary."
+    },
+    "thai": {
+      "การสูญเสียถาวร (Permanent loss)": "ความเสียหายของเงินทุนที่ไม่สามารถคาดหวังว่าจะฟื้นได้อย่างสมเหตุผล",
+      "จุดตรวจการตัดสินใจ (Decision check)": "ถามว่าสมมติฐานและฐานะการเงินยังอยู่หรือไม่ และระยะถือยืดหยุ่นจริงหรือไม่ ก่อนเรียกการลดลงว่าชั่วคราว"
+    }
+  },
+  "legacy_quiz": {
+    "question": {
+      "english": "Which statement best applies the lesson on volatility versus permanent loss?",
+      "thai": "ข้อใดนำแนวคิดเรื่องความผันผวนเทียบกับการสูญเสียถาวรไปใช้ได้เหมาะสมที่สุด?"
+    },
+    "options": {
+      "english": [
+        "Use only the most recent result and ignore the original purpose.",
+        "Assume this concept removes uncertainty and guarantees a profit.",
+        "Ask whether the thesis and financial capacity survived, and whether the holding period is truly flexible, before labeling a fall temporary."
+      ],
+      "thai": [
+        "ใช้เฉพาะผลลัพธ์ล่าสุดและไม่สนใจจุดประสงค์เดิม",
+        "ถือว่าแนวคิดนี้ขจัดความไม่แน่นอนและรับประกันกำไร",
+        "ถามว่าสมมติฐานและฐานะการเงินยังอยู่หรือไม่ และระยะถือยืดหยุ่นจริงหรือไม่ ก่อนเรียกการลดลงว่าชั่วคราว"
+      ]
+    },
+    "explanation": {
+      "english": "Correct — Ask whether the thesis and financial capacity survived, and whether the holding period is truly flexible, before labeling a fall temporary.",
+      "thai": "ถูกต้อง — ถามว่าสมมติฐานและฐานะการเงินยังอยู่หรือไม่ และระยะถือยืดหยุ่นจริงหรือไม่ ก่อนเรียกการลดลงว่าชั่วคราว"
+    },
+    "correct": 2
+  },
+  "question_bank": [
+    {
+      "id": "volatility_permanent_loss-concept",
+      "applied": false,
+      "english": {
+        "question": "Which statement accurately summarizes volatility versus permanent loss?",
+        "options": [
+          "Volatility describes variation in price; permanent loss occurs when capital cannot recover because value was destroyed, an asset defaulted, dilution persisted, or the investor was forced to sell. They overlap but are not identical.",
+          "Only the latest outcome matters; the original purpose can be ignored.",
+          "Understanding this topic guarantees that an investment will be profitable."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Volatility describes variation in price; permanent loss occurs when capital cannot recover because value was destroyed, an asset defaulted, dilution persisted, or the investor was forced to sell. They overlap but are not identical.",
+          "This is incorrect because a recent outcome cannot replace the goal, evidence, and original decision context.",
+          "This is incorrect because education improves a process but never removes uncertainty or guarantees profit."
+        ]
+      },
+      "thai": {
+        "question": "ข้อใดสรุปเรื่องความผันผวนเทียบกับการสูญเสียถาวรได้ถูกต้อง?",
+        "options": [
+          "ความผันผวนบอกการแกว่งราคา ส่วนการสูญเสียถาวรเกิดเมื่อทุนฟื้นไม่ได้เพราะมูลค่าถูกทำลาย ผิดนัด เพิ่มหุ้นต่อเนื่อง หรือถูกบังคับขาย ทั้งสองเกี่ยวข้องแต่ไม่เหมือนกัน",
+          "ดูเฉพาะผลล่าสุดก็พอ และไม่ต้องสนใจจุดประสงค์เดิม",
+          "เมื่อเข้าใจเรื่องนี้แล้ว การลงทุนจะมีกำไรแน่นอน"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง ความผันผวนบอกการแกว่งราคา ส่วนการสูญเสียถาวรเกิดเมื่อทุนฟื้นไม่ได้เพราะมูลค่าถูกทำลาย ผิดนัด เพิ่มหุ้นต่อเนื่อง หรือถูกบังคับขาย ทั้งสองเกี่ยวข้องแต่ไม่เหมือนกัน",
+          "ยังไม่ถูก เพราะผลล่าสุดไม่สามารถแทนเป้าหมาย หลักฐาน และบริบทตอนตัดสินใจได้",
+          "ยังไม่ถูก เพราะความรู้ช่วยให้กระบวนการดีขึ้น แต่ไม่ขจัดความไม่แน่นอนหรือรับประกันกำไร"
+        ]
+      }
+    },
+    {
+      "id": "volatility_permanent_loss-decision",
+      "applied": true,
+      "english": {
+        "question": "A beginner is making a decision involving volatility versus permanent loss. What is the strongest next step?",
+        "options": [
+          "Ask whether the thesis and financial capacity survived, and whether the holding period is truly flexible, before labeling a fall temporary.",
+          "Act immediately because waiting means the opportunity is certainly lost.",
+          "Copy the most profitable-looking person without checking whether their goal and risks differ."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Ask whether the thesis and financial capacity survived, and whether the holding period is truly flexible, before labeling a fall temporary.",
+          "Urgency is not evidence. A sound process leaves room to check the purpose, risks, and missing information.",
+          "Another person's outcome does not establish that the same choice fits this learner's goal, horizon, or capacity."
+        ]
+      },
+      "thai": {
+        "question": "ผู้เริ่มต้นกำลังตัดสินใจเกี่ยวกับความผันผวนเทียบกับการสูญเสียถาวร ขั้นตอนใดเหมาะสมที่สุด?",
+        "options": [
+          "ถามว่าสมมติฐานและฐานะการเงินยังอยู่หรือไม่ และระยะถือยืดหยุ่นจริงหรือไม่ ก่อนเรียกการลดลงว่าชั่วคราว",
+          "ลงมือทันที เพราะการรอหมายถึงพลาดโอกาสแน่นอน",
+          "ทำตามคนที่ดูมีกำไรมากที่สุดโดยไม่ตรวจว่าเป้าหมายและความเสี่ยงต่างกันหรือไม่"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง ถามว่าสมมติฐานและฐานะการเงินยังอยู่หรือไม่ และระยะถือยืดหยุ่นจริงหรือไม่ ก่อนเรียกการลดลงว่าชั่วคราว",
+          "ความเร่งไม่ใช่หลักฐาน กระบวนการที่ดีต้องเหลือเวลาให้ตรวจเป้าหมาย ความเสี่ยง และข้อมูลที่ขาด",
+          "ผลของคนอื่นไม่ได้พิสูจน์ว่าทางเลือกเดียวกันเหมาะกับเป้าหมาย กรอบเวลา หรือความสามารถรับความเสี่ยงของผู้เรียน"
+        ]
+      }
+    },
+    {
+      "id": "volatility_permanent_loss-term",
+      "applied": false,
+      "english": {
+        "question": "In this lesson, what does “Permanent loss” mean?",
+        "options": [
+          "Capital impairment that cannot reasonably be recovered.",
+          "A promise that the investment cannot lose money.",
+          "A label for whichever asset rose most recently."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Permanent loss means: Capital impairment that cannot reasonably be recovered.",
+          "No key term in this curriculum promises safety or a guaranteed return.",
+          "A recent price move does not define this term or establish future value."
+        ]
+      },
+      "thai": {
+        "question": "ในบทนี้ “การสูญเสียถาวร” หมายถึงอะไร?",
+        "options": [
+          "ความเสียหายของเงินทุนที่ไม่สามารถคาดหวังว่าจะฟื้นได้อย่างสมเหตุผล",
+          "คำสัญญาว่าการลงทุนจะไม่ขาดทุน",
+          "ชื่อเรียกสินทรัพย์ใดก็ตามที่เพิ่งขึ้นมากที่สุด"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง การสูญเสียถาวร หมายถึง: ความเสียหายของเงินทุนที่ไม่สามารถคาดหวังว่าจะฟื้นได้อย่างสมเหตุผล",
+          "คำศัพท์สำคัญในหลักสูตรนี้ไม่มีคำใดรับประกันความปลอดภัยหรือผลตอบแทน",
+          "การเปลี่ยนราคาล่าสุดไม่ได้กำหนดความหมายของคำนี้หรือพิสูจน์มูลค่าอนาคต"
+        ]
+      }
+    },
+    {
+      "id": "volatility_permanent_loss-scenario",
+      "applied": true,
+      "english": {
+        "question": "A fictional market event creates uncertainty around volatility versus permanent loss. Which response best protects the quality of the decision?",
+        "options": [
+          "Pause and apply this check: Ask whether the thesis and financial capacity survived, and whether the holding period is truly flexible, before labeling a fall temporary.",
+          "Increase the position until a previous loss has been recovered.",
+          "Treat a lucky gain as proof that no further review is needed."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. The scenario should be handled through a repeatable check: Ask whether the thesis and financial capacity survived, and whether the holding period is truly flexible, before labeling a fall temporary.",
+          "Increasing exposure to recover a loss changes risk without improving the evidence.",
+          "A lucky result does not prove that the process was sound or that the risk disappeared."
+        ]
+      },
+      "thai": {
+        "question": "เหตุการณ์ตลาดสมมติสร้างความไม่แน่นอนเกี่ยวกับความผันผวนเทียบกับการสูญเสียถาวร การตอบสนองใดรักษาคุณภาพการตัดสินใจได้ดีที่สุด?",
+        "options": [
+          "หยุดและใช้จุดตรวจนี้: ถามว่าสมมติฐานและฐานะการเงินยังอยู่หรือไม่ และระยะถือยืดหยุ่นจริงหรือไม่ ก่อนเรียกการลดลงว่าชั่วคราว",
+          "เพิ่มขนาดสถานะจนกว่าจะเอาขาดทุนครั้งก่อนคืนมาได้",
+          "ถือว่ากำไรจากโชคพิสูจน์แล้วว่าไม่ต้องทบทวนอีก"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง ควรรับมือสถานการณ์ด้วยจุดตรวจที่ทำซ้ำได้: ถามว่าสมมติฐานและฐานะการเงินยังอยู่หรือไม่ และระยะถือยืดหยุ่นจริงหรือไม่ ก่อนเรียกการลดลงว่าชั่วคราว",
+          "การเพิ่มความเสี่ยงเพื่อเอาขาดทุนคืนเปลี่ยนระดับความเสี่ยงโดยไม่ได้ทำให้หลักฐานดีขึ้น",
+          "ผลกำไรจากโชคไม่ได้พิสูจน์ว่ากระบวนการดีหรือความเสี่ยงหายไป"
+        ]
+      }
+    }
+  ]
+}

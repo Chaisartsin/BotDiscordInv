@@ -66,7 +66,8 @@ class PrivacyCommunicationTests(unittest.TestCase):
         finally:
             temporary.cleanup()
         self.assertTrue(Main.intents.guilds)
-        self.assertTrue(Main.intents.members)
+        self.assertFalse(Main.intents.members)
+        self.assertTrue(Main.intents.guilds)
         self.assertFalse(Main.intents.message_content)
         self.assertFalse(Main.intents.presences)
 

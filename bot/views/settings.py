@@ -36,10 +36,13 @@ from ..Data_Management import (
     delete_personal_data,
     export_personal_data,
     export_personal_data_bytes,
+    leave_server_membership,
 )
 from ..User_Data import (
+    choose_archived_portfolio,
     get_all_users,
     get_learning_progress,
+    get_portfolio_migration_state,
     get_user_money,
     get_user_preferences,
     get_user_stats,
@@ -435,6 +438,66 @@ class ExportPreviewConfirmView(OwnedView):
         )
 
 
+class PortfolioArchiveSelect(discord.ui.Select):
+    """Let a migrated learner choose which archived portfolio becomes active."""
+
+    def __init__(self, user_id: int, username: str, language: str, archives: list[dict]):
+        self.user_id = user_id
+        self.username = username
+        self.language = normalize_language(language)
+        options = []
+        for index, archive in enumerate(archives[:25]):
+            guild = archive.get("source_guild_id", "?")
+            trades = archive.get("portfolio_trade_count", 0)
+            money = archive.get("money", 0)
+            label = (
+                f"พอร์ตจากเซิร์ฟเวอร์ {guild}"
+                if self.language == "thai"
+                else f"Portfolio from server {guild}"
+            )
+            options.append(
+                discord.SelectOption(
+                    label=label[:100],
+                    value=str(index),
+                    description=f"${int(money):,} • trades {trades}"[:100],
+                )
+            )
+        super().__init__(
+            placeholder=(
+                "เลือกพอร์ตที่ต้องการใช้ต่อ"
+                if self.language == "thai"
+                else "Choose which portfolio stays active"
+            ),
+            min_values=1,
+            max_values=1,
+            options=options,
+            custom_id="portfolio-archive-choice",
+            row=3,
+        )
+
+    async def callback(self, interaction: Interaction):
+        result = choose_archived_portfolio(
+            self.user_id,
+            self.username,
+            store_path,
+            int(self.values[0]),
+        )
+        preferences = personalized_preferences(self.user_id, self.username)
+        await interaction.response.edit_message(
+            content=(
+                f"ตั้งพอร์ตที่เลือกเป็นพอร์ตหลักแล้ว เงินจำลอง ${result['money']:,}"
+                if self.language == "thai"
+                else f"Active portfolio updated. Simulated cash ${result['money']:,}."
+            ),
+            embed=accessibility_settings_embed(preferences),
+            view=AccessibilitySettingsView(
+                self.user_id,
+                self.username,
+                preferences,
+            ),
+        )
+
+
 class AccessibilityPreferenceSelect(discord.ui.Select):
     def __init__(
         self,
@@ -532,6 +595,11 @@ class DeletePersonalDataConfirmView(OwnedView):
         self.username = username
         self.language = language
         self.confirm.label = tr("delete_confirm", language)
+        self.leave_server.label = (
+            "ออกจากเซิร์ฟเวอร์นี้เท่านั้น"
+            if language == "thai"
+            else "Leave this server only"
+        )
         self.cancel.label = tr("cancel", language)
 
     @discord.ui.button(
@@ -550,32 +618,46 @@ class DeletePersonalDataConfirmView(OwnedView):
             )
             return
         result = delete_personal_data(guild_id, self.user_id)
-        role_removed = False
-        student_role = management_role(interaction.guild, STUDENT_ROLE_NAME)
-        if student_role is not None and student_role in getattr(interaction.user, "roles", ()):
-            try:
-                await interaction.user.remove_roles(
-                    student_role,
-                    reason="User confirmed deletion of Invest Learning Bot data",
-                )
-                role_removed = True
-            except (Forbidden, HTTPException):
-                role_removed = False
         message = (
-            "ลบข้อมูลบัญชี การเรียน พอร์ต ผลตอบรับ คะแนนคำตอบ RAG และบันทึกข้อผิดพลาดในเซิร์ฟเวอร์นี้แล้ว ใช้ `/start` หากต้องการเริ่มใหม่"
+            "ลบบัญชีผู้เรียนแบบโกลบอล ความก้าวหน้า พอร์ต ผลตอบรับ และข้อมูลที่เกี่ยวข้องแล้ว ใช้ `/start` หากต้องการเริ่มใหม่"
             if self.language == "thai"
             else (
-                "Your account, learning, portfolio, feedback, private RAG answer ratings, and error data for this server were deleted. "
+                "Your global learner account, progress, portfolio, feedback, and related data were deleted. "
                 "Use `/start` if you want to begin again."
             )
         )
         if not result["account_deleted"]:
             message += " ไม่พบบัญชีที่บันทึกไว้" if self.language == "thai" else " No saved account was found."
-        if student_role is not None and not role_removed:
+        await interaction.response.edit_message(content=message, embed=None, view=None)
+
+    @discord.ui.button(
+        label="Leave this server only",
+        style=discord.ButtonStyle.secondary,
+        custom_id="personal-data-leave-server",
+    )
+    async def leave_server(self, interaction: Interaction, button: discord.ui.Button):
+        guild_id = getattr(interaction.guild, "id", None)
+        if guild_id is None:
+            await interaction.response.edit_message(
+                content=tr("server_only", self.language),
+                embed=None,
+                view=None,
+            )
+            return
+        result = leave_server_membership(guild_id, self.user_id)
+        message = (
+            "ลบการเป็นสมาชิกเซิร์ฟเวอร์นี้แล้ว ความก้าวหน้าแบบโกลบอลยังอยู่ ใช้ `/start` ที่นี่ได้ทุกเมื่อหากต้องการกลับมามีส่วนร่วม"
+            if self.language == "thai"
+            else (
+                "Your membership in this server was removed. Global learning progress is kept. "
+                "Use `/start` here anytime if you want to participate again."
+            )
+        )
+        if not result.get("membership_removed"):
             message += (
-                " บอตไม่สามารถนำบทบาท Student ออกได้ โปรดติดต่อผู้ดูแล"
+                " ไม่พบการเป็นสมาชิกในเซิร์ฟเวอร์นี้"
                 if self.language == "thai"
-                else " The bot could not remove the Student role; ask an administrator if needed."
+                else " No membership in this server was found."
             )
         await interaction.response.edit_message(content=message, embed=None, view=None)
 
@@ -787,16 +869,29 @@ class AccessibilityDisplaySettingsView(OwnedView):
                     settings_page="display",
                 )
             )
+        migration = get_portfolio_migration_state(user_id, username, store_path)
+        if migration["pending_portfolio_choice"] and migration["archived_portfolios"]:
+            self.add_item(
+                PortfolioArchiveSelect(
+                    user_id,
+                    username,
+                    language,
+                    migration["archived_portfolios"],
+                )
+            )
         self.back_to_settings.label = (
             "กลับการตั้งค่า" if language == "thai" else "Back to settings"
         )
         ranking_hidden = preferences.get("ranking_visibility", "hidden") != "shown"
         self.toggle_rankings.label = (
-            ("แสดงในอันดับ" if ranking_hidden else "ซ่อนจากอันดับ")
+            ("แสดงในอันดับ" if ranking_hidden else "ซ่อนจากอันดับทันที")
             if language == "thai"
-            else ("Show in rankings" if ranking_hidden else "Hide from rankings")
+            else ("Show in rankings" if ranking_hidden else "Hide from rankings now")
         )
         self.toggle_rankings.emoji = "👁️" if ranking_hidden else "🙈"
+        self.leave_server_now.label = (
+            "ออกจากเซิร์ฟเวอร์นี้" if language == "thai" else "Leave this server"
+        )
 
     @discord.ui.button(
         label="Back to settings",
@@ -860,6 +955,11 @@ class AccessibilityDisplaySettingsView(OwnedView):
             store_path,
         ).get("experience_level", "beginner")
         await interaction.response.edit_message(
+            content=(
+                "ซ่อนจากอันดับในเซิร์ฟเวอร์นี้แล้ว"
+                if self.language == "thai"
+                else "You are now hidden from rankings in this server."
+            ),
             embed=accessibility_settings_embed(preferences),
             view=AccessibilityDisplaySettingsView(
                 self.user_id,
@@ -867,6 +967,45 @@ class AccessibilityDisplaySettingsView(OwnedView):
                 preferences,
             ),
         )
+
+    @discord.ui.button(
+        label="Leave this server",
+        emoji="🚪",
+        style=discord.ButtonStyle.danger,
+        custom_id="settings-leave-server-now",
+        row=3,
+    )
+    async def leave_server_now(
+        self,
+        interaction: Interaction,
+        button: discord.ui.Button,
+    ):
+        guild = interaction.guild
+        if guild is None:
+            await interaction.response.send_message(
+                content=(
+                    "ใช้คำสั่งนี้ในเซิร์ฟเวอร์เพื่อออกจากการเป็นสมาชิกบอต"
+                    if self.language == "thai"
+                    else "Use this control inside a server to leave bot membership there."
+                ),
+                ephemeral=True,
+            )
+            return
+        result = leave_server_membership(guild.id, self.user_id)
+        message = (
+            "ออกจากเซิร์ฟเวอร์นี้แล้ว ความก้าวหน้าโกลบอลยังอยู่ "
+            "และจะไม่ปรากฏบนกระดานที่นี่อีก"
+            if self.language == "thai"
+            else "You left this server’s bot membership. Global progress remains, "
+            "and you no longer appear on this server’s board."
+        )
+        if not result.get("membership_removed"):
+            message += (
+                " ไม่พบการเป็นสมาชิกในเซิร์ฟเวอร์นี้"
+                if self.language == "thai"
+                else " No membership in this server was found."
+            )
+        await interaction.response.edit_message(content=message, embed=None, view=None)
 
 
 class ExperienceSettingsView(OwnedView):

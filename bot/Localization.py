@@ -37,12 +37,16 @@ COPY: dict[str, dict[str, str]] = {
         "thai": "ตัวควบคุมนี้ใช้ได้เฉพาะในเซิร์ฟเวอร์ Discord โปรดกลับไปที่เซิร์ฟเวอร์แล้วใช้คำสั่งอีกครั้ง",
     },
     "controls_expired": {
-        "english": "This menu expired to keep your session safe. Run `/{command}` again to open fresh controls; your saved progress was not changed.",
-        "thai": "เมนูนี้หมดอายุเพื่อความปลอดภัย โปรดใช้ `/{command}` อีกครั้งเพื่อเปิดตัวควบคุมใหม่ ความคืบหน้าที่บันทึกไว้ไม่เปลี่ยนแปลง",
+        "english": "These controls expired to keep your session safe. Your saved progress was not changed.\n• Run `/{command}` again to reopen\n• Tutorial and lesson progress resume automatically\n• Use Learning Home → **Continue where I stopped** after `/learn`",
+        "thai": "ตัวควบคุมหมดอายุเพื่อความปลอดภัย ความคืบหน้าที่บันทึกไว้ไม่เปลี่ยน\n• ใช้ `/{command}` อีกครั้งเพื่อเปิดใหม่\n• บทแนะนำและบทเรียนจะกลับมาจุดที่ค้างไว้ให้เอง\n• หลัง `/learn` ใช้ Learning Home → **Continue where I stopped**",
     },
     "controls_recovery_footer": {
-        "english": "If these controls expire, run /{command} again. Saved progress will remain.",
-        "thai": "หากตัวควบคุมหมดอายุ ให้ใช้ /{command} อีกครั้ง ความคืบหน้าที่บันทึกไว้จะยังคงอยู่",
+        "english": "If controls expire, run /{command} again — saved progress and tutorial resume stay intact.",
+        "thai": "หากตัวควบคุมหมดอายุ ให้ใช้ /{command} อีกครั้ง — ความคืบหน้าและการต่อบทแนะนำยังอยู่ครบ",
+    },
+    "start_resume_description": {
+        "english": "Resuming your tutorial from page **{page}**. Progress was saved after each step.",
+        "thai": "กำลังเปิดบทแนะนำต่อจากหน้า **{page}** ระบบบันทึกความคืบหน้าหลังทุกขั้นตอน",
     },
     "unexpected_error": {
         "english": "Something unexpected went wrong; internal details were not shown.\nError ID: `{error_id}` • try `/{command}` again. If it repeats, include this ID in `/help` → **Feedback**.",
@@ -105,17 +109,17 @@ COPY: dict[str, dict[str, str]] = {
         "thai": "อัตราชนะคือจำนวนรอบที่ชนะหารด้วยรอบที่จบทั้งหมด ใช้อธิบายผลจำลองที่ผ่านมาและไม่ได้ทำนายผลในอนาคต",
     },
     "formula_learning_score": {
-        "english": "The learning score combines lessons (40%), reflection quality (20%), risk planning (15%), diversification (10%), and consistent participation (15%). Profit and net worth are not included.",
-        "thai": "คะแนนการเรียนรวมบทเรียน 40% คุณภาพการทบทวน 20% การวางแผนความเสี่ยง 15% การกระจาย 10% และการมีส่วนร่วมสม่ำเสมอ 15% โดยไม่รวมกำไรหรือมูลค่าพอร์ต",
+        "english": "The learning score combines this server’s lessons (40%), reflection quality (25%), risk-plan days (20%), and participation days (15%). Profit, balances, holdings, and other servers are never included.",
+        "thai": "คะแนนการเรียนรวมบทเรียนในเซิร์ฟเวอร์นี้ 40% คุณภาพการทบทวน 25% วันที่มีแผนความเสี่ยง 20% และวันที่เข้าร่วม 15% โดยไม่รวมกำไร ยอดเงิน รายการถือครอง หรือเซิร์ฟเวอร์อื่น",
     },
     "this_command": {"english": "this command", "thai": "คำสั่งนี้"},
     "onboarding_dm_required": {
-        "english": "Open a server where the bot is installed and use `/start` to receive the Student role before using other commands.",
-        "thai": "เปิดเซิร์ฟเวอร์ที่ติดตั้งบอต แล้วใช้ `/start` เพื่อรับบทบาทนักเรียนก่อนใช้คำสั่งอื่น",
+        "english": "Open a server where the bot is installed and use `/start` to begin learning.",
+        "thai": "เปิดเซิร์ฟเวอร์ที่ติดตั้งบอต แล้วใช้ `/start` เพื่อเริ่มเรียน",
     },
     "onboarding_server_required": {
-        "english": "Before using **/{command}**, use `/start` first. The bot will assign the **{role}** role, then unlock its other commands.",
-        "thai": "ก่อนใช้ **/{command}** กรุณาใช้ `/start` ก่อน บอตจะมอบบทบาท **{role}** แล้วจึงเปิดใช้คำสั่งอื่น",
+        "english": "Before using **/{command}**, complete the `/start` tutorial if that feature requires it.",
+        "thai": "ก่อนใช้ **/{command}** หากฟีเจอร์นั้นต้องการ ให้จบบทแนะนำใน `/start` ก่อน",
     },
     "dashboard_health": {"english": "System health", "thai": "สถานะระบบ"},
     "health_refresh": {"english": "Refresh health", "thai": "รีเฟรชสถานะ"},
@@ -312,7 +316,7 @@ COPY: dict[str, dict[str, str]] = {
     "command_learn_description": {"english": "Open lessons and learning progress", "thai": "เปิดบทเรียนและความคืบหน้าการเรียน"},
     "command_portfolio_description": {"english": "Open your persistent simulated portfolio", "thai": "เปิดพอร์ตจำลองต่อเนื่องของคุณ"},
     "command_simulate_description": {"english": "Start a five-day investment scenario with simulated money", "thai": "เริ่มสถานการณ์ลงทุนห้าวันด้วยเงินจำลอง"},
-    "command_research_description": {"english": "Ask sourced questions, rate answers, and open fictional practice news", "thai": "ถามคำถามมีแหล่งอ้างอิง ให้คะแนนคำตอบ และเปิดข่าวฝึกสมมติ"},
+    "command_research_description": {"english": "Ask sourced questions, rate answers, and open Fictional News Lab", "thai": "ถามคำถามมีแหล่งอ้างอิง ให้คะแนนคำตอบ และเปิดห้องปฏิบัติการข่าวสมมติ"},
     "command_dashboard_description": {"english": "Administer learners, roles, data, and the knowledge system", "thai": "จัดการผู้เรียน บทบาท ข้อมูล และระบบคลังความรู้"},
     "command_profile_description": {"english": "View learning and simulated-investing statistics", "thai": "ดูสถิติการเรียนและการลงทุนจำลอง"},
     "option_help_command": {"english": "A command name or old alias, such as portfolio, research, or invest", "thai": "ชื่อคำสั่งหรือชื่อเดิม เช่น portfolio, research หรือ invest"},
@@ -320,8 +324,12 @@ COPY: dict[str, dict[str, str]] = {
     "option_dashboard_student": {"english": "Learner report to open; leave blank for the overview", "thai": "ผู้เรียนที่ต้องการเปิดรายงาน หรือเว้นว่างเพื่อดูภาพรวม"},
     "option_profile_user": {"english": "User whose profile to view; leave blank for yourself", "thai": "ผู้ใช้ที่ต้องการดูโปรไฟล์ หรือเว้นว่างเพื่อดูของคุณ"},
     "start_server_required": {
-        "english": "Use `/start` in a server where the bot is installed to receive the Student role.",
-        "thai": "ใช้ `/start` ในเซิร์ฟเวอร์ที่ติดตั้งบอตเพื่อรับบทบาทนักเรียน",
+        "english": "Use `/start` in a server where the bot is installed to begin learning.",
+        "thai": "ใช้ `/start` ในเซิร์ฟเวอร์ที่ติดตั้งบอตเพื่อเริ่มเรียน",
+    },
+    "start_ready_status": {
+        "english": "✅ Ready — no Student role or admin setup required",
+        "thai": "✅ พร้อมแล้ว — ไม่ต้องมีบทบาท Student หรือการตั้งค่าโดยแอดมิน",
     },
     "start_role_permission_detail": {
         "english": "The Student role could not be assigned: {error}\nAsk the File Admin to check the bot's Manage Roles permission.",
@@ -343,13 +351,49 @@ COPY: dict[str, dict[str, str]] = {
     },
     "start_title": {"english": "Start learning to invest", "thai": "เริ่มต้นเรียนรู้การลงทุน"},
     "start_description": {
-        "english": "{role_status}\nHelp, bot information, and settings are available now. Lessons, portfolio tools, and simulations unlock after the tutorial.\n\n{status}\n\nYour simulated cash is **${money:,}**. New accounts begin with **$10,000** and no real money is involved. The tutorial has nine stages, guided practice, and a retry-friendly checkpoint.",
-        "thai": "{role_status}\nคำสั่งช่วยเหลือ ข้อมูลบอต และการตั้งค่าใช้ได้แล้ว บทเรียน พอร์ต และแบบจำลองจะเปิดหลังจบบทแนะนำ\n\n{status}\n\nยอดเงินจำลองของคุณคือ **${money:,}** บัญชีใหม่เริ่มที่ **$10,000** และไม่มีเงินจริงเกี่ยวข้อง บทแนะนำมี 9 ช่วง แบบฝึกมีผู้ช่วย และจุดตรวจที่ลองใหม่ได้",
+        "english": "{role_status}\nHelp, bot information, and settings are available now. Lessons, portfolio tools, and simulations unlock after the tutorial. Your progress follows you across servers.\n\n{status}\n\nYour simulated cash is **${money:,}**. New accounts begin with **$10,000** and no real money is involved. The tutorial has nine stages, guided practice, and a retry-friendly checkpoint.",
+        "thai": "{role_status}\nคำสั่งช่วยเหลือ ข้อมูลบอต และการตั้งค่าใช้ได้แล้ว บทเรียน พอร์ต และแบบจำลองจะเปิดหลังจบบทแนะนำ ความก้าวหน้าของคุณติดตามไปทุกเซิร์ฟเวอร์\n\n{status}\n\nยอดเงินจำลองของคุณคือ **${money:,}** บัญชีใหม่เริ่มที่ **$10,000** และไม่มีเงินจริงเกี่ยวข้อง บทแนะนำมี 9 ช่วง แบบฝึกมีผู้ช่วย และจุดตรวจที่ลองใหม่ได้",
     },
     "start_access_name": {"english": "Access status", "thai": "สถานะการเข้าใช้"},
     "start_access_value": {
-        "english": "Role enrollment: **complete**\nTutorial: **{tutorial_status}**",
-        "thai": "การลงทะเบียนบทบาท: **เสร็จแล้ว**\nบทแนะนำ: **{tutorial_status}**",
+        "english": "Server setup: **not required**\nTutorial: **{tutorial_status}**",
+        "thai": "การตั้งค่าเซิร์ฟเวอร์: **ไม่จำเป็น**\nบทแนะนำ: **{tutorial_status}**",
+    },
+    "command_server_settings_description": {
+        "english": "Optional server defaults for join messages and leaderboards",
+        "thai": "ตั้งค่าเสริมของเซิร์ฟเวอร์สำหรับข้อความต้อนรับและกระดานอันดับ",
+    },
+    "option_server_join_acknowledgement": {
+        "english": "compact (default), silent, or full",
+        "thai": "compact (ค่าเริ่มต้น), silent หรือ full",
+    },
+    "option_server_public_leaderboard": {
+        "english": "Enable the opt-in learning board in this server (off by default)",
+        "thai": "เปิดกระดานการเรียนแบบเลือกแสดงในเซิร์ฟเวอร์นี้ (ปิดเป็นค่าเริ่มต้น)",
+    },
+    "server_settings_permission": {
+        "english": "Only members with **Manage Server** (or a file-authorized bot operator) can change server settings.",
+        "thai": "เฉพาะสมาชิกที่มีสิทธิ์ **Manage Server** (หรือผู้ดูแลบอตที่อนุญาตในไฟล์) เท่านั้นที่เปลี่ยนการตั้งค่าเซิร์ฟเวอร์ได้",
+    },
+    "server_settings_title": {
+        "english": "Server settings",
+        "thai": "การตั้งค่าเซิร์ฟเวอร์",
+    },
+    "server_settings_description": {
+        "english": "These options are optional. The bot already works with safe defaults and no administrator setup.",
+        "thai": "ตัวเลือกเหล่านี้เป็นแบบเสริม บอตทำงานด้วยค่าเริ่มต้นที่ปลอดภัยโดยไม่ต้องตั้งค่าแอดมิน",
+    },
+    "server_settings_join_name": {
+        "english": "Join acknowledgement",
+        "thai": "ข้อความเมื่อบอตเข้าเซิร์ฟเวอร์",
+    },
+    "server_settings_leaderboard_name": {
+        "english": "Public leaderboard allowed",
+        "thai": "อนุญาตกระดานอันดับสาธารณะ",
+    },
+    "server_settings_footer": {
+        "english": "Learners still control their own ranking visibility in /settings.",
+        "thai": "ผู้เรียนยังควบคุมการแสดงอันดับของตนเองใน /settings",
     },
     "status_complete": {"english": "complete", "thai": "เสร็จแล้ว"},
     "status_incomplete": {"english": "not complete", "thai": "ยังไม่เสร็จ"},
@@ -522,7 +566,7 @@ COPY: dict[str, dict[str, str]] = {
     "modal_simulation_seed_label": {"english": "Class scenario seed (optional)", "thai": "เมล็ดแบบฝึกชั้นเรียน (ไม่บังคับ)"},
     "modal_simulation_seed_placeholder": {"english": "For example: class-a-week-1 or 4821", "thai": "เช่น class-a-week-1 หรือ 4821"},
     "research_ask_button": {"english": "Ask a sourced question", "thai": "ถามคำถามมีแหล่งอ้างอิง"},
-    "research_news_button": {"english": "Open fictional AI news", "thai": "เปิดข่าวฝึกสมมติจาก AI"},
+    "research_news_button": {"english": "Open Fictional News Lab", "thai": "เปิดห้องปฏิบัติการข่าวสมมติ"},
     "research_glossary_button": {"english": "Search glossary", "thai": "ค้นคำศัพท์"},
     "research_thai_topics_button": {"english": "Browse Thai-market topics", "thai": "ดูหัวข้อตลาดไทย"},
     "research_home_button": {"english": "Research home", "thai": "หน้าหลักค้นคว้า"},
@@ -535,8 +579,8 @@ COPY: dict[str, dict[str, str]] = {
     },
     "research_title": {"english": "Research Center", "thai": "ศูนย์ค้นคว้า"},
     "research_description": {
-        "english": "Ask sourced educational questions, open clearly labelled fictional AI news, or search beginner terms from one screen.",
-        "thai": "ถามความรู้ที่มีแหล่งอ้างอิง เปิดข่าวฝึกสมมติที่สร้างโดย AI หรือค้นคำศัพท์สำหรับผู้เริ่มต้นจากหน้าจอเดียว",
+        "english": "Ask sourced educational questions, open Fictional News Lab, or search beginner terms from one screen.",
+        "thai": "ถามความรู้ที่มีแหล่งอ้างอิง เปิดห้องปฏิบัติการข่าวสมมติ หรือค้นคำศัพท์สำหรับผู้เริ่มต้นจากหน้าจอเดียว",
     },
     "research_ask_name": {"english": "Ask a sourced question", "thai": "ถามคำถามที่มีแหล่งอ้างอิง"},
     "research_ask_value": {
@@ -545,8 +589,8 @@ COPY: dict[str, dict[str, str]] = {
     },
     "research_explore_name": {"english": "Explore", "thai": "สำรวจข้อมูล"},
     "research_explore_value": {
-        "english": "• **Fictional AI news:** practice scenarios with no live-news source\n• **Glossary:** short definitions for beginners\n• **Thai-market topics:** bilingual examples involving SET and the Thai SEC",
-        "thai": "• **ข่าวฝึกสมมติจาก AI:** สถานการณ์ฝึกที่ไม่มีแหล่งข่าวสด\n• **คำศัพท์:** คำอธิบายสั้นสำหรับผู้เริ่มต้น\n• **หัวข้อตลาดไทย:** ตัวอย่างสองภาษาเกี่ยวกับ SET และ ก.ล.ต.",
+        "english": "• **Fictional News Lab:** practice scenarios with no live-news source\n• **Glossary:** short definitions for beginners\n• **Thai-market topics:** bilingual examples involving SET and the Thai SEC",
+        "thai": "• **ห้องปฏิบัติการข่าวสมมติ:** สถานการณ์ฝึกที่ไม่มีแหล่งข่าวสด\n• **คำศัพท์:** คำอธิบายสั้นสำหรับผู้เริ่มต้น\n• **หัวข้อตลาดไทย:** ตัวอย่างสองภาษาเกี่ยวกับ SET และ ก.ล.ต.",
     },
     "education_not_advice_footer": {
         "english": "Educational information • not personal financial advice",

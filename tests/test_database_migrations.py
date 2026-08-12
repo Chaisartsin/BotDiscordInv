@@ -69,7 +69,12 @@ class DatabaseMigrationTests(unittest.TestCase):
             version = connection.execute(
                 "SELECT MAX(version) FROM schema_migrations"
             ).fetchone()[0]
-            user_count = connection.execute("SELECT COUNT(*) FROM users").fetchone()[0]
+            learner_count = connection.execute(
+                "SELECT COUNT(*) FROM global_learners"
+            ).fetchone()[0]
+            membership_count = connection.execute(
+                "SELECT COUNT(*) FROM server_memberships"
+            ).fetchone()[0]
             tables = {
                 row[0]
                 for row in connection.execute(
@@ -80,9 +85,13 @@ class DatabaseMigrationTests(unittest.TestCase):
             connection.close()
 
         self.assertEqual(version, User_Data.DATABASE_SCHEMA_VERSION)
-        self.assertEqual(user_count, 1)
+        self.assertEqual(learner_count, 1)
+        self.assertEqual(membership_count, 1)
         self.assertIn("processed_interactions", tables)
         self.assertIn("rate_limit_events", tables)
+        self.assertIn("global_learners", tables)
+        self.assertIn("server_memberships", tables)
+        self.assertIn("users_legacy_v2", tables)
 
     def test_migrations_are_idempotent(self):
         connection = sqlite3.connect(self.database_path)

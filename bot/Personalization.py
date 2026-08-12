@@ -235,12 +235,12 @@ def formula_explanation(formula: str, policy: PersonalizationPolicy, language: o
         },
         "learning_score": {
             "english": {
-                "simple": "The learning score combines lesson practice, reflection, risk planning, diversification, and participation. Profit is not included.",
-                "standard": "The learning score weights demonstrated learning, reflection quality, risk planning, diversification, and consistent participation. Simulated profit and win rate are excluded.",
+                "simple": "The learning score uses only this server’s lessons, reflections, risk-plan days, and participation days. Profit and balances are excluded, and spam adds little after soft caps.",
+                "standard": "The learning score weights server-local lesson completions (40%), reflection quality with one credit per day (25%), distinct risk-plan days with diminishing returns (20%), and participation days (15%). Simulated profit, balances, holdings, and cross-server history never count.",
             },
             "thai": {
-                "simple": "คะแนนการเรียนรวมการฝึกบทเรียน การทบทวน แผนความเสี่ยง การกระจาย และการมีส่วนร่วม โดยไม่ใช้กำไร",
-                "standard": "คะแนนการเรียนถ่วงน้ำหนักหลักฐานความเข้าใจ คุณภาพการทบทวน แผนความเสี่ยง การกระจาย และการมีส่วนร่วมสม่ำเสมอ โดยไม่ใช้กำไรจำลองหรืออัตราชนะ",
+                "simple": "คะแนนการเรียนใช้เฉพาะบทเรียน การทบทวน วันที่มีแผนความเสี่ยง และวันที่เข้าร่วมในเซิร์ฟเวอร์นี้ โดยไม่ใช้กำไรหรือยอดเงิน และการสแปมได้แต้มน้อยหลังถึงเพดาน",
+                "standard": "คะแนนการเรียนถ่วงน้ำหนักบทเรียนในเซิร์ฟเวอร์นี้ 40% คุณภาพการทบทวนวันละไม่เกินหนึ่งครั้ง 25% วันที่มีแผนความเสี่ยงแบบลดทอน 20% และวันที่เข้าร่วม 15% โดยไม่ใช้กำไรจำลอง ยอดเงิน รายการถือครอง หรือประวัติข้ามเซิร์ฟเวอร์",
             },
         },
     }

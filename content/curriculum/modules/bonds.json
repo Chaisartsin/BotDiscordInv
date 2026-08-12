@@ -1,0 +1,256 @@
+{
+  "schema_version": 1,
+  "slug": "bonds",
+  "group": "building_blocks",
+  "tier": "core",
+  "module_version": "1.1.0",
+  "title": {
+    "english": "Bonds",
+    "thai": "พันธบัตรและหุ้นกู้"
+  },
+  "objective": {
+    "english": "Explain bonds and use it in a beginner investment decision.",
+    "thai": "อธิบายเรื่องพันธบัตรและหุ้นกู้และนำไปใช้กับการตัดสินใจลงทุนระดับเริ่มต้น"
+  },
+  "body": {
+    "english": "A bond is a loan to a government or organization with promised interest and repayment terms. Its price can still move with interest rates, credit quality, and time remaining, and repayment can fail.\n\nPractice lens: Check issuer credit, maturity, currency, and interest-rate sensitivity rather than assuming every bond is cash-like.\n\n**Deep practice**\n1. Explain in your own words: What problem does bonds help you solve?\n2. Name one decision you would change after learning this.\n3. Name one unfamiliar situation where the same check still applies.",
+    "thai": "ตราสารหนี้คือการให้รัฐบาลหรือองค์กรกู้ตามเงื่อนไขดอกเบี้ยและการคืนเงิน ราคายังเปลี่ยนตามอัตราดอกเบี้ย คุณภาพเครดิต และเวลาคงเหลือ และผู้ออกอาจผิดนัดได้\n\nแนวทางฝึกใช้: ตรวจเครดิตผู้ออก วันครบกำหนด สกุลเงิน และความไวต่อดอกเบี้ย ไม่ถือว่าตราสารหนี้ทุกชนิดเหมือนเงินสด\n\n**แบบฝึกเชิงลึก**\n1. อธิบายด้วยคำของคุณเอง: บทนี้ช่วยแก้ปัญหาอะไร?\n2. ระบุการตัดสินใจหนึ่งอย่างที่คุณจะเปลี่ยนหลังเรียนบทนี้\n3. ยกสถานการณ์ที่ไม่คุ้นเคยหนึ่งอย่างที่ยังใช้จุดตรวจเดียวกันได้"
+  },
+  "why_it_matters": {
+    "english": "Check issuer credit, maturity, currency, and interest-rate sensitivity rather than assuming every bond is cash-like.",
+    "thai": "ตรวจเครดิตผู้ออก วันครบกำหนด สกุลเงิน และความไวต่อดอกเบี้ย ไม่ถือว่าตราสารหนี้ทุกชนิดเหมือนเงินสด"
+  },
+  "terms": {
+    "english": {
+      "Maturity": "The date a bond is scheduled to repay principal.",
+      "Decision check": "Check issuer credit, maturity, currency, and interest-rate sensitivity rather than assuming every bond is cash-like."
+    },
+    "thai": {
+      "วันครบกำหนด (Maturity)": "วันที่ตราสารหนี้กำหนดคืนเงินต้น",
+      "จุดตรวจการตัดสินใจ (Decision check)": "ตรวจเครดิตผู้ออก วันครบกำหนด สกุลเงิน และความไวต่อดอกเบี้ย ไม่ถือว่าตราสารหนี้ทุกชนิดเหมือนเงินสด"
+    }
+  },
+  "legacy_quiz": {
+    "question": {
+      "english": "Which statement best applies the lesson on bonds?",
+      "thai": "ข้อใดนำแนวคิดเรื่องพันธบัตรและหุ้นกู้ไปใช้ได้เหมาะสมที่สุด?"
+    },
+    "options": {
+      "english": [
+        "Check issuer credit, maturity, currency, and interest-rate sensitivity rather than assuming every bond is cash-like.",
+        "Use only the most recent result and ignore the original purpose.",
+        "Assume this concept removes uncertainty and guarantees a profit."
+      ],
+      "thai": [
+        "ตรวจเครดิตผู้ออก วันครบกำหนด สกุลเงิน และความไวต่อดอกเบี้ย ไม่ถือว่าตราสารหนี้ทุกชนิดเหมือนเงินสด",
+        "ใช้เฉพาะผลลัพธ์ล่าสุดและไม่สนใจจุดประสงค์เดิม",
+        "ถือว่าแนวคิดนี้ขจัดความไม่แน่นอนและรับประกันกำไร"
+      ]
+    },
+    "explanation": {
+      "english": "Correct — Check issuer credit, maturity, currency, and interest-rate sensitivity rather than assuming every bond is cash-like.",
+      "thai": "ถูกต้อง — ตรวจเครดิตผู้ออก วันครบกำหนด สกุลเงิน และความไวต่อดอกเบี้ย ไม่ถือว่าตราสารหนี้ทุกชนิดเหมือนเงินสด"
+    },
+    "correct": 0
+  },
+  "question_bank": [
+    {
+      "id": "bonds-concept",
+      "kind": "concept",
+      "applied": false,
+      "english": {
+        "question": "Which statement best captures bonds?",
+        "options": [
+          "Loans to an issuer with stated interest and maturity terms, still subject to default and price risk",
+          "This topic guarantees profits if memorized.",
+          "Only the most recent price move defines this topic."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. loans to an issuer with stated interest and maturity terms, still subject to default and price risk.",
+          "Education improves process quality; it never guarantees profit.",
+          "A recent price move is not a definition of the concept."
+        ]
+      },
+      "thai": {
+        "question": "ข้อใดสรุปเรื่องพันธบัตร/ตราสารหนี้ได้ดีที่สุด?",
+        "options": [
+          "การให้กู้แก่ผู้ออกที่มีดอกเบี้ยและอายุตามสัญญา แต่ยังมีความเสี่ยงผิดนัดและราคา",
+          "ท่องจำหัวข้อนี้แล้วจะได้กำไรแน่นอน",
+          "มีเพียงการเคลื่อนไหวราคาล่าสุดที่กำหนดหัวข้อนี้"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง การให้กู้แก่ผู้ออกที่มีดอกเบี้ยและอายุตามสัญญา แต่ยังมีความเสี่ยงผิดนัดและราคา",
+          "ความรู้ช่วยกระบวนการ แต่ไม่รับประกันกำไร",
+          "ราคาล่าสุดไม่ได้ให้คำจำกัดความของแนวคิด"
+        ]
+      }
+    },
+    {
+      "id": "bonds-term",
+      "kind": "term",
+      "applied": false,
+      "english": {
+        "question": "What does the core term for bonds emphasize?",
+        "options": [
+          "Loans to an issuer with stated interest and maturity terms, still subject to default and price risk",
+          "A promise that losses are impossible.",
+          "A ranking of other people's wealth."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. loans to an issuer with stated interest and maturity terms, still subject to default and price risk.",
+          "No curriculum term promises zero loss.",
+          "Other people's wealth is not the definition."
+        ]
+      },
+      "thai": {
+        "question": "คำศัพท์หลักของเรื่องพันธบัตร/ตราสารหนี้เน้นอะไร?",
+        "options": [
+          "การให้กู้แก่ผู้ออกที่มีดอกเบี้ยและอายุตามสัญญา แต่ยังมีความเสี่ยงผิดนัดและราคา",
+          "คำสัญญาว่าจะไม่ขาดทุน",
+          "การจัดอันดับความมั่งคั่งของคนอื่น"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง การให้กู้แก่ผู้ออกที่มีดอกเบี้ยและอายุตามสัญญา แต่ยังมีความเสี่ยงผิดนัดและราคา",
+          "คำศัพท์ในหลักสูตรไม่ได้รับประกันว่าไม่ขาดทุน",
+          "ความมั่งคั่งของคนอื่นไม่ใช่คำจำกัดความ"
+        ]
+      }
+    },
+    {
+      "id": "bonds-numerical",
+      "kind": "numerical",
+      "applied": true,
+      "english": {
+        "question": "Numerical check for bonds: which reading is sound?",
+        "options": [
+          "If rates rise, an existing fixed bond's market price can fall even if coupons are paid",
+          "Ignore the numbers and copy the loudest tip.",
+          "Treat any large positive number as proof the risk disappeared."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. If rates rise, an existing fixed bond's market price can fall even if coupons are paid.",
+          "Loud tips are not calculations.",
+          "A large positive number can still hide capacity and process failures."
+        ]
+      },
+      "thai": {
+        "question": "จุดตรวจเชิงตัวเลขเรื่องพันธบัตร/ตราสารหนี้: ข้อใดสมเหตุสมผล?",
+        "options": [
+          "เมื่ออัตราดอกเบี้ยขึ้น ราคาตลาดของตราสารดอกเบี้ยคงที่ที่มีอยู่สามารถลดได้แม้ยังจ่ายคูปอง",
+          "ไม่ต้องดูตัวเลข แค่ทำตามคำแนะนำที่ดังที่สุด",
+          "ถือว่าตัวเลขบวกมาก ๆ พิสูจน์ว่าความเสี่ยงหายไป"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง เมื่ออัตราดอกเบี้ยขึ้น ราคาตลาดของตราสารดอกเบี้ยคงที่ที่มีอยู่สามารถลดได้แม้ยังจ่ายคูปอง",
+          "คำแนะนำที่ดังไม่ใช่การคำนวณ",
+          "ตัวเลขบวกมากยังซ่อนความล้มเหลวของความสามารถรับความเสี่ยงและกระบวนการได้"
+        ]
+      }
+    },
+    {
+      "id": "bonds-document",
+      "kind": "document",
+      "applied": true,
+      "english": {
+        "question": "A fictional one-page summary about bonds lists a claim without sources. What should you do?",
+        "options": [
+          "Pause, demand verifiable evidence, and refuse to act on unsourced urgency.",
+          "Trust the page because it uses confident language.",
+          "Share it immediately so others can act first."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Document-based practice starts with evidence quality.",
+          "Confidence is not a source.",
+          "Speed without verification spreads risk."
+        ]
+      },
+      "thai": {
+        "question": "สรุปหนึ่งหน้าสมมติเรื่องพันธบัตร/ตราสารหนี้มีคำกล่าวอ้างโดยไม่มีแหล่ง ควรทำอย่างไร?",
+        "options": [
+          "หยุด ขอหลักฐานตรวจสอบได้ และไม่ลงมือเพราะความเร่งที่ไม่มีแหล่ง",
+          "เชื่อหน้ากระดาษเพราะใช้ภาษามั่นใจ",
+          "แชร์ทันทีเพื่อให้คนอื่นลงมือก่อน"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง แบบฝึกจากเอกสารเริ่มที่คุณภาพหลักฐาน",
+          "ความมั่นใจไม่ใช่แหล่งอ้างอิง",
+          "ความเร็วโดยไม่ตรวจคือการกระจายความเสี่ยง"
+        ]
+      }
+    },
+    {
+      "id": "bonds-applied",
+      "kind": "applied",
+      "applied": true,
+      "english": {
+        "question": "When making a beginner decision involving bonds, what is the strongest next step?",
+        "options": [
+          "Apply the lesson check: loans to an issuer with stated interest and maturity terms, still subject to default and price risk.",
+          "Act immediately so you do not ‘miss out’.",
+          "Copy another person's portfolio without comparing goals."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Use a repeatable check: loans to an issuer with stated interest and maturity terms, still subject to default and price risk.",
+          "FOMO is not evidence.",
+          "Another person's portfolio may not match your horizon or capacity."
+        ]
+      },
+      "thai": {
+        "question": "เมื่อตัดสินใจระดับเริ่มต้นเกี่ยวกับพันธบัตร/ตราสารหนี้ ขั้นตอนใดแข็งแรงที่สุด?",
+        "options": [
+          "ใช้จุดตรวจของบท: การให้กู้แก่ผู้ออกที่มีดอกเบี้ยและอายุตามสัญญา แต่ยังมีความเสี่ยงผิดนัดและราคา",
+          "ลงมือทันทีเพื่อไม่ให้ ‘พลาดโอกาส’",
+          "ก็อปพอร์ตคนอื่นโดยไม่เทียบเป้าหมาย"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง ใช้จุดตรวจที่ทำซ้ำได้: การให้กู้แก่ผู้ออกที่มีดอกเบี้ยและอายุตามสัญญา แต่ยังมีความเสี่ยงผิดนัดและราคา",
+          "ความกลัวพลาดไม่ใช่หลักฐาน",
+          "พอร์ตของคนอื่นอาจไม่เข้ากับกรอบเวลาหรือความสามารถของคุณ"
+        ]
+      }
+    },
+    {
+      "id": "bonds-transfer",
+      "kind": "transfer",
+      "applied": true,
+      "english": {
+        "question": "You later meet an unfamiliar product marketed with bonds-sounding claims. Which transfer is best?",
+        "options": [
+          "Reuse the same check—loans to an issuer with stated interest and maturity terms, still subject to default and price risk—and refuse action you cannot explain under a loss.",
+          "Assume the new label resets all previous risk lessons.",
+          "Skip reflections because transfer situations are exempt."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Transfer means applying the same process to a new surface.",
+          "New labels do not erase risk principles.",
+          "Unfamiliar scenarios need more reflection, not less."
+        ]
+      },
+      "thai": {
+        "question": "คุณเจอผลิตภัณฑ์ใหม่ที่โฆษณาด้วยถ้อยคำคล้ายพันธบัตร/ตราสารหนี้ การโอนใช้ใดดีที่สุด?",
+        "options": [
+          "ใช้จุดตรวจเดิม—การให้กู้แก่ผู้ออกที่มีดอกเบี้ยและอายุตามสัญญา แต่ยังมีความเสี่ยงผิดนัดและราคา—และไม่ลงมือถ้าอธิบายตอนขาดทุนไม่ได้",
+          "ถือว่าชื่อใหม่ล้างบทเรียนความเสี่ยงทั้งหมด",
+          "ข้ามการสะท้อนคิด เพราะสถานการณ์โอนใช้ได้รับการยกเว้น"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง การโอนใช้คือการใช้กระบวนการเดิมกับหน้าตาใหม่",
+          "ป้ายใหม่ไม่ได้ลบหลักความเสี่ยง",
+          "สถานการณ์ไม่คุ้นเคยต้องการการสะท้อนคิดมากขึ้น ไม่ใช่น้อยลง"
+        ]
+      }
+    }
+  ]
+}

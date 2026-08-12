@@ -7,6 +7,7 @@ from dataclasses import dataclass
 from .GenGraph import generate_stock_graph, trend_from_csv
 from .Invest_Logic import compute_trade_size, generate_scenario, simulate_outcome
 from .Market_Realism import stable_seed
+from .Simulation_Process import score_simulation_process
 from .User_Data import (
     apply_simulation_result,
     get_user_money,
@@ -82,20 +83,71 @@ class SimulationInteractionService:
         money: int,
         requested_amount: int,
         lesson_goal: int,
+        reason: str = "",
+        evidence: str = "",
+        uncertainty: str = "",
+        risk_plan: str = "",
+        news_shown: bool = False,
+        analysis_done: bool = False,
+        position_limit: int | None = None,
     ) -> dict:
         current_money = get_user_money(user_id, username, self.store_path)
+        process = score_simulation_process(
+            choice=choice,
+            tone=getattr(scenario, "tone", "mixed"),
+            money=current_money,
+            requested_amount=requested_amount,
+            position_limit=int(
+                position_limit
+                if position_limit is not None
+                else getattr(scenario, "position_limit", requested_amount)
+            ),
+            reason=reason,
+            evidence=evidence,
+            uncertainty=uncertainty,
+            risk_plan=risk_plan,
+            news_shown=news_shown,
+            analysis_done=analysis_done,
+            summary=getattr(scenario, "summary", ""),
+            defensible_actions=getattr(scenario, "defensible_actions", None),
+            pnl=None,
+        )
         _calculated_money, pnl, size, meta = simulate_outcome(
             choice,
             scenario,
             current_money,
             requested_amount=requested_amount,
         )
+        # Re-score with identical inputs after the path is known to prove pnl is ignored.
+        process_after = score_simulation_process(
+            choice=choice,
+            tone=getattr(scenario, "tone", "mixed"),
+            money=current_money,
+            requested_amount=requested_amount,
+            position_limit=int(
+                position_limit
+                if position_limit is not None
+                else requested_amount
+            ),
+            reason=reason,
+            evidence=evidence,
+            uncertainty=uncertainty,
+            risk_plan=risk_plan,
+            news_shown=news_shown,
+            analysis_done=analysis_done,
+            summary=getattr(scenario, "summary", ""),
+            defensible_actions=getattr(scenario, "defensible_actions", None),
+            pnl=pnl,
+        )
+        if process_after["total"] != process["total"]:
+            process = process_after
         applied = apply_simulation_result(
             user_id,
             username,
             self.store_path,
             pnl,
             required_cash=(size if str(choice).strip().upper() == "BUY" else 0),
+            process_xp=int(process["xp"]),
         )
         try:
             mission_update = record_learning_activity(
@@ -114,4 +166,6 @@ class SimulationInteractionService:
             "meta": meta,
             "new_badges": applied["new_badges"],
             "mission_update": mission_update,
+            "process": process,
+            "process_xp": int(applied.get("process_xp", 0)),
         }

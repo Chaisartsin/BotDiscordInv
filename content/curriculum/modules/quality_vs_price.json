@@ -1,0 +1,256 @@
+{
+  "schema_version": 1,
+  "slug": "quality_vs_price",
+  "group": "company_evaluation",
+  "tier": "core",
+  "module_version": "1.1.0",
+  "title": {
+    "english": "Company quality versus stock price",
+    "thai": "คุณภาพบริษัทเทียบกับราคาหุ้น"
+  },
+  "objective": {
+    "english": "Explain company quality versus stock price and use it in a beginner investment decision.",
+    "thai": "อธิบายเรื่องคุณภาพบริษัทเทียบกับราคาหุ้นและนำไปใช้กับการตัดสินใจลงทุนระดับเริ่มต้น"
+  },
+  "body": {
+    "english": "A strong company can be a poor investment when expectations in the price are too high. A weak company can rise temporarily; neither price movement nor business quality alone determines prospective return.\n\nPractice lens: Write separate conclusions for business quality, financial risk, valuation, and portfolio fit before making a decision.\n\n**Deep practice**\n1. Explain in your own words: What problem does company quality versus stock price help you solve?\n2. Name one decision you would change after learning this.\n3. Name one unfamiliar situation where the same check still applies.",
+    "thai": "บริษัทแข็งแรงอาจเป็นการลงทุนที่แย่เมื่อราคารวมความคาดหวังสูงเกิน บริษัทอ่อนแออาจขึ้นชั่วคราว การเคลื่อนไหวราคาหรือคุณภาพธุรกิจอย่างเดียวไม่กำหนดผลตอบแทนอนาคต\n\nแนวทางฝึกใช้: เขียนข้อสรุปแยกสำหรับคุณภาพธุรกิจ ความเสี่ยงการเงิน มูลค่า และความเหมาะกับพอร์ตก่อนตัดสินใจ\n\n**แบบฝึกเชิงลึก**\n1. อธิบายด้วยคำของคุณเอง: บทนี้ช่วยแก้ปัญหาอะไร?\n2. ระบุการตัดสินใจหนึ่งอย่างที่คุณจะเปลี่ยนหลังเรียนบทนี้\n3. ยกสถานการณ์ที่ไม่คุ้นเคยหนึ่งอย่างที่ยังใช้จุดตรวจเดียวกันได้"
+  },
+  "why_it_matters": {
+    "english": "Write separate conclusions for business quality, financial risk, valuation, and portfolio fit before making a decision.",
+    "thai": "เขียนข้อสรุปแยกสำหรับคุณภาพธุรกิจ ความเสี่ยงการเงิน มูลค่า และความเหมาะกับพอร์ตก่อนตัดสินใจ"
+  },
+  "terms": {
+    "english": {
+      "Expectations": "Assumptions about the future already reflected in a market price.",
+      "Decision check": "Write separate conclusions for business quality, financial risk, valuation, and portfolio fit before making a decision."
+    },
+    "thai": {
+      "ความคาดหวังในราคา (Expectations)": "สมมติฐานอนาคตที่สะท้อนอยู่ในราคาตลาดแล้ว",
+      "จุดตรวจการตัดสินใจ (Decision check)": "เขียนข้อสรุปแยกสำหรับคุณภาพธุรกิจ ความเสี่ยงการเงิน มูลค่า และความเหมาะกับพอร์ตก่อนตัดสินใจ"
+    }
+  },
+  "legacy_quiz": {
+    "question": {
+      "english": "Which statement best applies the lesson on company quality versus stock price?",
+      "thai": "ข้อใดนำแนวคิดเรื่องคุณภาพบริษัทเทียบกับราคาหุ้นไปใช้ได้เหมาะสมที่สุด?"
+    },
+    "options": {
+      "english": [
+        "Write separate conclusions for business quality, financial risk, valuation, and portfolio fit before making a decision.",
+        "Use only the most recent result and ignore the original purpose.",
+        "Assume this concept removes uncertainty and guarantees a profit."
+      ],
+      "thai": [
+        "เขียนข้อสรุปแยกสำหรับคุณภาพธุรกิจ ความเสี่ยงการเงิน มูลค่า และความเหมาะกับพอร์ตก่อนตัดสินใจ",
+        "ใช้เฉพาะผลลัพธ์ล่าสุดและไม่สนใจจุดประสงค์เดิม",
+        "ถือว่าแนวคิดนี้ขจัดความไม่แน่นอนและรับประกันกำไร"
+      ]
+    },
+    "explanation": {
+      "english": "Correct — Write separate conclusions for business quality, financial risk, valuation, and portfolio fit before making a decision.",
+      "thai": "ถูกต้อง — เขียนข้อสรุปแยกสำหรับคุณภาพธุรกิจ ความเสี่ยงการเงิน มูลค่า และความเหมาะกับพอร์ตก่อนตัดสินใจ"
+    },
+    "correct": 0
+  },
+  "question_bank": [
+    {
+      "id": "quality_vs_price-concept",
+      "kind": "concept",
+      "applied": false,
+      "english": {
+        "question": "Which statement best captures quality versus price?",
+        "options": [
+          "A strong business can still be a poor purchase if the price embeds unrealistic expectations",
+          "This topic guarantees profits if memorized.",
+          "Only the most recent price move defines this topic."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. a strong business can still be a poor purchase if the price embeds unrealistic expectations.",
+          "Education improves process quality; it never guarantees profit.",
+          "A recent price move is not a definition of the concept."
+        ]
+      },
+      "thai": {
+        "question": "ข้อใดสรุปเรื่องคุณภาพกับราคาได้ดีที่สุด?",
+        "options": [
+          "ธุรกิจแข็งแกร่งอาจเป็นการซื้อที่แย่หากราคารวมความคาดหวังที่ไม่สมจริง",
+          "ท่องจำหัวข้อนี้แล้วจะได้กำไรแน่นอน",
+          "มีเพียงการเคลื่อนไหวราคาล่าสุดที่กำหนดหัวข้อนี้"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง ธุรกิจแข็งแกร่งอาจเป็นการซื้อที่แย่หากราคารวมความคาดหวังที่ไม่สมจริง",
+          "ความรู้ช่วยกระบวนการ แต่ไม่รับประกันกำไร",
+          "ราคาล่าสุดไม่ได้ให้คำจำกัดความของแนวคิด"
+        ]
+      }
+    },
+    {
+      "id": "quality_vs_price-term",
+      "kind": "term",
+      "applied": false,
+      "english": {
+        "question": "What does the core term for quality versus price emphasize?",
+        "options": [
+          "A strong business can still be a poor purchase if the price embeds unrealistic expectations",
+          "A promise that losses are impossible.",
+          "A ranking of other people's wealth."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. a strong business can still be a poor purchase if the price embeds unrealistic expectations.",
+          "No curriculum term promises zero loss.",
+          "Other people's wealth is not the definition."
+        ]
+      },
+      "thai": {
+        "question": "คำศัพท์หลักของเรื่องคุณภาพกับราคาเน้นอะไร?",
+        "options": [
+          "ธุรกิจแข็งแกร่งอาจเป็นการซื้อที่แย่หากราคารวมความคาดหวังที่ไม่สมจริง",
+          "คำสัญญาว่าจะไม่ขาดทุน",
+          "การจัดอันดับความมั่งคั่งของคนอื่น"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง ธุรกิจแข็งแกร่งอาจเป็นการซื้อที่แย่หากราคารวมความคาดหวังที่ไม่สมจริง",
+          "คำศัพท์ในหลักสูตรไม่ได้รับประกันว่าไม่ขาดทุน",
+          "ความมั่งคั่งของคนอื่นไม่ใช่คำจำกัดความ"
+        ]
+      }
+    },
+    {
+      "id": "quality_vs_price-numerical",
+      "kind": "numerical",
+      "applied": true,
+      "english": {
+        "question": "Numerical check for quality versus price: which reading is sound?",
+        "options": [
+          "If price assumes 30% growth forever but evidence supports 8%, quality alone does not justify the purchase",
+          "Ignore the numbers and copy the loudest tip.",
+          "Treat any large positive number as proof the risk disappeared."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. If price assumes 30% growth forever but evidence supports 8%, quality alone does not justify the purchase.",
+          "Loud tips are not calculations.",
+          "A large positive number can still hide capacity and process failures."
+        ]
+      },
+      "thai": {
+        "question": "จุดตรวจเชิงตัวเลขเรื่องคุณภาพกับราคา: ข้อใดสมเหตุสมผล?",
+        "options": [
+          "หากรคาสมมติเติบโต 30% ตลอดไปแต่หลักฐานรองรับ 8% คุณภาพอย่างเดียวไม่พออธิบายการซื้อ",
+          "ไม่ต้องดูตัวเลข แค่ทำตามคำแนะนำที่ดังที่สุด",
+          "ถือว่าตัวเลขบวกมาก ๆ พิสูจน์ว่าความเสี่ยงหายไป"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง หากรคาสมมติเติบโต 30% ตลอดไปแต่หลักฐานรองรับ 8% คุณภาพอย่างเดียวไม่พออธิบายการซื้อ",
+          "คำแนะนำที่ดังไม่ใช่การคำนวณ",
+          "ตัวเลขบวกมากยังซ่อนความล้มเหลวของความสามารถรับความเสี่ยงและกระบวนการได้"
+        ]
+      }
+    },
+    {
+      "id": "quality_vs_price-document",
+      "kind": "document",
+      "applied": true,
+      "english": {
+        "question": "A fictional one-page summary about quality versus price lists a claim without sources. What should you do?",
+        "options": [
+          "Pause, demand verifiable evidence, and refuse to act on unsourced urgency.",
+          "Trust the page because it uses confident language.",
+          "Share it immediately so others can act first."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Document-based practice starts with evidence quality.",
+          "Confidence is not a source.",
+          "Speed without verification spreads risk."
+        ]
+      },
+      "thai": {
+        "question": "สรุปหนึ่งหน้าสมมติเรื่องคุณภาพกับราคามีคำกล่าวอ้างโดยไม่มีแหล่ง ควรทำอย่างไร?",
+        "options": [
+          "หยุด ขอหลักฐานตรวจสอบได้ และไม่ลงมือเพราะความเร่งที่ไม่มีแหล่ง",
+          "เชื่อหน้ากระดาษเพราะใช้ภาษามั่นใจ",
+          "แชร์ทันทีเพื่อให้คนอื่นลงมือก่อน"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง แบบฝึกจากเอกสารเริ่มที่คุณภาพหลักฐาน",
+          "ความมั่นใจไม่ใช่แหล่งอ้างอิง",
+          "ความเร็วโดยไม่ตรวจคือการกระจายความเสี่ยง"
+        ]
+      }
+    },
+    {
+      "id": "quality_vs_price-applied",
+      "kind": "applied",
+      "applied": true,
+      "english": {
+        "question": "When making a beginner decision involving quality versus price, what is the strongest next step?",
+        "options": [
+          "Apply the lesson check: a strong business can still be a poor purchase if the price embeds unrealistic expectations.",
+          "Act immediately so you do not ‘miss out’.",
+          "Copy another person's portfolio without comparing goals."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Use a repeatable check: a strong business can still be a poor purchase if the price embeds unrealistic expectations.",
+          "FOMO is not evidence.",
+          "Another person's portfolio may not match your horizon or capacity."
+        ]
+      },
+      "thai": {
+        "question": "เมื่อตัดสินใจระดับเริ่มต้นเกี่ยวกับคุณภาพกับราคา ขั้นตอนใดแข็งแรงที่สุด?",
+        "options": [
+          "ใช้จุดตรวจของบท: ธุรกิจแข็งแกร่งอาจเป็นการซื้อที่แย่หากราคารวมความคาดหวังที่ไม่สมจริง",
+          "ลงมือทันทีเพื่อไม่ให้ ‘พลาดโอกาส’",
+          "ก็อปพอร์ตคนอื่นโดยไม่เทียบเป้าหมาย"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง ใช้จุดตรวจที่ทำซ้ำได้: ธุรกิจแข็งแกร่งอาจเป็นการซื้อที่แย่หากราคารวมความคาดหวังที่ไม่สมจริง",
+          "ความกลัวพลาดไม่ใช่หลักฐาน",
+          "พอร์ตของคนอื่นอาจไม่เข้ากับกรอบเวลาหรือความสามารถของคุณ"
+        ]
+      }
+    },
+    {
+      "id": "quality_vs_price-transfer",
+      "kind": "transfer",
+      "applied": true,
+      "english": {
+        "question": "You later meet an unfamiliar product marketed with quality versus price-sounding claims. Which transfer is best?",
+        "options": [
+          "Reuse the same check—a strong business can still be a poor purchase if the price embeds unrealistic expectations—and refuse action you cannot explain under a loss.",
+          "Assume the new label resets all previous risk lessons.",
+          "Skip reflections because transfer situations are exempt."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Transfer means applying the same process to a new surface.",
+          "New labels do not erase risk principles.",
+          "Unfamiliar scenarios need more reflection, not less."
+        ]
+      },
+      "thai": {
+        "question": "คุณเจอผลิตภัณฑ์ใหม่ที่โฆษณาด้วยถ้อยคำคล้ายคุณภาพกับราคา การโอนใช้ใดดีที่สุด?",
+        "options": [
+          "ใช้จุดตรวจเดิม—ธุรกิจแข็งแกร่งอาจเป็นการซื้อที่แย่หากราคารวมความคาดหวังที่ไม่สมจริง—และไม่ลงมือถ้าอธิบายตอนขาดทุนไม่ได้",
+          "ถือว่าชื่อใหม่ล้างบทเรียนความเสี่ยงทั้งหมด",
+          "ข้ามการสะท้อนคิด เพราะสถานการณ์โอนใช้ได้รับการยกเว้น"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง การโอนใช้คือการใช้กระบวนการเดิมกับหน้าตาใหม่",
+          "ป้ายใหม่ไม่ได้ลบหลักความเสี่ยง",
+          "สถานการณ์ไม่คุ้นเคยต้องการการสะท้อนคิดมากขึ้น ไม่ใช่น้อยลง"
+        ]
+      }
+    }
+  ]
+}

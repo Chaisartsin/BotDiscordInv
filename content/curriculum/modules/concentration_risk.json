@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "slug": "concentration_risk",
+  "group": "risk_behavior",
+  "tier": "supporting",
+  "module_version": "1.0.0",
+  "title": {
+    "english": "Concentration risk",
+    "thai": "ความเสี่ยงจากการกระจุกตัว"
+  },
+  "objective": {
+    "english": "Explain concentration risk and use it in a beginner investment decision.",
+    "thai": "อธิบายเรื่องความเสี่ยงจากการกระจุกตัวและนำไปใช้กับการตัดสินใจลงทุนระดับเริ่มต้น"
+  },
+  "body": {
+    "english": "Concentration risk arises when one holding, issuer, sector, country, factor, or source of income can dominate results. Hidden overlap can create concentration even across many funds or names.\n\nPractice lens: Measure exposure through underlying holdings and stress what a 10%, 25%, or 50% fall would do to the whole portfolio.",
+    "thai": "ความเสี่ยงกระจุกตัวเกิดเมื่อสินทรัพย์ ผู้ออก ภาคธุรกิจ ประเทศ ปัจจัย หรือแหล่งรายได้เดียวครองผลลัพธ์ ความซ้ำซ้อนที่ซ่อนอยู่สร้างการกระจุกแม้ถือหลายกองทุนหรือหลายชื่อ\n\nแนวทางฝึกใช้: วัดความเสี่ยงผ่านสินทรัพย์ภายในและทดสอบว่าการลดลง 10%, 25% หรือ 50% กระทบพอร์ตทั้งหมดอย่างไร"
+  },
+  "why_it_matters": {
+    "english": "Measure exposure through underlying holdings and stress what a 10%, 25%, or 50% fall would do to the whole portfolio.",
+    "thai": "วัดความเสี่ยงผ่านสินทรัพย์ภายในและทดสอบว่าการลดลง 10%, 25% หรือ 50% กระทบพอร์ตทั้งหมดอย่างไร"
+  },
+  "terms": {
+    "english": {
+      "Concentration": "Dependence on a small number of related outcomes.",
+      "Decision check": "Measure exposure through underlying holdings and stress what a 10%, 25%, or 50% fall would do to the whole portfolio."
+    },
+    "thai": {
+      "การกระจุกตัว (Concentration)": "การพึ่งพาผลลัพธ์ที่เกี่ยวข้องเพียงไม่กี่แหล่ง",
+      "จุดตรวจการตัดสินใจ (Decision check)": "วัดความเสี่ยงผ่านสินทรัพย์ภายในและทดสอบว่าการลดลง 10%, 25% หรือ 50% กระทบพอร์ตทั้งหมดอย่างไร"
+    }
+  },
+  "legacy_quiz": {
+    "question": {
+      "english": "Which statement best applies the lesson on concentration risk?",
+      "thai": "ข้อใดนำแนวคิดเรื่องความเสี่ยงจากการกระจุกตัวไปใช้ได้เหมาะสมที่สุด?"
+    },
+    "options": {
+      "english": [
+        "Measure exposure through underlying holdings and stress what a 10%, 25%, or 50% fall would do to the whole portfolio.",
+        "Use only the most recent result and ignore the original purpose.",
+        "Assume this concept removes uncertainty and guarantees a profit."
+      ],
+      "thai": [
+        "วัดความเสี่ยงผ่านสินทรัพย์ภายในและทดสอบว่าการลดลง 10%, 25% หรือ 50% กระทบพอร์ตทั้งหมดอย่างไร",
+        "ใช้เฉพาะผลลัพธ์ล่าสุดและไม่สนใจจุดประสงค์เดิม",
+        "ถือว่าแนวคิดนี้ขจัดความไม่แน่นอนและรับประกันกำไร"
+      ]
+    },
+    "explanation": {
+      "english": "Correct — Measure exposure through underlying holdings and stress what a 10%, 25%, or 50% fall would do to the whole portfolio.",
+      "thai": "ถูกต้อง — วัดความเสี่ยงผ่านสินทรัพย์ภายในและทดสอบว่าการลดลง 10%, 25% หรือ 50% กระทบพอร์ตทั้งหมดอย่างไร"
+    },
+    "correct": 0
+  },
+  "question_bank": [
+    {
+      "id": "concentration_risk-concept",
+      "applied": false,
+      "english": {
+        "question": "Which statement accurately summarizes concentration risk?",
+        "options": [
+          "Concentration risk arises when one holding, issuer, sector, country, factor, or source of income can dominate results. Hidden overlap can create concentration even across many funds or names.",
+          "Only the latest outcome matters; the original purpose can be ignored.",
+          "Understanding this topic guarantees that an investment will be profitable."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Concentration risk arises when one holding, issuer, sector, country, factor, or source of income can dominate results. Hidden overlap can create concentration even across many funds or names.",
+          "This is incorrect because a recent outcome cannot replace the goal, evidence, and original decision context.",
+          "This is incorrect because education improves a process but never removes uncertainty or guarantees profit."
+        ]
+      },
+      "thai": {
+        "question": "ข้อใดสรุปเรื่องความเสี่ยงจากการกระจุกตัวได้ถูกต้อง?",
+        "options": [
+          "ความเสี่ยงกระจุกตัวเกิดเมื่อสินทรัพย์ ผู้ออก ภาคธุรกิจ ประเทศ ปัจจัย หรือแหล่งรายได้เดียวครองผลลัพธ์ ความซ้ำซ้อนที่ซ่อนอยู่สร้างการกระจุกแม้ถือหลายกองทุนหรือหลายชื่อ",
+          "ดูเฉพาะผลล่าสุดก็พอ และไม่ต้องสนใจจุดประสงค์เดิม",
+          "เมื่อเข้าใจเรื่องนี้แล้ว การลงทุนจะมีกำไรแน่นอน"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง ความเสี่ยงกระจุกตัวเกิดเมื่อสินทรัพย์ ผู้ออก ภาคธุรกิจ ประเทศ ปัจจัย หรือแหล่งรายได้เดียวครองผลลัพธ์ ความซ้ำซ้อนที่ซ่อนอยู่สร้างการกระจุกแม้ถือหลายกองทุนหรือหลายชื่อ",
+          "ยังไม่ถูก เพราะผลล่าสุดไม่สามารถแทนเป้าหมาย หลักฐาน และบริบทตอนตัดสินใจได้",
+          "ยังไม่ถูก เพราะความรู้ช่วยให้กระบวนการดีขึ้น แต่ไม่ขจัดความไม่แน่นอนหรือรับประกันกำไร"
+        ]
+      }
+    },
+    {
+      "id": "concentration_risk-decision",
+      "applied": true,
+      "english": {
+        "question": "A beginner is making a decision involving concentration risk. What is the strongest next step?",
+        "options": [
+          "Measure exposure through underlying holdings and stress what a 10%, 25%, or 50% fall would do to the whole portfolio.",
+          "Act immediately because waiting means the opportunity is certainly lost.",
+          "Copy the most profitable-looking person without checking whether their goal and risks differ."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Measure exposure through underlying holdings and stress what a 10%, 25%, or 50% fall would do to the whole portfolio.",
+          "Urgency is not evidence. A sound process leaves room to check the purpose, risks, and missing information.",
+          "Another person's outcome does not establish that the same choice fits this learner's goal, horizon, or capacity."
+        ]
+      },
+      "thai": {
+        "question": "ผู้เริ่มต้นกำลังตัดสินใจเกี่ยวกับความเสี่ยงจากการกระจุกตัว ขั้นตอนใดเหมาะสมที่สุด?",
+        "options": [
+          "วัดความเสี่ยงผ่านสินทรัพย์ภายในและทดสอบว่าการลดลง 10%, 25% หรือ 50% กระทบพอร์ตทั้งหมดอย่างไร",
+          "ลงมือทันที เพราะการรอหมายถึงพลาดโอกาสแน่นอน",
+          "ทำตามคนที่ดูมีกำไรมากที่สุดโดยไม่ตรวจว่าเป้าหมายและความเสี่ยงต่างกันหรือไม่"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง วัดความเสี่ยงผ่านสินทรัพย์ภายในและทดสอบว่าการลดลง 10%, 25% หรือ 50% กระทบพอร์ตทั้งหมดอย่างไร",
+          "ความเร่งไม่ใช่หลักฐาน กระบวนการที่ดีต้องเหลือเวลาให้ตรวจเป้าหมาย ความเสี่ยง และข้อมูลที่ขาด",
+          "ผลของคนอื่นไม่ได้พิสูจน์ว่าทางเลือกเดียวกันเหมาะกับเป้าหมาย กรอบเวลา หรือความสามารถรับความเสี่ยงของผู้เรียน"
+        ]
+      }
+    },
+    {
+      "id": "concentration_risk-term",
+      "applied": false,
+      "english": {
+        "question": "In this lesson, what does “Concentration” mean?",
+        "options": [
+          "Dependence on a small number of related outcomes.",
+          "A promise that the investment cannot lose money.",
+          "A label for whichever asset rose most recently."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Concentration means: Dependence on a small number of related outcomes.",
+          "No key term in this curriculum promises safety or a guaranteed return.",
+          "A recent price move does not define this term or establish future value."
+        ]
+      },
+      "thai": {
+        "question": "ในบทนี้ “การกระจุกตัว” หมายถึงอะไร?",
+        "options": [
+          "การพึ่งพาผลลัพธ์ที่เกี่ยวข้องเพียงไม่กี่แหล่ง",
+          "คำสัญญาว่าการลงทุนจะไม่ขาดทุน",
+          "ชื่อเรียกสินทรัพย์ใดก็ตามที่เพิ่งขึ้นมากที่สุด"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง การกระจุกตัว หมายถึง: การพึ่งพาผลลัพธ์ที่เกี่ยวข้องเพียงไม่กี่แหล่ง",
+          "คำศัพท์สำคัญในหลักสูตรนี้ไม่มีคำใดรับประกันความปลอดภัยหรือผลตอบแทน",
+          "การเปลี่ยนราคาล่าสุดไม่ได้กำหนดความหมายของคำนี้หรือพิสูจน์มูลค่าอนาคต"
+        ]
+      }
+    },
+    {
+      "id": "concentration_risk-scenario",
+      "applied": true,
+      "english": {
+        "question": "A fictional market event creates uncertainty around concentration risk. Which response best protects the quality of the decision?",
+        "options": [
+          "Pause and apply this check: Measure exposure through underlying holdings and stress what a 10%, 25%, or 50% fall would do to the whole portfolio.",
+          "Increase the position until a previous loss has been recovered.",
+          "Treat a lucky gain as proof that no further review is needed."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. The scenario should be handled through a repeatable check: Measure exposure through underlying holdings and stress what a 10%, 25%, or 50% fall would do to the whole portfolio.",
+          "Increasing exposure to recover a loss changes risk without improving the evidence.",
+          "A lucky result does not prove that the process was sound or that the risk disappeared."
+        ]
+      },
+      "thai": {
+        "question": "เหตุการณ์ตลาดสมมติสร้างความไม่แน่นอนเกี่ยวกับความเสี่ยงจากการกระจุกตัว การตอบสนองใดรักษาคุณภาพการตัดสินใจได้ดีที่สุด?",
+        "options": [
+          "หยุดและใช้จุดตรวจนี้: วัดความเสี่ยงผ่านสินทรัพย์ภายในและทดสอบว่าการลดลง 10%, 25% หรือ 50% กระทบพอร์ตทั้งหมดอย่างไร",
+          "เพิ่มขนาดสถานะจนกว่าจะเอาขาดทุนครั้งก่อนคืนมาได้",
+          "ถือว่ากำไรจากโชคพิสูจน์แล้วว่าไม่ต้องทบทวนอีก"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง ควรรับมือสถานการณ์ด้วยจุดตรวจที่ทำซ้ำได้: วัดความเสี่ยงผ่านสินทรัพย์ภายในและทดสอบว่าการลดลง 10%, 25% หรือ 50% กระทบพอร์ตทั้งหมดอย่างไร",
+          "การเพิ่มความเสี่ยงเพื่อเอาขาดทุนคืนเปลี่ยนระดับความเสี่ยงโดยไม่ได้ทำให้หลักฐานดีขึ้น",
+          "ผลกำไรจากโชคไม่ได้พิสูจน์ว่ากระบวนการดีหรือความเสี่ยงหายไป"
+        ]
+      }
+    }
+  ]
+}

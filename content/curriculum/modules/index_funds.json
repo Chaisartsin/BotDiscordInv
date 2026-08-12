@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "slug": "index_funds",
+  "group": "building_blocks",
+  "tier": "supporting",
+  "module_version": "1.0.0",
+  "title": {
+    "english": "Index funds",
+    "thai": "กองทุนดัชนี"
+  },
+  "objective": {
+    "english": "Explain index funds and use it in a beginner investment decision.",
+    "thai": "อธิบายเรื่องกองทุนดัชนีและนำไปใช้กับการตัดสินใจลงทุนระดับเริ่มต้น"
+  },
+  "body": {
+    "english": "An index fund seeks to track a defined index rather than select securities to beat it. Results can differ from the index because of costs, sampling, taxes, timing, and tracking decisions.\n\nPractice lens: Identify exactly which index is tracked and whether its constituents match the exposure you intend.",
+    "thai": "กองทุนดัชนีพยายามติดตามดัชนีที่กำหนดแทนการเลือกหลักทรัพย์เพื่อชนะดัชนี ผลอาจต่างจากดัชนีเพราะต้นทุน การสุ่มถือ ภาษี เวลา และวิธีติดตาม\n\nแนวทางฝึกใช้: ระบุให้ชัดว่าติดตามดัชนีใดและองค์ประกอบของดัชนีตรงกับความเสี่ยงที่ต้องการหรือไม่"
+  },
+  "why_it_matters": {
+    "english": "Identify exactly which index is tracked and whether its constituents match the exposure you intend.",
+    "thai": "ระบุให้ชัดว่าติดตามดัชนีใดและองค์ประกอบของดัชนีตรงกับความเสี่ยงที่ต้องการหรือไม่"
+  },
+  "terms": {
+    "english": {
+      "Tracking difference": "The gap between a fund's return and its index return.",
+      "Decision check": "Identify exactly which index is tracked and whether its constituents match the exposure you intend."
+    },
+    "thai": {
+      "ส่วนต่างการติดตาม (Tracking difference)": "ความต่างระหว่างผลตอบแทนกองทุนกับดัชนี",
+      "จุดตรวจการตัดสินใจ (Decision check)": "ระบุให้ชัดว่าติดตามดัชนีใดและองค์ประกอบของดัชนีตรงกับความเสี่ยงที่ต้องการหรือไม่"
+    }
+  },
+  "legacy_quiz": {
+    "question": {
+      "english": "Which statement best applies the lesson on index funds?",
+      "thai": "ข้อใดนำแนวคิดเรื่องกองทุนดัชนีไปใช้ได้เหมาะสมที่สุด?"
+    },
+    "options": {
+      "english": [
+        "Use only the most recent result and ignore the original purpose.",
+        "Assume this concept removes uncertainty and guarantees a profit.",
+        "Identify exactly which index is tracked and whether its constituents match the exposure you intend."
+      ],
+      "thai": [
+        "ใช้เฉพาะผลลัพธ์ล่าสุดและไม่สนใจจุดประสงค์เดิม",
+        "ถือว่าแนวคิดนี้ขจัดความไม่แน่นอนและรับประกันกำไร",
+        "ระบุให้ชัดว่าติดตามดัชนีใดและองค์ประกอบของดัชนีตรงกับความเสี่ยงที่ต้องการหรือไม่"
+      ]
+    },
+    "explanation": {
+      "english": "Correct — Identify exactly which index is tracked and whether its constituents match the exposure you intend.",
+      "thai": "ถูกต้อง — ระบุให้ชัดว่าติดตามดัชนีใดและองค์ประกอบของดัชนีตรงกับความเสี่ยงที่ต้องการหรือไม่"
+    },
+    "correct": 2
+  },
+  "question_bank": [
+    {
+      "id": "index_funds-concept",
+      "applied": false,
+      "english": {
+        "question": "Which statement accurately summarizes index funds?",
+        "options": [
+          "An index fund seeks to track a defined index rather than select securities to beat it. Results can differ from the index because of costs, sampling, taxes, timing, and tracking decisions.",
+          "Only the latest outcome matters; the original purpose can be ignored.",
+          "Understanding this topic guarantees that an investment will be profitable."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. An index fund seeks to track a defined index rather than select securities to beat it. Results can differ from the index because of costs, sampling, taxes, timing, and tracking decisions.",
+          "This is incorrect because a recent outcome cannot replace the goal, evidence, and original decision context.",
+          "This is incorrect because education improves a process but never removes uncertainty or guarantees profit."
+        ]
+      },
+      "thai": {
+        "question": "ข้อใดสรุปเรื่องกองทุนดัชนีได้ถูกต้อง?",
+        "options": [
+          "กองทุนดัชนีพยายามติดตามดัชนีที่กำหนดแทนการเลือกหลักทรัพย์เพื่อชนะดัชนี ผลอาจต่างจากดัชนีเพราะต้นทุน การสุ่มถือ ภาษี เวลา และวิธีติดตาม",
+          "ดูเฉพาะผลล่าสุดก็พอ และไม่ต้องสนใจจุดประสงค์เดิม",
+          "เมื่อเข้าใจเรื่องนี้แล้ว การลงทุนจะมีกำไรแน่นอน"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง กองทุนดัชนีพยายามติดตามดัชนีที่กำหนดแทนการเลือกหลักทรัพย์เพื่อชนะดัชนี ผลอาจต่างจากดัชนีเพราะต้นทุน การสุ่มถือ ภาษี เวลา และวิธีติดตาม",
+          "ยังไม่ถูก เพราะผลล่าสุดไม่สามารถแทนเป้าหมาย หลักฐาน และบริบทตอนตัดสินใจได้",
+          "ยังไม่ถูก เพราะความรู้ช่วยให้กระบวนการดีขึ้น แต่ไม่ขจัดความไม่แน่นอนหรือรับประกันกำไร"
+        ]
+      }
+    },
+    {
+      "id": "index_funds-decision",
+      "applied": true,
+      "english": {
+        "question": "A beginner is making a decision involving index funds. What is the strongest next step?",
+        "options": [
+          "Identify exactly which index is tracked and whether its constituents match the exposure you intend.",
+          "Act immediately because waiting means the opportunity is certainly lost.",
+          "Copy the most profitable-looking person without checking whether their goal and risks differ."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Identify exactly which index is tracked and whether its constituents match the exposure you intend.",
+          "Urgency is not evidence. A sound process leaves room to check the purpose, risks, and missing information.",
+          "Another person's outcome does not establish that the same choice fits this learner's goal, horizon, or capacity."
+        ]
+      },
+      "thai": {
+        "question": "ผู้เริ่มต้นกำลังตัดสินใจเกี่ยวกับกองทุนดัชนี ขั้นตอนใดเหมาะสมที่สุด?",
+        "options": [
+          "ระบุให้ชัดว่าติดตามดัชนีใดและองค์ประกอบของดัชนีตรงกับความเสี่ยงที่ต้องการหรือไม่",
+          "ลงมือทันที เพราะการรอหมายถึงพลาดโอกาสแน่นอน",
+          "ทำตามคนที่ดูมีกำไรมากที่สุดโดยไม่ตรวจว่าเป้าหมายและความเสี่ยงต่างกันหรือไม่"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง ระบุให้ชัดว่าติดตามดัชนีใดและองค์ประกอบของดัชนีตรงกับความเสี่ยงที่ต้องการหรือไม่",
+          "ความเร่งไม่ใช่หลักฐาน กระบวนการที่ดีต้องเหลือเวลาให้ตรวจเป้าหมาย ความเสี่ยง และข้อมูลที่ขาด",
+          "ผลของคนอื่นไม่ได้พิสูจน์ว่าทางเลือกเดียวกันเหมาะกับเป้าหมาย กรอบเวลา หรือความสามารถรับความเสี่ยงของผู้เรียน"
+        ]
+      }
+    },
+    {
+      "id": "index_funds-term",
+      "applied": false,
+      "english": {
+        "question": "In this lesson, what does “Tracking difference” mean?",
+        "options": [
+          "The gap between a fund's return and its index return.",
+          "A promise that the investment cannot lose money.",
+          "A label for whichever asset rose most recently."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Tracking difference means: The gap between a fund's return and its index return.",
+          "No key term in this curriculum promises safety or a guaranteed return.",
+          "A recent price move does not define this term or establish future value."
+        ]
+      },
+      "thai": {
+        "question": "ในบทนี้ “ส่วนต่างการติดตาม” หมายถึงอะไร?",
+        "options": [
+          "ความต่างระหว่างผลตอบแทนกองทุนกับดัชนี",
+          "คำสัญญาว่าการลงทุนจะไม่ขาดทุน",
+          "ชื่อเรียกสินทรัพย์ใดก็ตามที่เพิ่งขึ้นมากที่สุด"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง ส่วนต่างการติดตาม หมายถึง: ความต่างระหว่างผลตอบแทนกองทุนกับดัชนี",
+          "คำศัพท์สำคัญในหลักสูตรนี้ไม่มีคำใดรับประกันความปลอดภัยหรือผลตอบแทน",
+          "การเปลี่ยนราคาล่าสุดไม่ได้กำหนดความหมายของคำนี้หรือพิสูจน์มูลค่าอนาคต"
+        ]
+      }
+    },
+    {
+      "id": "index_funds-scenario",
+      "applied": true,
+      "english": {
+        "question": "A fictional market event creates uncertainty around index funds. Which response best protects the quality of the decision?",
+        "options": [
+          "Pause and apply this check: Identify exactly which index is tracked and whether its constituents match the exposure you intend.",
+          "Increase the position until a previous loss has been recovered.",
+          "Treat a lucky gain as proof that no further review is needed."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. The scenario should be handled through a repeatable check: Identify exactly which index is tracked and whether its constituents match the exposure you intend.",
+          "Increasing exposure to recover a loss changes risk without improving the evidence.",
+          "A lucky result does not prove that the process was sound or that the risk disappeared."
+        ]
+      },
+      "thai": {
+        "question": "เหตุการณ์ตลาดสมมติสร้างความไม่แน่นอนเกี่ยวกับกองทุนดัชนี การตอบสนองใดรักษาคุณภาพการตัดสินใจได้ดีที่สุด?",
+        "options": [
+          "หยุดและใช้จุดตรวจนี้: ระบุให้ชัดว่าติดตามดัชนีใดและองค์ประกอบของดัชนีตรงกับความเสี่ยงที่ต้องการหรือไม่",
+          "เพิ่มขนาดสถานะจนกว่าจะเอาขาดทุนครั้งก่อนคืนมาได้",
+          "ถือว่ากำไรจากโชคพิสูจน์แล้วว่าไม่ต้องทบทวนอีก"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง ควรรับมือสถานการณ์ด้วยจุดตรวจที่ทำซ้ำได้: ระบุให้ชัดว่าติดตามดัชนีใดและองค์ประกอบของดัชนีตรงกับความเสี่ยงที่ต้องการหรือไม่",
+          "การเพิ่มความเสี่ยงเพื่อเอาขาดทุนคืนเปลี่ยนระดับความเสี่ยงโดยไม่ได้ทำให้หลักฐานดีขึ้น",
+          "ผลกำไรจากโชคไม่ได้พิสูจน์ว่ากระบวนการดีหรือความเสี่ยงหายไป"
+        ]
+      }
+    }
+  ]
+}

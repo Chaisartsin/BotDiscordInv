@@ -33,6 +33,7 @@ from .User_Data import (
     _apply_database_migrations,
     active_database_path,
     database_connection,
+    remove_server_membership,
 )
 
 
@@ -64,7 +65,20 @@ def verify_database(path: str | Path) -> dict:
         version_row = connection.execute(
             "SELECT COALESCE(MAX(version), 0) FROM schema_migrations"
         ).fetchone()
-        user_count = connection.execute("SELECT COUNT(*) FROM users").fetchone()[0]
+        tables = {
+            row[0]
+            for row in connection.execute(
+                "SELECT name FROM sqlite_master WHERE type = 'table'"
+            )
+        }
+        if "global_learners" in tables:
+            user_count = connection.execute(
+                "SELECT COUNT(*) FROM global_learners"
+            ).fetchone()[0]
+        elif "users" in tables:
+            user_count = connection.execute("SELECT COUNT(*) FROM users").fetchone()[0]
+        else:
+            user_count = 0
     except (sqlite3.Error, OSError) as exc:
         return {"valid": False, "reason": str(exc)[:300]}
     finally:
@@ -148,35 +162,73 @@ def restore_database_backup(path: str | Path) -> dict:
 
 
 def export_personal_data(guild_id: int, user_id: int) -> dict:
+    """Export the global learner account plus optional server-membership context."""
     with database_connection() as connection:
         _apply_database_migrations(connection)
-        row = connection.execute(
+        learner = connection.execute(
             """
             SELECT username, data_json, created_at, updated_at, last_active_at
-            FROM users WHERE guild_id = ? AND user_id = ?
+            FROM global_learners WHERE user_id = ?
             """,
-            (int(guild_id), int(user_id)),
+            (int(user_id),),
         ).fetchone()
+        memberships = connection.execute(
+            """
+            SELECT guild_id, display_name, ranking_visibility, activity_json,
+                   created_at, updated_at, last_active_at
+            FROM server_memberships WHERE user_id = ?
+            ORDER BY guild_id
+            """,
+            (int(user_id),),
+        ).fetchall()
     account = None
-    if row is not None:
+    if learner is not None:
         account = {
-            "username": row["username"],
-            "created_at": row["created_at"],
-            "updated_at": row["updated_at"],
-            "last_active_at": row["last_active_at"],
-            "state": json.loads(row["data_json"]),
+            "username": learner["username"],
+            "created_at": learner["created_at"],
+            "updated_at": learner["updated_at"],
+            "last_active_at": learner["last_active_at"],
+            "state": json.loads(learner["data_json"]),
         }
+    membership_rows = []
+    for row in memberships:
+        try:
+            activity = json.loads(row["activity_json"] or "{}")
+        except (TypeError, json.JSONDecodeError, KeyError):
+            activity = {}
+        membership_rows.append(
+            {
+                "guild_id": int(row["guild_id"]),
+                "display_name": row["display_name"],
+                "ranking_visibility": row["ranking_visibility"],
+                "community_activity": activity if isinstance(activity, dict) else {},
+                "created_at": row["created_at"],
+                "updated_at": row["updated_at"],
+                "last_active_at": row["last_active_at"],
+            }
+        )
     return {
         "exported_at": _utc_now().isoformat(),
         "bot_data_scope": {
-            "guild_id": int(guild_id),
             "user_id": int(user_id),
+            "requested_guild_id": int(guild_id),
+            "scope": "global_learner",
         },
         "account": account,
-        "beta_feedback": beta_feedback_for_user(user_id, guild_id=guild_id),
-        "rag_answer_feedback": rag_feedback_for_user(user_id, guild_id=guild_id),
-        "interaction_errors": interaction_errors_for_user(user_id, guild_id=guild_id),
-        "note": "Administrator audit records are retained separately for integrity and abuse prevention.",
+        "server_memberships": membership_rows,
+        "archived_portfolios": (
+            (account or {}).get("state", {}).get("archived_portfolios", [])
+            if account
+            else []
+        ),
+        "beta_feedback": beta_feedback_for_user(user_id),
+        "rag_answer_feedback": rag_feedback_for_user(user_id),
+        "interaction_errors": interaction_errors_for_user(user_id),
+        "note": (
+            "Learning progress is global. Server memberships only store "
+            "ranking visibility and participation. Administrator audit records "
+            "are retained separately for integrity and abuse prevention."
+        ),
     }
 
 
@@ -189,38 +241,41 @@ def export_personal_data_bytes(guild_id: int, user_id: int) -> bytes:
 
 
 def delete_personal_data(guild_id: int, user_id: int) -> dict:
+    """Delete the global learner account and all server memberships."""
     with database_connection() as connection:
         _apply_database_migrations(connection)
         with connection:
             deleted = connection.execute(
-                "DELETE FROM users WHERE guild_id = ? AND user_id = ?",
-                (int(guild_id), int(user_id)),
+                "DELETE FROM global_learners WHERE user_id = ?",
+                (int(user_id),),
+            ).rowcount
+            membership_rows = connection.execute(
+                "DELETE FROM server_memberships WHERE user_id = ?",
+                (int(user_id),),
             ).rowcount
             interaction_rows = connection.execute(
-                "DELETE FROM processed_interactions WHERE guild_id = ? AND user_id = ?",
-                (int(guild_id), int(user_id)),
+                "DELETE FROM processed_interactions WHERE user_id = ?",
+                (int(user_id),),
             ).rowcount
             rate_rows = connection.execute(
-                "DELETE FROM rate_limit_events WHERE scope_key = ?",
-                (f"user:{int(guild_id)}:{int(user_id)}",),
+                "DELETE FROM rate_limit_events WHERE scope_key LIKE ?",
+                (f"user:%:{int(user_id)}",),
             ).rowcount
     return {
         "account_deleted": bool(deleted),
+        "memberships_deleted": int(membership_rows),
         "interaction_receipts_deleted": int(interaction_rows),
         "rate_events_deleted": int(rate_rows),
-        "feedback_deleted": delete_beta_feedback_for_user(
-            user_id,
-            guild_id=guild_id,
-        ),
-        "rag_answer_feedback_deleted": delete_rag_feedback_for_user(
-            user_id,
-            guild_id=guild_id,
-        ),
-        "error_events_deleted": delete_interaction_errors_for_user(
-            user_id,
-            guild_id=guild_id,
-        ),
+        "feedback_deleted": delete_beta_feedback_for_user(user_id),
+        "rag_answer_feedback_deleted": delete_rag_feedback_for_user(user_id),
+        "error_events_deleted": delete_interaction_errors_for_user(user_id),
+        "requested_guild_id": int(guild_id),
     }
+
+
+def leave_server_membership(guild_id: int, user_id: int) -> dict:
+    """Remove only this server's membership; keep global learning progress."""
+    return remove_server_membership(guild_id, user_id)
 
 
 def purge_expired_data(
@@ -233,24 +288,48 @@ def purge_expired_data(
     with database_connection() as connection:
         _apply_database_migrations(connection)
         with connection:
-            stale = connection.execute(
+            stale_memberships = connection.execute(
                 """
-                SELECT guild_id, user_id FROM users
+                SELECT guild_id, user_id FROM server_memberships
                 WHERE guild_id != ? AND last_active_at < ?
                 """,
                 (LEGACY_GUILD_ID, cutoff),
             ).fetchall()
-            for row in stale:
+            for row in stale_memberships:
                 connection.execute(
-                    "DELETE FROM users WHERE guild_id = ? AND user_id = ?",
+                    """
+                    DELETE FROM server_memberships
+                    WHERE guild_id = ? AND user_id = ?
+                    """,
                     (row["guild_id"], row["user_id"]),
                 )
                 connection.execute(
-                    "DELETE FROM processed_interactions WHERE guild_id = ? AND user_id = ?",
+                    """
+                    DELETE FROM processed_interactions
+                    WHERE guild_id = ? AND user_id = ?
+                    """,
                     (row["guild_id"], row["user_id"]),
+                )
+            stale_learners = connection.execute(
+                """
+                SELECT user_id FROM global_learners
+                WHERE last_active_at < ?
+                  AND user_id NOT IN (SELECT user_id FROM server_memberships)
+                """,
+                (cutoff,),
+            ).fetchall()
+            for row in stale_learners:
+                connection.execute(
+                    "DELETE FROM global_learners WHERE user_id = ?",
+                    (row["user_id"],),
+                )
+                connection.execute(
+                    "DELETE FROM processed_interactions WHERE user_id = ?",
+                    (row["user_id"],),
                 )
     return {
-        "users_deleted": len(stale),
+        "memberships_deleted": len(stale_memberships),
+        "users_deleted": len(stale_learners),
         "feedback_deleted": purge_old_beta_feedback(
             FEEDBACK_RETENTION_DAYS,
             now=current,
@@ -308,16 +387,16 @@ def purge_generated_files(*, now: datetime | None = None) -> int:
 
 
 def purge_old_backups(
-    retention_days: int = BACKUP_RETENTION_DAYS,
     *,
     now: datetime | None = None,
+    retention_days: int = BACKUP_RETENTION_DAYS,
 ) -> int:
     current = now or _utc_now()
-    cutoff = current - timedelta(days=max(1, int(retention_days)))
-    removed = 0
     directory = backup_directory()
     if not directory.exists():
         return 0
+    cutoff = current - timedelta(days=max(1, int(retention_days)))
+    removed = 0
     for path in directory.glob("users-*.sqlite3"):
         modified = datetime.fromtimestamp(path.stat().st_mtime, timezone.utc)
         if modified < cutoff:

@@ -1,0 +1,256 @@
+{
+  "schema_version": 1,
+  "slug": "asset_allocation",
+  "group": "building_blocks",
+  "tier": "core",
+  "module_version": "1.1.0",
+  "title": {
+    "english": "Asset allocation",
+    "thai": "การจัดสรรสินทรัพย์"
+  },
+  "objective": {
+    "english": "Explain asset allocation and use it in a beginner investment decision.",
+    "thai": "อธิบายเรื่องการจัดสรรสินทรัพย์และนำไปใช้กับการตัดสินใจลงทุนระดับเริ่มต้น"
+  },
+  "body": {
+    "english": "Asset allocation is the division of a portfolio among asset types such as stocks, bonds, and cash. It often drives portfolio behavior more than the choice between two similar securities.\n\nPractice lens: Set broad weights from goals, horizon, capacity, and liquidity needs before choosing individual products.\n\n**Deep practice**\n1. Explain in your own words: What problem does asset allocation help you solve?\n2. Name one decision you would change after learning this.\n3. Name one unfamiliar situation where the same check still applies.",
+    "thai": "การจัดสรรสินทรัพย์คือการแบ่งพอร์ตระหว่างประเภทสินทรัพย์ เช่น หุ้น ตราสารหนี้ และเงินสด ซึ่งมักกำหนดพฤติกรรมพอร์ตมากกว่าการเลือกหลักทรัพย์คล้ายกันสองรายการ\n\nแนวทางฝึกใช้: กำหนดสัดส่วนกว้างจากเป้าหมาย กรอบเวลา ความสามารถรับความเสี่ยง และสภาพคล่องก่อนเลือกผลิตภัณฑ์รายตัว\n\n**แบบฝึกเชิงลึก**\n1. อธิบายด้วยคำของคุณเอง: บทนี้ช่วยแก้ปัญหาอะไร?\n2. ระบุการตัดสินใจหนึ่งอย่างที่คุณจะเปลี่ยนหลังเรียนบทนี้\n3. ยกสถานการณ์ที่ไม่คุ้นเคยหนึ่งอย่างที่ยังใช้จุดตรวจเดียวกันได้"
+  },
+  "why_it_matters": {
+    "english": "Set broad weights from goals, horizon, capacity, and liquidity needs before choosing individual products.",
+    "thai": "กำหนดสัดส่วนกว้างจากเป้าหมาย กรอบเวลา ความสามารถรับความเสี่ยง และสภาพคล่องก่อนเลือกผลิตภัณฑ์รายตัว"
+  },
+  "terms": {
+    "english": {
+      "Asset allocation": "The portfolio weights assigned to different asset classes.",
+      "Decision check": "Set broad weights from goals, horizon, capacity, and liquidity needs before choosing individual products."
+    },
+    "thai": {
+      "การจัดสรรสินทรัพย์ (Asset allocation)": "สัดส่วนพอร์ตที่กำหนดให้สินทรัพย์แต่ละประเภท",
+      "จุดตรวจการตัดสินใจ (Decision check)": "กำหนดสัดส่วนกว้างจากเป้าหมาย กรอบเวลา ความสามารถรับความเสี่ยง และสภาพคล่องก่อนเลือกผลิตภัณฑ์รายตัว"
+    }
+  },
+  "legacy_quiz": {
+    "question": {
+      "english": "Which statement best applies the lesson on asset allocation?",
+      "thai": "ข้อใดนำแนวคิดเรื่องการจัดสรรสินทรัพย์ไปใช้ได้เหมาะสมที่สุด?"
+    },
+    "options": {
+      "english": [
+        "Set broad weights from goals, horizon, capacity, and liquidity needs before choosing individual products.",
+        "Use only the most recent result and ignore the original purpose.",
+        "Assume this concept removes uncertainty and guarantees a profit."
+      ],
+      "thai": [
+        "กำหนดสัดส่วนกว้างจากเป้าหมาย กรอบเวลา ความสามารถรับความเสี่ยง และสภาพคล่องก่อนเลือกผลิตภัณฑ์รายตัว",
+        "ใช้เฉพาะผลลัพธ์ล่าสุดและไม่สนใจจุดประสงค์เดิม",
+        "ถือว่าแนวคิดนี้ขจัดความไม่แน่นอนและรับประกันกำไร"
+      ]
+    },
+    "explanation": {
+      "english": "Correct — Set broad weights from goals, horizon, capacity, and liquidity needs before choosing individual products.",
+      "thai": "ถูกต้อง — กำหนดสัดส่วนกว้างจากเป้าหมาย กรอบเวลา ความสามารถรับความเสี่ยง และสภาพคล่องก่อนเลือกผลิตภัณฑ์รายตัว"
+    },
+    "correct": 0
+  },
+  "question_bank": [
+    {
+      "id": "asset_allocation-concept",
+      "kind": "concept",
+      "applied": false,
+      "english": {
+        "question": "Which statement best captures asset allocation?",
+        "options": [
+          "Choosing mix weights across asset types to match goal, horizon, and capacity",
+          "This topic guarantees profits if memorized.",
+          "Only the most recent price move defines this topic."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. choosing mix weights across asset types to match goal, horizon, and capacity.",
+          "Education improves process quality; it never guarantees profit.",
+          "A recent price move is not a definition of the concept."
+        ]
+      },
+      "thai": {
+        "question": "ข้อใดสรุปเรื่องการจัดสรรสินทรัพย์ได้ดีที่สุด?",
+        "options": [
+          "การเลือกน้ำหนักระหว่างประเภทสินทรัพย์ให้เข้ากับเป้าหมาย กรอบเวลา และความสามารถรับความเสี่ยง",
+          "ท่องจำหัวข้อนี้แล้วจะได้กำไรแน่นอน",
+          "มีเพียงการเคลื่อนไหวราคาล่าสุดที่กำหนดหัวข้อนี้"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง การเลือกน้ำหนักระหว่างประเภทสินทรัพย์ให้เข้ากับเป้าหมาย กรอบเวลา และความสามารถรับความเสี่ยง",
+          "ความรู้ช่วยกระบวนการ แต่ไม่รับประกันกำไร",
+          "ราคาล่าสุดไม่ได้ให้คำจำกัดความของแนวคิด"
+        ]
+      }
+    },
+    {
+      "id": "asset_allocation-term",
+      "kind": "term",
+      "applied": false,
+      "english": {
+        "question": "What does the core term for asset allocation emphasize?",
+        "options": [
+          "Choosing mix weights across asset types to match goal, horizon, and capacity",
+          "A promise that losses are impossible.",
+          "A ranking of other people's wealth."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. choosing mix weights across asset types to match goal, horizon, and capacity.",
+          "No curriculum term promises zero loss.",
+          "Other people's wealth is not the definition."
+        ]
+      },
+      "thai": {
+        "question": "คำศัพท์หลักของเรื่องการจัดสรรสินทรัพย์เน้นอะไร?",
+        "options": [
+          "การเลือกน้ำหนักระหว่างประเภทสินทรัพย์ให้เข้ากับเป้าหมาย กรอบเวลา และความสามารถรับความเสี่ยง",
+          "คำสัญญาว่าจะไม่ขาดทุน",
+          "การจัดอันดับความมั่งคั่งของคนอื่น"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง การเลือกน้ำหนักระหว่างประเภทสินทรัพย์ให้เข้ากับเป้าหมาย กรอบเวลา และความสามารถรับความเสี่ยง",
+          "คำศัพท์ในหลักสูตรไม่ได้รับประกันว่าไม่ขาดทุน",
+          "ความมั่งคั่งของคนอื่นไม่ใช่คำจำกัดความ"
+        ]
+      }
+    },
+    {
+      "id": "asset_allocation-numerical",
+      "kind": "numerical",
+      "applied": true,
+      "english": {
+        "question": "Numerical check for asset allocation: which reading is sound?",
+        "options": [
+          "An 80/20 stock-bond mix is a policy choice, not a prediction of next month's winner",
+          "Ignore the numbers and copy the loudest tip.",
+          "Treat any large positive number as proof the risk disappeared."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. An 80/20 stock-bond mix is a policy choice, not a prediction of next month's winner.",
+          "Loud tips are not calculations.",
+          "A large positive number can still hide capacity and process failures."
+        ]
+      },
+      "thai": {
+        "question": "จุดตรวจเชิงตัวเลขเรื่องการจัดสรรสินทรัพย์: ข้อใดสมเหตุสมผล?",
+        "options": [
+          "สัดส่วนหุ้น/ตราสารหนี้ 80/20 เป็นนโยบาย ไม่ใช่การทำนายผู้ชนะเดือนหน้า",
+          "ไม่ต้องดูตัวเลข แค่ทำตามคำแนะนำที่ดังที่สุด",
+          "ถือว่าตัวเลขบวกมาก ๆ พิสูจน์ว่าความเสี่ยงหายไป"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง สัดส่วนหุ้น/ตราสารหนี้ 80/20 เป็นนโยบาย ไม่ใช่การทำนายผู้ชนะเดือนหน้า",
+          "คำแนะนำที่ดังไม่ใช่การคำนวณ",
+          "ตัวเลขบวกมากยังซ่อนความล้มเหลวของความสามารถรับความเสี่ยงและกระบวนการได้"
+        ]
+      }
+    },
+    {
+      "id": "asset_allocation-document",
+      "kind": "document",
+      "applied": true,
+      "english": {
+        "question": "A fictional one-page summary about asset allocation lists a claim without sources. What should you do?",
+        "options": [
+          "Pause, demand verifiable evidence, and refuse to act on unsourced urgency.",
+          "Trust the page because it uses confident language.",
+          "Share it immediately so others can act first."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Document-based practice starts with evidence quality.",
+          "Confidence is not a source.",
+          "Speed without verification spreads risk."
+        ]
+      },
+      "thai": {
+        "question": "สรุปหนึ่งหน้าสมมติเรื่องการจัดสรรสินทรัพย์มีคำกล่าวอ้างโดยไม่มีแหล่ง ควรทำอย่างไร?",
+        "options": [
+          "หยุด ขอหลักฐานตรวจสอบได้ และไม่ลงมือเพราะความเร่งที่ไม่มีแหล่ง",
+          "เชื่อหน้ากระดาษเพราะใช้ภาษามั่นใจ",
+          "แชร์ทันทีเพื่อให้คนอื่นลงมือก่อน"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง แบบฝึกจากเอกสารเริ่มที่คุณภาพหลักฐาน",
+          "ความมั่นใจไม่ใช่แหล่งอ้างอิง",
+          "ความเร็วโดยไม่ตรวจคือการกระจายความเสี่ยง"
+        ]
+      }
+    },
+    {
+      "id": "asset_allocation-applied",
+      "kind": "applied",
+      "applied": true,
+      "english": {
+        "question": "When making a beginner decision involving asset allocation, what is the strongest next step?",
+        "options": [
+          "Apply the lesson check: choosing mix weights across asset types to match goal, horizon, and capacity.",
+          "Act immediately so you do not ‘miss out’.",
+          "Copy another person's portfolio without comparing goals."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Use a repeatable check: choosing mix weights across asset types to match goal, horizon, and capacity.",
+          "FOMO is not evidence.",
+          "Another person's portfolio may not match your horizon or capacity."
+        ]
+      },
+      "thai": {
+        "question": "เมื่อตัดสินใจระดับเริ่มต้นเกี่ยวกับการจัดสรรสินทรัพย์ ขั้นตอนใดแข็งแรงที่สุด?",
+        "options": [
+          "ใช้จุดตรวจของบท: การเลือกน้ำหนักระหว่างประเภทสินทรัพย์ให้เข้ากับเป้าหมาย กรอบเวลา และความสามารถรับความเสี่ยง",
+          "ลงมือทันทีเพื่อไม่ให้ ‘พลาดโอกาส’",
+          "ก็อปพอร์ตคนอื่นโดยไม่เทียบเป้าหมาย"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง ใช้จุดตรวจที่ทำซ้ำได้: การเลือกน้ำหนักระหว่างประเภทสินทรัพย์ให้เข้ากับเป้าหมาย กรอบเวลา และความสามารถรับความเสี่ยง",
+          "ความกลัวพลาดไม่ใช่หลักฐาน",
+          "พอร์ตของคนอื่นอาจไม่เข้ากับกรอบเวลาหรือความสามารถของคุณ"
+        ]
+      }
+    },
+    {
+      "id": "asset_allocation-transfer",
+      "kind": "transfer",
+      "applied": true,
+      "english": {
+        "question": "You later meet an unfamiliar product marketed with asset allocation-sounding claims. Which transfer is best?",
+        "options": [
+          "Reuse the same check—choosing mix weights across asset types to match goal, horizon, and capacity—and refuse action you cannot explain under a loss.",
+          "Assume the new label resets all previous risk lessons.",
+          "Skip reflections because transfer situations are exempt."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Transfer means applying the same process to a new surface.",
+          "New labels do not erase risk principles.",
+          "Unfamiliar scenarios need more reflection, not less."
+        ]
+      },
+      "thai": {
+        "question": "คุณเจอผลิตภัณฑ์ใหม่ที่โฆษณาด้วยถ้อยคำคล้ายการจัดสรรสินทรัพย์ การโอนใช้ใดดีที่สุด?",
+        "options": [
+          "ใช้จุดตรวจเดิม—การเลือกน้ำหนักระหว่างประเภทสินทรัพย์ให้เข้ากับเป้าหมาย กรอบเวลา และความสามารถรับความเสี่ยง—และไม่ลงมือถ้าอธิบายตอนขาดทุนไม่ได้",
+          "ถือว่าชื่อใหม่ล้างบทเรียนความเสี่ยงทั้งหมด",
+          "ข้ามการสะท้อนคิด เพราะสถานการณ์โอนใช้ได้รับการยกเว้น"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง การโอนใช้คือการใช้กระบวนการเดิมกับหน้าตาใหม่",
+          "ป้ายใหม่ไม่ได้ลบหลักความเสี่ยง",
+          "สถานการณ์ไม่คุ้นเคยต้องการการสะท้อนคิดมากขึ้น ไม่ใช่น้อยลง"
+        ]
+      }
+    }
+  ]
+}

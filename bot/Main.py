@@ -45,6 +45,9 @@ from .User_Data import (
     set_learning_goal,
     record_lesson_assessment,
     record_capstone_assessment,
+    get_server_settings,
+    set_server_settings,
+    choose_archived_portfolio,
 )
 from .Invest_Logic import (
     generate_news,
@@ -216,9 +219,13 @@ from .Beta_Feedback import (
     summarize_beta_feedback,
 )
 from .Interaction_Safety import (
-    claim_interaction,
-    consume_rate_limit,
+    claim_interaction_async,
+    consume_rate_limit_async,
 )
+from .Async_Offload import run_blocking
+from .Scale_Config import load_scale_config
+from .Alerts import recover_stale_jobs, recent_unrecovered_alerts
+from .Object_Storage import resolve_chart_path
 from .Data_Management import (
     backup_database_if_due,
     delete_personal_data,
@@ -252,7 +259,7 @@ BOT_ADMIN_FILE = PROJECT_ROOT / "config" / "BOT_ADMINS.txt"
 
 # ------------------- bot identity -------------------
 BOT_NAME = "Invest Learning Bot"
-BOT_VERSION = "0.46.0-beta"
+BOT_VERSION = "0.49.0-beta"
 BOT_RELEASE_NAME = "Feature Freeze — Privacy, Restructure, Analytics"
 QUANTITY_DISPLAY_EPSILON = 1e-8
 BOT_ADMIN_ROLE_NAME = "Invest Bot Admin"
@@ -283,7 +290,7 @@ CATEGORY_ENGLISH_COPY = {
     ),
     "knowledge": (
         "Research & Knowledge",
-        "Grounded questions, fictional AI practice news, and approved learning sources.",
+        "Grounded questions, Fictional News Lab practice headlines, and approved learning sources.",
     ),
     "community": (
         "Profile & Community",
@@ -303,7 +310,7 @@ COMMAND_ENGLISH_COPY = {
     "learn": ("Open lessons and progress", "Choose any lesson, optionally mark a learning purpose, resume an unfinished lesson, or open ℹ️ Info for a private guide."),
     "portfolio": ("Manage a simulated portfolio", "Trade fractional units, review risk, fast-forward time, or open ℹ️ Info for P&L details."),
     "simulate": ("Run a five-day scenario", "Practice Buy, Stay in Cash, or Need More Information and use ℹ️ Info to understand exposure and outcomes."),
-    "research": ("Open the Research Center", "Ask versioned, reviewed questions, inspect source status, privately rate answers, or open clearly separated fictional AI practice news."),
+    "research": ("Open the Research Center", "Ask versioned, reviewed questions, inspect source status, privately rate answers, or open clearly separated Fictional News Lab practice headlines."),
     "dashboard": ("Administer students and data", "File-authorized admins can manage student data, inspect RAG weak areas and unanswered categories, validate citations, and review safety guidance."),
     "profile": ("View learning progress", "Review lessons, reflections, risk planning, diversification, participation, and the learning-first leaderboard. Simulated net worth is an optional entertainment view."),
 }
@@ -336,12 +343,10 @@ from .simulation import ui as simulation_ui
 from . import ui_runtime
 
 # ------------------- discord -------------------
-# Least-privilege intents: guild metadata + members for role enrollment /
-# admin learner tools. Message content and presence are not required for
-# slash-command learning flows.
+# Least-privilege intents: guild metadata only. Learning progress is global and
+# does not require the privileged members intent for enrollment or leaderboards.
 intents = discord.Intents.none()
 intents.guilds = True
-intents.members = True
 
 
 bot = commands.Bot(
@@ -453,7 +458,7 @@ async def claim_discord_interaction(interaction: Interaction) -> bool:
     action = "interaction"
     if isinstance(data, dict):
         action = str(data.get("name") or data.get("custom_id") or action)
-    accepted = claim_interaction(
+    accepted = await claim_interaction_async(
         interaction_id,
         guild_id=getattr(interaction.guild, "id", None),
         user_id=getattr(interaction.user, "id", None),
@@ -478,7 +483,7 @@ async def consume_user_rate_limit(
 ) -> bool:
     guild_id = int(getattr(interaction.guild, "id", 0) or 0)
     user_id = int(getattr(interaction.user, "id", 0) or 0)
-    result = consume_rate_limit(
+    result = await consume_rate_limit_async(
         f"user:{guild_id}:{user_id}",
         action,
         limit=limit,
@@ -681,10 +686,11 @@ def recent_admin_audit(
 
 def _file_from_path(path: str) -> File | None:
     try:
-        with open(path, "rb") as f:
+        resolved = resolve_chart_path(path)
+        with open(resolved, "rb") as f:
             buf = BytesIO(f.read())
         buf.seek(0)
-        return File(buf, filename=os.path.basename(path))
+        return File(buf, filename=os.path.basename(resolved))
     except Exception:
         return None
 
@@ -778,7 +784,30 @@ EXPERIENCE_LABELS = {
 
 
 async def send_guild_introduction(guild: discord.Guild) -> bool:
-    """Send the welcome embed to the first suitable server text channel."""
+    """Send a compact install acknowledgement, or stay silent per server settings."""
+    from .User_Data import get_server_settings
+
+    settings = get_server_settings(guild.id)
+    mode = settings.get("join_acknowledgement", "compact")
+    if mode == "silent":
+        return False
+    if mode == "full":
+        description = (
+            f"**{guild.name}** can use Invest Learning Bot with zero setup.\n"
+            "Learners run `/start` on their own. Progress stays private and follows "
+            "them across servers. Optional: `/server-settings`."
+        )
+    else:
+        description = (
+            f"Installed in **{guild.name}**. Learners can `/start` immediately — "
+            "no Student role or admin setup required. Optional: `/server-settings`."
+        )
+    embed = Embed(
+        title="Invest Learning Bot",
+        description=description,
+        color=discord.Color.blurple(),
+    )
+    embed.set_footer(text="Simulated money only • Not financial advice")
     candidate_channels = []
     if guild.system_channel is not None:
         candidate_channels.append(guild.system_channel)
@@ -795,9 +824,7 @@ async def send_guild_introduction(guild: discord.Guild) -> bool:
             if not permissions.send_messages or not permissions.embed_links:
                 continue
         try:
-            await channel.send(
-                embed=bot_introduction_embed(guild.name),
-            )
+            await channel.send(embed=embed)
             return True
         except HTTPException:
             continue
@@ -910,7 +937,7 @@ async def news_refresher_loop():
     await bot.wait_until_ready()
     while not bot.is_closed():
         try:
-            await asyncio.to_thread(refresh_daily_news_real, AI, MODEL_ID, DATA_DIR)
+            await run_blocking(refresh_daily_news_real, AI, MODEL_ID, DATA_DIR)
         except Exception as exc:
             STRUCTURED_LOGGER.exception("news_refresh_failed", exc)
         delay = seconds_until_next_refresh(NEWS_HH, NEWS_MM)
@@ -922,18 +949,50 @@ async def storage_maintenance_loop():
     await bot.wait_until_ready()
     while not bot.is_closed():
         try:
-            await asyncio.to_thread(backup_database_if_due, max_age_hours=24)
-            await asyncio.to_thread(purge_expired_data)
+            await run_blocking(backup_database_if_due, max_age_hours=24)
+            await run_blocking(purge_expired_data)
+            try:
+                from .RAG_Store import monitor_source_freshness
+
+                await run_blocking(monitor_source_freshness, True)
+            except Exception as exc:
+                STRUCTURED_LOGGER.exception("rag_freshness_monitor_failed", exc)
             try:
                 from .Diagnostic_Traces import DiagnosticTraceStore
 
                 store = DiagnosticTraceStore(DATA_DIR / "diagnostic_traces.jsonl")
-                await asyncio.to_thread(store.purge_expired)
+                await run_blocking(store.purge_expired)
             except Exception as exc:
                 STRUCTURED_LOGGER.exception("diagnostic_purge_failed", exc)
         except Exception as exc:
             STRUCTURED_LOGGER.exception("storage_maintenance_failed", exc)
         await asyncio.sleep(3600)
+
+
+async def scale_recovery_loop():
+    """Re-queue crashed worker jobs; log unrecovered alerts without blocking learners."""
+    await bot.wait_until_ready()
+    while not bot.is_closed():
+        try:
+            recovered = await run_blocking(recover_stale_jobs, older_than_seconds=300.0)
+            if recovered:
+                STRUCTURED_LOGGER.log(
+                    "warning",
+                    "stale_jobs_requeued",
+                    recovered=recovered,
+                    instance_id=load_scale_config().instance_id,
+                )
+            open_alerts = await run_blocking(recent_unrecovered_alerts, 5)
+            if open_alerts:
+                STRUCTURED_LOGGER.log(
+                    "warning",
+                    "unrecovered_alerts_present",
+                    count=len(open_alerts),
+                    alert_types=[item.get("alert_type") for item in open_alerts],
+                )
+        except Exception as exc:
+            STRUCTURED_LOGGER.exception("scale_recovery_failed", exc)
+        await asyncio.sleep(60)
 
 # ------------------- views -------------------
 
@@ -961,12 +1020,19 @@ async def on_ready():
     if not getattr(bot, "_storage_loop_started", False):
         bot._storage_loop_started = True
         bot.loop.create_task(storage_maintenance_loop())
+    if not getattr(bot, "_scale_recovery_started", False):
+        bot._scale_recovery_started = True
+        bot.loop.create_task(scale_recovery_loop())
+    scale = load_scale_config()
     STRUCTURED_LOGGER.log(
         "info",
         "bot_ready",
         bot_version=BOT_VERSION,
         registered_commands=len(command_health.registered),
         guild_count=len(bot.guilds),
+        instance_id=scale.instance_id,
+        infra_backend=("postgresql" if scale.uses_postgres_infra else "sqlite"),
+        object_storage=scale.object_storage_backend,
     )
     print(f"------- {BOT_NAME} v{BOT_VERSION} Started -------")
 
@@ -1120,6 +1186,93 @@ async def accessibility_settings(interaction: Interaction):
 
 
 @bot.tree.command(
+    name="server-settings",
+    description=app_commands.locale_str(
+        "Optional server defaults for join messages and leaderboards",
+        key="command_server_settings_description",
+    ),
+)
+@app_commands.describe(
+    join_acknowledgement=app_commands.locale_str(
+        "compact (default), silent, or full",
+        key="option_server_join_acknowledgement",
+    ),
+    public_leaderboard=app_commands.locale_str(
+        "Enable the opt-in learning board in this server (off by default)",
+        key="option_server_public_leaderboard",
+    ),
+)
+@app_commands.choices(
+    join_acknowledgement=[
+        app_commands.Choice(name="compact", value="compact"),
+        app_commands.Choice(name="silent", value="silent"),
+        app_commands.Choice(name="full", value="full"),
+    ]
+)
+async def server_settings_command(
+    interaction: Interaction,
+    join_acknowledgement: app_commands.Choice[str] | None = None,
+    public_leaderboard: bool | None = None,
+):
+    language = get_user_preferences(
+        interaction.user.id,
+        interaction.user.name,
+        store_path,
+    )["language"]
+    guild = interaction.guild
+    if guild is None:
+        await safe_followup(
+            interaction,
+            content=tr("server_only", language),
+            ephemeral=True,
+        )
+        return
+    member = interaction.user
+    can_manage = bool(
+        getattr(getattr(member, "guild_permissions", None), "manage_guild", False)
+        or is_bot_admin(member)
+    )
+    if not can_manage:
+        await safe_followup(
+            interaction,
+            content=tr("server_settings_permission", language),
+            ephemeral=True,
+        )
+        return
+    updates = {}
+    if join_acknowledgement is not None:
+        updates["join_acknowledgement"] = join_acknowledgement.value
+    if public_leaderboard is not None:
+        updates["public_leaderboard"] = public_leaderboard
+    settings = (
+        set_server_settings(guild.id, updates)
+        if updates
+        else get_server_settings(guild.id)
+    )
+    em = Embed(
+        title=tr("server_settings_title", language),
+        description=tr("server_settings_description", language),
+        color=discord.Color.blurple(),
+    )
+    em.add_field(
+        name=tr("server_settings_join_name", language),
+        value=str(settings.get("join_acknowledgement", "compact")),
+        inline=True,
+    )
+    em.add_field(
+        name=tr("server_settings_leaderboard_name", language),
+        value=(
+            tr("status_complete", language)
+            if settings.get("public_leaderboard", False)
+            else tr("status_incomplete", language)
+        ),
+        inline=True,
+    )
+    em.set_footer(text=tr("server_settings_footer", language))
+    await safe_followup(interaction, embed=em, ephemeral=True)
+
+
+@bot.tree.command(
     name="start",
     description=app_commands.locale_str(
         "Join as a learner and begin the new-user tutorial",
@@ -1143,39 +1296,9 @@ async def start_learning(interaction: Interaction):
         )
         return
     await interaction.response.defer(ephemeral=private, thinking=True)
-    try:
-        student_role, role_was_added = await assign_student_role(
-            interaction.user
-        )
-    except PermissionError as exc:
-        await safe_followup(
-            interaction,
-            content=tr("start_role_permission_detail", language, error=exc),
-            ephemeral=True,
-        )
-        return
-    except (Forbidden, HTTPException):
-        await safe_followup(
-            interaction,
-            content=tr("start_role_permission", language),
-            ephemeral=True,
-        )
-        return
-    if role_was_added:
-        record_admin_audit(
-            interaction,
-            user_id,
-            interaction.user.display_name,
-            "student_self_enroll",
-            {"role": student_role.name},
-        )
-    role_status = "✅ " + tr(
-        "start_role_assigned" if role_was_added else "start_role_existing",
-        language,
-        role=student_role.name,
-    )
     progress = get_learning_progress(user_id, username, store_path)
     money = get_user_money(user_id, username, store_path)
+    role_status = tr("start_ready_status", language)
 
     status = tr(
         "start_replay_status" if progress["onboarding_complete"] else "start_new_status",
@@ -1212,6 +1335,27 @@ async def start_learning(interaction: Interaction):
     if not progress["onboarding_complete"]:
         for name, value in privacy_summary_embed_fields(language):
             em.add_field(name=name, value=value, inline=False)
+        if progress.get("tutorial_started"):
+            start_view = TutorialView(
+                user_id,
+                username,
+                progress.get("experience_level", "beginner"),
+                language,
+                preferences.get("reading_mode", "simple"),
+            )
+            em.title = f"▶️ {tr('start_title', language)}"
+            em.description = tr(
+                "start_resume_description",
+                language,
+                page=int(progress.get("tutorial_page_index", 0)) + 1,
+            )
+            await safe_followup(
+                interaction,
+                embed=start_view._current_embed(),
+                view=start_view,
+                ephemeral=private,
+            )
+            return
         start_view = PrivacyOnboardingContinueView(user_id, username, language)
     else:
         start_view = ExperienceLevelView(user_id, username, language)
@@ -1241,9 +1385,24 @@ async def learn(interaction: Interaction):
     progress = get_learning_progress(user_id, username, store_path)
 
     if not progress["onboarding_complete"]:
+        if progress.get("tutorial_started"):
+            tutorial = TutorialView(
+                user_id,
+                username,
+                progress.get("experience_level", "beginner"),
+                preferences["language"],
+                preferences.get("reading_mode", "simple"),
+            )
+            await safe_followup(
+                interaction,
+                embed=tutorial._current_embed(),
+                view=tutorial,
+                ephemeral=private,
+            )
+            return
         em = Embed(
             title=f"🎓 {tr('learn_tutorial_title', preferences['language'])}",
-            description=tr("learn_tutorial_description", preferences["language"]),
+            description=tr("learn_tutorial_description", preferences['language']),
             color=discord.Color.orange(),
         )
         await safe_followup(
@@ -1807,7 +1966,7 @@ async def invest(
 
     rounds = int(stats.get("rounds", 0))
 
-    prepared = await asyncio.to_thread(
+    prepared = await run_blocking(
         SIMULATION_INTERACTIONS.prepare,
         ai_client=AI,
         model_id=MODEL_ID,
@@ -1892,7 +2051,7 @@ async def dailynews(interaction: Interaction):
     items = load_today_news(DATA_DIR)
     if not items:
         try:
-            items = await asyncio.to_thread(
+            items = await run_blocking(
                 refresh_daily_news_real,
                 AI,
                 MODEL_ID,
@@ -1932,18 +2091,18 @@ async def dailynews(interaction: Interaction):
     )
     embed = Embed(
         title=(
-            "🧪 ข่าวฝึกสมมติที่ AI สร้าง — ไม่ใช่ข่าวสด"
+            "🧪 ห้องปฏิบัติการข่าวสมมติ — ไม่ใช่ข่าวสด"
             if preferences["language"] == "thai"
-            else "🧪 AI-generated practice headlines — not live news"
+            else "🧪 Fictional News Lab — not live news"
         ),
         description=separation_notice + news_body,
         color=discord.Color.dark_gold(),
     )
     embed.set_footer(
         text=(
-            f"สร้างรอบเวลา {NEWS_HH:02d}:{NEWS_MM:02d} น. • เนื้อหาสมมติไม่ใช้เป็นแหล่งอ้างอิง RAG"
+            f"ห้องปฏิบัติการข่าวสมมติ • รอบ {NEWS_HH:02d}:{NEWS_MM:02d} น. • ไม่ใช้เป็นแหล่งอ้างอิง RAG"
             if preferences["language"] == "thai"
-            else f"Generated on the {NEWS_HH:02d}:{NEWS_MM:02d} cycle • fictional material is never a RAG citation"
+            else f"Fictional News Lab • {NEWS_HH:02d}:{NEWS_MM:02d} cycle • never a RAG citation"
         )
     )
     await safe_followup(interaction, embed=embed, ephemeral=private)
@@ -1986,7 +2145,7 @@ async def simulation_center(interaction: Interaction):
 @bot.tree.command(
     name="research",
     description=app_commands.locale_str(
-        "Ask sourced questions, rate answers, and open fictional practice news",
+        "Ask sourced questions, rate answers, and open Fictional News Lab",
         key="command_research_description",
     ),
 )
@@ -2050,11 +2209,6 @@ async def learning_dashboard(
         return
 
     users = get_all_users(store_path)
-    all_members = {
-        member.id: member
-        for member in guild.members
-        if not member.bot
-    }
     admin_role = management_role(guild, BOT_ADMIN_ROLE_NAME)
     admin_role_configured = (
         configured_role_id(guild, BOT_ADMIN_ROLE_NAME) is not None
@@ -2063,21 +2217,13 @@ async def learning_dashboard(
     student_role_configured = (
         configured_role_id(guild, STUDENT_ROLE_NAME) is not None
     )
-    members = {
-        member_id: member
-        for member_id, member in all_members.items()
-        if (
-            not student_role_configured
-            or (student_role is not None and is_student_member(member))
-        )
-    }
+    # Without the privileged members intent, learner reports use membership rows.
     server_rows = {
         user_id: {
             **row,
-            "username": members[user_id].display_name,
+            "username": row.get("username") or str(user_id),
         }
         for user_id, row in users.items()
-        if user_id in members
     }
     lesson_titles = [
         lesson["title"] if is_thai else lesson.get("short_title", lesson["title"])
@@ -2092,20 +2238,6 @@ async def learning_dashboard(
                     "บอตไม่มีข้อมูลเส้นทางการเรียนสำหรับตรวจสอบ"
                     if is_thai
                     else "Bot accounts do not have a learning path to review."
-                ),
-                ephemeral=True,
-            )
-            return
-        if student_role_configured and (
-            student_role is None or not is_student_member(student)
-        ):
-            await safe_followup(
-                interaction,
-                content=(
-                    f"สมาชิกคนนี้ยังไม่มีบทบาท **{STUDENT_ROLE_NAME}** "
-                    "เพิ่มบทบาทจากปุ่มจัดการบทบาทก่อน"
-                    if is_thai
-                    else f"This member does not have the **{STUDENT_ROLE_NAME}** role. Use **Manage roles** before opening a learner report."
                 ),
                 ephemeral=True,
             )
@@ -2156,7 +2288,7 @@ async def learning_dashboard(
 
     snapshot = build_learning_dashboard(
         server_rows,
-        members,
+        server_rows.keys(),
         lesson_titles,
         language=language,
     )
@@ -2169,51 +2301,41 @@ async def learning_dashboard(
     )
     if is_thai:
         admin_role_status = (
-            f"ป้าย Bot Admin: **{len(admin_role.members)} คน**"
+            "ป้าย Bot Admin: **พร้อม**"
             if admin_role is not None
             else "Bot Admin: **ไม่พบบทบาทที่ตั้งค่าไว้**"
             if admin_role_configured
             else "Bot Admin: **ยังไม่ได้ตั้งค่า**"
         )
-        student_role_status = (
-            f"Student: **{len(student_role.members)} คน**"
-            if student_role is not None
-            else "Student: **ไม่พบบทบาทที่ตั้งค่าไว้**"
-            if student_role_configured
-            else "Student: **ยังไม่ได้ตั้งค่า**"
-        )
+        learner_status = f"ผู้เรียนในเซิร์ฟเวอร์: **{len(server_rows)} คน**"
     else:
         admin_role_status = (
-            f"Bot Admin display role: **{len(admin_role.members)} members**"
+            "Bot Admin display role: **ready**"
             if admin_role is not None
             else "Bot Admin: **configured role was not found**"
             if admin_role_configured
             else "Bot Admin: **not configured**"
         )
-        student_role_status = (
-            f"Student role: **{len(student_role.members)} members**"
-            if student_role is not None
-            else "Student: **configured role was not found**"
-            if student_role_configured
-            else "Student: **not configured**"
-        )
+        learner_status = f"Server learners: **{len(server_rows)} members**"
     missing_role_warning = (
         (
-            "\nคำเตือน: บทบาทที่ตั้งค่าไว้ถูกลบ กรุณาให้ File Admin ใช้ปุ่มจัดการบทบาทเพื่อสร้างใหม่"
+            "\nคำเตือน: บทบาท Bot Admin ที่ตั้งค่าไว้ถูกลบ"
             if is_thai
-            else "\nWarning: a configured role was deleted. A File Admin can recreate it with **Manage roles**."
+            else "\nWarning: the configured Bot Admin role was deleted."
         )
-        if (
-            (admin_role_configured and admin_role is None)
-            or (student_role_configured and student_role is None)
-        )
+        if admin_role_configured and admin_role is None
         else ""
     )
     overview_embed.add_field(
-        name="ระบบบทบาท" if is_thai else "Role system",
+        name="ระบบเซิร์ฟเวอร์" if is_thai else "Server system",
         value=(
-            f"{admin_role_status} • {student_role_status}"
-            f"{missing_role_warning}"
+            f"{admin_role_status} • {learner_status}"
+            f"{missing_role_warning}\n"
+            + (
+                "บทบาท Student ไม่ได้ใช้สำหรับเข้าถึงคำสั่งแล้ว"
+                if is_thai
+                else "Student roles are optional and no longer gate command access."
+            )
         ),
         inline=False,
     )
@@ -2234,7 +2356,7 @@ async def rebuildkb(interaction: Interaction):
         return
     await interaction.response.defer(ephemeral=True, thinking=True)
     try:
-        files, rows = await asyncio.to_thread(rebuild_index)
+        files, rows = await run_blocking(rebuild_index)
         content = (
             f"สร้างดัชนีสำเร็จ: ชุดข้อมูล {files} ไฟล์ • ความรู้ที่มีเวอร์ชันและผ่านการทบทวน {rows} เรื่อง\n"
             "ใช้ Dashboard → RAG quality → ตรวจลิงก์อ้างอิง เพื่อยืนยันสถานะ URL แยกต่างหาก"
@@ -2268,7 +2390,7 @@ async def askinvest(interaction: Interaction, question: str):
         preferences.get("reading_mode", "simple"),
     )
     await interaction.response.defer(thinking=True, ephemeral=private)
-    result = await asyncio.to_thread(
+    result = await run_blocking(
         answer_investing_question,
         AI,
         MODEL_ID,
@@ -2970,6 +3092,22 @@ def configure_extracted_ui() -> None:
     simulation_ui.InvestView = InvestView
     simulation_ui.PaidAnalysisConfirmView = PaidAnalysisConfirmView
     simulation_ui.FirstSimulationSurveyModal = FirstSimulationSurveyModal
+    from .learning import recovery as learning_recovery
+
+    learning_recovery.configure_learning_recovery(
+        store_path=store_path,
+        get_learning_progress=get_learning_progress,
+        get_user_preferences=get_user_preferences,
+        set_user_preference=set_user_preference,
+        learning_path_embed=learning_path_embed,
+        LearningHomeView=LearningHomeView,
+        TutorialView=TutorialView,
+        GlossarySearchModal=GlossarySearchModal,
+        complex_command_info_embed=complex_command_info_embed,
+        topics_to_review_embed=learning_ui.topics_to_review_embed,
+        safe_followup=safe_followup,
+        interaction_language=interaction_language,
+    )
     ui_runtime.configure_ui_runtime(
         store_path=store_path,
         safe_followup=safe_followup,

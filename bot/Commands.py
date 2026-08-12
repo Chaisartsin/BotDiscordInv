@@ -15,7 +15,16 @@ _CLAIM_INTERACTION = None
 _ONBOARDING_GATE = None
 
 
-PUBLIC_COMMANDS = frozenset({"start", "help", "about", "settings"})
+# Commands that never require an existing learner profile.
+PUBLIC_COMMANDS = frozenset(
+    {
+        "start",
+        "help",
+        "about",
+        "settings",
+        "server-settings",
+    }
+)
 
 
 def configure_command_runtime(
@@ -71,23 +80,11 @@ async def enforce_onboarding_gate(
     student_role_name: str,
     language: str = "english",
 ) -> bool:
-    """Require enrollment except for public help, identity, and settings commands."""
+    """Allow all slash commands; tutorial gating happens inside feature commands."""
+    # Student-role enrollment is retired. Keep the hook so the command tree can
+    # still activate guild scope and reject duplicate interactions upstream.
+    _ = (has_access, send_private, student_role_name, language, tr, PUBLIC_COMMANDS)
     interaction_type = getattr(interaction, "type", None)
     if getattr(interaction_type, "name", "").lower() == "autocomplete":
         return True
-    data = getattr(interaction, "data", None) or {}
-    command_name = str(data.get("name", "")).lower()
-    if command_name in PUBLIC_COMMANDS or has_access(interaction.user):
-        return True
-    key = "onboarding_server_required" if interaction.guild is not None else "onboarding_dm_required"
-    await send_private(
-        interaction,
-        content=tr(
-            key,
-            language,
-            command=command_name or tr("this_command", language),
-            role=student_role_name,
-        ),
-        ephemeral=True,
-    )
-    return False
+    return True

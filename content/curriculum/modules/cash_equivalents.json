@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "slug": "cash_equivalents",
+  "group": "building_blocks",
+  "tier": "supporting",
+  "module_version": "1.0.0",
+  "title": {
+    "english": "Cash equivalents",
+    "thai": "สินทรัพย์เทียบเท่าเงินสด"
+  },
+  "objective": {
+    "english": "Explain cash equivalents and use it in a beginner investment decision.",
+    "thai": "อธิบายเรื่องสินทรัพย์เทียบเท่าเงินสดและนำไปใช้กับการตัดสินใจลงทุนระดับเริ่มต้น"
+  },
+  "body": {
+    "english": "Cash equivalents are short-term, highly liquid instruments intended to preserve value and provide access. They usually have lower expected return, and inflation, fees, currency, or issuer risk can still matter.\n\nPractice lens: Use them for liquidity and stability needs, then verify what protection and withdrawal conditions actually apply.",
+    "thai": "สินทรัพย์เทียบเท่าเงินสดเป็นตราสารระยะสั้นที่มีสภาพคล่องสูง เน้นรักษามูลค่าและเข้าถึงง่าย มักมีผลตอบแทนคาดหวังต่ำกว่า และยังมีผลจากเงินเฟ้อ ค่าธรรมเนียม สกุลเงิน หรือผู้ออก\n\nแนวทางฝึกใช้: ใช้เพื่อความคล่องตัวและความมั่นคง พร้อมตรวจว่ามีความคุ้มครองและเงื่อนไขถอนแบบใดจริง"
+  },
+  "why_it_matters": {
+    "english": "Use them for liquidity and stability needs, then verify what protection and withdrawal conditions actually apply.",
+    "thai": "ใช้เพื่อความคล่องตัวและความมั่นคง พร้อมตรวจว่ามีความคุ้มครองและเงื่อนไขถอนแบบใดจริง"
+  },
+  "terms": {
+    "english": {
+      "Cash equivalent": "A short-term liquid instrument with relatively stable value.",
+      "Decision check": "Use them for liquidity and stability needs, then verify what protection and withdrawal conditions actually apply."
+    },
+    "thai": {
+      "สินทรัพย์เทียบเท่าเงินสด (Cash equivalent)": "ตราสารระยะสั้นที่เปลี่ยนเป็นเงินง่ายและมีมูลค่าค่อนข้างมั่นคง",
+      "จุดตรวจการตัดสินใจ (Decision check)": "ใช้เพื่อความคล่องตัวและความมั่นคง พร้อมตรวจว่ามีความคุ้มครองและเงื่อนไขถอนแบบใดจริง"
+    }
+  },
+  "legacy_quiz": {
+    "question": {
+      "english": "Which statement best applies the lesson on cash equivalents?",
+      "thai": "ข้อใดนำแนวคิดเรื่องสินทรัพย์เทียบเท่าเงินสดไปใช้ได้เหมาะสมที่สุด?"
+    },
+    "options": {
+      "english": [
+        "Use only the most recent result and ignore the original purpose.",
+        "Use them for liquidity and stability needs, then verify what protection and withdrawal conditions actually apply.",
+        "Assume this concept removes uncertainty and guarantees a profit."
+      ],
+      "thai": [
+        "ใช้เฉพาะผลลัพธ์ล่าสุดและไม่สนใจจุดประสงค์เดิม",
+        "ใช้เพื่อความคล่องตัวและความมั่นคง พร้อมตรวจว่ามีความคุ้มครองและเงื่อนไขถอนแบบใดจริง",
+        "ถือว่าแนวคิดนี้ขจัดความไม่แน่นอนและรับประกันกำไร"
+      ]
+    },
+    "explanation": {
+      "english": "Correct — Use them for liquidity and stability needs, then verify what protection and withdrawal conditions actually apply.",
+      "thai": "ถูกต้อง — ใช้เพื่อความคล่องตัวและความมั่นคง พร้อมตรวจว่ามีความคุ้มครองและเงื่อนไขถอนแบบใดจริง"
+    },
+    "correct": 1
+  },
+  "question_bank": [
+    {
+      "id": "cash_equivalents-concept",
+      "applied": false,
+      "english": {
+        "question": "Which statement accurately summarizes cash equivalents?",
+        "options": [
+          "Cash equivalents are short-term, highly liquid instruments intended to preserve value and provide access. They usually have lower expected return, and inflation, fees, currency, or issuer risk can still matter.",
+          "Only the latest outcome matters; the original purpose can be ignored.",
+          "Understanding this topic guarantees that an investment will be profitable."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Cash equivalents are short-term, highly liquid instruments intended to preserve value and provide access. They usually have lower expected return, and inflation, fees, currency, or issuer risk can still matter.",
+          "This is incorrect because a recent outcome cannot replace the goal, evidence, and original decision context.",
+          "This is incorrect because education improves a process but never removes uncertainty or guarantees profit."
+        ]
+      },
+      "thai": {
+        "question": "ข้อใดสรุปเรื่องสินทรัพย์เทียบเท่าเงินสดได้ถูกต้อง?",
+        "options": [
+          "สินทรัพย์เทียบเท่าเงินสดเป็นตราสารระยะสั้นที่มีสภาพคล่องสูง เน้นรักษามูลค่าและเข้าถึงง่าย มักมีผลตอบแทนคาดหวังต่ำกว่า และยังมีผลจากเงินเฟ้อ ค่าธรรมเนียม สกุลเงิน หรือผู้ออก",
+          "ดูเฉพาะผลล่าสุดก็พอ และไม่ต้องสนใจจุดประสงค์เดิม",
+          "เมื่อเข้าใจเรื่องนี้แล้ว การลงทุนจะมีกำไรแน่นอน"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง สินทรัพย์เทียบเท่าเงินสดเป็นตราสารระยะสั้นที่มีสภาพคล่องสูง เน้นรักษามูลค่าและเข้าถึงง่าย มักมีผลตอบแทนคาดหวังต่ำกว่า และยังมีผลจากเงินเฟ้อ ค่าธรรมเนียม สกุลเงิน หรือผู้ออก",
+          "ยังไม่ถูก เพราะผลล่าสุดไม่สามารถแทนเป้าหมาย หลักฐาน และบริบทตอนตัดสินใจได้",
+          "ยังไม่ถูก เพราะความรู้ช่วยให้กระบวนการดีขึ้น แต่ไม่ขจัดความไม่แน่นอนหรือรับประกันกำไร"
+        ]
+      }
+    },
+    {
+      "id": "cash_equivalents-decision",
+      "applied": true,
+      "english": {
+        "question": "A beginner is making a decision involving cash equivalents. What is the strongest next step?",
+        "options": [
+          "Use them for liquidity and stability needs, then verify what protection and withdrawal conditions actually apply.",
+          "Act immediately because waiting means the opportunity is certainly lost.",
+          "Copy the most profitable-looking person without checking whether their goal and risks differ."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Use them for liquidity and stability needs, then verify what protection and withdrawal conditions actually apply.",
+          "Urgency is not evidence. A sound process leaves room to check the purpose, risks, and missing information.",
+          "Another person's outcome does not establish that the same choice fits this learner's goal, horizon, or capacity."
+        ]
+      },
+      "thai": {
+        "question": "ผู้เริ่มต้นกำลังตัดสินใจเกี่ยวกับสินทรัพย์เทียบเท่าเงินสด ขั้นตอนใดเหมาะสมที่สุด?",
+        "options": [
+          "ใช้เพื่อความคล่องตัวและความมั่นคง พร้อมตรวจว่ามีความคุ้มครองและเงื่อนไขถอนแบบใดจริง",
+          "ลงมือทันที เพราะการรอหมายถึงพลาดโอกาสแน่นอน",
+          "ทำตามคนที่ดูมีกำไรมากที่สุดโดยไม่ตรวจว่าเป้าหมายและความเสี่ยงต่างกันหรือไม่"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง ใช้เพื่อความคล่องตัวและความมั่นคง พร้อมตรวจว่ามีความคุ้มครองและเงื่อนไขถอนแบบใดจริง",
+          "ความเร่งไม่ใช่หลักฐาน กระบวนการที่ดีต้องเหลือเวลาให้ตรวจเป้าหมาย ความเสี่ยง และข้อมูลที่ขาด",
+          "ผลของคนอื่นไม่ได้พิสูจน์ว่าทางเลือกเดียวกันเหมาะกับเป้าหมาย กรอบเวลา หรือความสามารถรับความเสี่ยงของผู้เรียน"
+        ]
+      }
+    },
+    {
+      "id": "cash_equivalents-term",
+      "applied": false,
+      "english": {
+        "question": "In this lesson, what does “Cash equivalent” mean?",
+        "options": [
+          "A short-term liquid instrument with relatively stable value.",
+          "A promise that the investment cannot lose money.",
+          "A label for whichever asset rose most recently."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Cash equivalent means: A short-term liquid instrument with relatively stable value.",
+          "No key term in this curriculum promises safety or a guaranteed return.",
+          "A recent price move does not define this term or establish future value."
+        ]
+      },
+      "thai": {
+        "question": "ในบทนี้ “สินทรัพย์เทียบเท่าเงินสด” หมายถึงอะไร?",
+        "options": [
+          "ตราสารระยะสั้นที่เปลี่ยนเป็นเงินง่ายและมีมูลค่าค่อนข้างมั่นคง",
+          "คำสัญญาว่าการลงทุนจะไม่ขาดทุน",
+          "ชื่อเรียกสินทรัพย์ใดก็ตามที่เพิ่งขึ้นมากที่สุด"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง สินทรัพย์เทียบเท่าเงินสด หมายถึง: ตราสารระยะสั้นที่เปลี่ยนเป็นเงินง่ายและมีมูลค่าค่อนข้างมั่นคง",
+          "คำศัพท์สำคัญในหลักสูตรนี้ไม่มีคำใดรับประกันความปลอดภัยหรือผลตอบแทน",
+          "การเปลี่ยนราคาล่าสุดไม่ได้กำหนดความหมายของคำนี้หรือพิสูจน์มูลค่าอนาคต"
+        ]
+      }
+    },
+    {
+      "id": "cash_equivalents-scenario",
+      "applied": true,
+      "english": {
+        "question": "A fictional market event creates uncertainty around cash equivalents. Which response best protects the quality of the decision?",
+        "options": [
+          "Pause and apply this check: Use them for liquidity and stability needs, then verify what protection and withdrawal conditions actually apply.",
+          "Increase the position until a previous loss has been recovered.",
+          "Treat a lucky gain as proof that no further review is needed."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. The scenario should be handled through a repeatable check: Use them for liquidity and stability needs, then verify what protection and withdrawal conditions actually apply.",
+          "Increasing exposure to recover a loss changes risk without improving the evidence.",
+          "A lucky result does not prove that the process was sound or that the risk disappeared."
+        ]
+      },
+      "thai": {
+        "question": "เหตุการณ์ตลาดสมมติสร้างความไม่แน่นอนเกี่ยวกับสินทรัพย์เทียบเท่าเงินสด การตอบสนองใดรักษาคุณภาพการตัดสินใจได้ดีที่สุด?",
+        "options": [
+          "หยุดและใช้จุดตรวจนี้: ใช้เพื่อความคล่องตัวและความมั่นคง พร้อมตรวจว่ามีความคุ้มครองและเงื่อนไขถอนแบบใดจริง",
+          "เพิ่มขนาดสถานะจนกว่าจะเอาขาดทุนครั้งก่อนคืนมาได้",
+          "ถือว่ากำไรจากโชคพิสูจน์แล้วว่าไม่ต้องทบทวนอีก"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง ควรรับมือสถานการณ์ด้วยจุดตรวจที่ทำซ้ำได้: ใช้เพื่อความคล่องตัวและความมั่นคง พร้อมตรวจว่ามีความคุ้มครองและเงื่อนไขถอนแบบใดจริง",
+          "การเพิ่มความเสี่ยงเพื่อเอาขาดทุนคืนเปลี่ยนระดับความเสี่ยงโดยไม่ได้ทำให้หลักฐานดีขึ้น",
+          "ผลกำไรจากโชคไม่ได้พิสูจน์ว่ากระบวนการดีหรือความเสี่ยงหายไป"
+        ]
+      }
+    }
+  ]
+}

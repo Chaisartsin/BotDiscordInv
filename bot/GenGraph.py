@@ -168,15 +168,27 @@ def generate_stock_graph(days=252, scenario_seed: int | str | None = None):
     fig.savefig(png_path, bbox_inches="tight")
     plt.close(fig)  # release RAM
 
-    return {
+    result = {
         "company": company_name,
         "symbol": asset.symbol,
         "sector": sector,
         "business": asset.description,
         "csv_path": csv_path,
         "png_path": png_path,
+        "png_storage_key": "",
+        "csv_storage_key": "",
         "scenario_seed": normalized_seed,
     }
+    try:
+        from .Object_Storage import publish_chart_artifacts
+
+        published = publish_chart_artifacts(png_path=png_path, csv_path=csv_path)
+        result["png_storage_key"] = published.get("png_storage_key", "")
+        result["csv_storage_key"] = published.get("csv_storage_key", "")
+    except Exception:
+        # Local paths remain usable; object-storage failure must not block charts.
+        pass
+    return result
 
 def trend_from_csv(csv_path: str) -> str:
     try:

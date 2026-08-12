@@ -295,25 +295,69 @@ def localized_assessment_questions(
     language: str,
     count: int,
     experience_level: str = "beginner",
+    *,
+    prefer_depth: bool = False,
+    ensure_kinds: tuple[str, ...] | None = None,
 ) -> list[dict]:
     """Choose questions and independently randomize their answer order."""
     rng = random.SystemRandom()
     policy = personalization_policy(experience_level, "standard")
     source = list(question_bank)
-    rng.shuffle(source)
-    source.sort(
-        key=lambda item: (
-            not bool(item.get("applied"))
-            if policy.experienced
-            else bool(item.get("applied"))
-            if policy.beginner
-            else False
+    depth_kinds = {"transfer", "numerical", "document"}
+    selected: list[dict] = []
+    remaining = list(source)
+    rng.shuffle(remaining)
+
+    def _kind(item: dict) -> str:
+        return str(item.get("kind") or ("applied" if item.get("applied") else "concept"))
+
+    for needed in ensure_kinds or ():
+        match = next((item for item in remaining if _kind(item) == needed), None)
+        if match is not None:
+            selected.append(match)
+            remaining.remove(match)
+
+    if prefer_depth:
+        remaining.sort(
+            key=lambda item: (
+                0 if _kind(item) in depth_kinds else 1 if item.get("applied") else 2,
+                rng.random(),
+            )
         )
-    )
-    selected = source[: min(max(3, int(count)), 5, len(source))]
+    else:
+        remaining.sort(
+            key=lambda item: (
+                0
+                if (
+                    (policy.experienced and not item.get("applied"))
+                    or (policy.beginner and item.get("applied"))
+                )
+                else 1,
+                rng.random(),
+            )
+        )
+
+    target = min(max(3, int(count)), 5, len(source))
+    for item in remaining:
+        if len(selected) >= target:
+            break
+        selected.append(item)
+
+    # Prefer at least one depth question when the bank has them.
+    if not any(_kind(item) in depth_kinds for item in selected):
+        depth_candidate = next(
+            (item for item in source if _kind(item) in depth_kinds),
+            None,
+        )
+        if depth_candidate is not None:
+            if len(selected) >= target:
+                selected[-1] = depth_candidate
+            else:
+                selected.append(depth_candidate)
+
     localized = []
     locale = "thai" if language == "thai" else "english"
-    for raw_question in selected:
+    for raw_question in selected[:target]:
         content = raw_question[locale]
         choices = [
             {
@@ -324,10 +368,15 @@ def localized_assessment_questions(
             for index, option in enumerate(content["options"])
         ]
         rng.shuffle(choices)
+        kind = _kind(raw_question)
         localized.append(
             {
                 "id": raw_question["id"],
-                "applied": bool(raw_question.get("applied")),
+                "kind": kind,
+                "applied": bool(
+                    raw_question.get("applied")
+                    or kind in depth_kinds | {"applied", "process"}
+                ),
                 "question": assessment_prompt_prefix(policy, locale)
                 + content["question"],
                 "options": tuple(choice["text"] for choice in choices),
@@ -438,10 +487,10 @@ def lesson_embed(lesson_number: int, progress: dict | None = None) -> Embed:
             if policy.experienced
             else
             f"สถานะส่วนตัว: **{assessment_state_label(state, language)}**\n"
-            f"แต่ละครั้งใช้ **{policy.lesson_question_count} จาก 4 คำถาม** รวมสถานการณ์ประยุกต์ คุณจะให้คะแนนความมั่นใจก่อนตอบและอธิบายสิ่งที่เปลี่ยนความคิดหลังจบ"
+            f"แต่ละครั้งใช้ **{policy.lesson_question_count} จาก {len(lesson.get('question_bank', ()))} คำถาม** รวมสถานการณ์ประยุกต์ ตัวเลข เอกสาร และการโอนใช้ คุณจะให้คะแนนความมั่นใจก่อนตอบและอธิบายสิ่งที่เปลี่ยนความคิดหลังจบ"
             if is_thai
             else f"Private state: **{assessment_state_label(state, language)}**\n"
-            f"Each attempt uses **{policy.lesson_question_count} of 4 questions**, including applied scenarios. You rate confidence before each answer and reflect on what changed your mind afterward."
+            f"Each attempt uses **{policy.lesson_question_count} of {len(lesson.get('question_bank', ()))} questions**, including applied, numerical, document, and transfer items. You rate confidence before each answer and reflect on what changed your mind afterward."
         ),
         inline=False,
     )
@@ -552,14 +601,25 @@ def learning_path_embed(progress: dict, selected_group: str | None = None) -> Em
         ),
         inline=False,
     )
+    em.add_field(
+        name="ความเป็นส่วนตัวของความคืบหน้า" if is_thai else "Private progress",
+        value=(
+            "ความก้าวหน้านี้เป็นของบัญชีโกลบอลของคุณเท่านั้น สมาชิกอื่นมองไม่เห็น "
+            "และติดตามคุณไปทุกเซิร์ฟเวอร์ เลือกอันดับสาธารณะได้ทีละเซิร์ฟเวอร์ใน `/settings`"
+            if is_thai
+            else "This progress belongs only to your global learner account. Other members cannot see it, "
+            "and it follows you across servers. Public ranking stays opt-in per server in `/settings`."
+        ),
+        inline=False,
+    )
     group_page = group_ids.index(selected_group) + 1 if selected_group in group_ids else 1
     em.set_footer(
         text=(
             f"{page_indicator(group_page, len(group_ids), language, label=('หลักสูตร' if is_thai else 'Curriculum'))} • "
             + (
-                "หมวดไม่ใช่ลำดับ ไม่ปลดล็อก และไม่บังคับเส้นทาง"
+                "เลือกบทอิสระ • Continue where I stopped • Topics to review • Help/Home จากเมนูช่วยเหลือ"
                 if is_thai
-                else "Groups are not sequences, unlocks, or required paths"
+                else "Free lesson choice • Continue where I stopped • Topics to review • Help/Home from the support menu"
             )
         )
     )

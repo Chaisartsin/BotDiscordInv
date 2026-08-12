@@ -50,6 +50,7 @@ from .User_Data import (
     reset_student_portfolio,
     reset_student_simulation,
     save_trade_reflection,
+    save_tutorial_progress,
     set_learning_goal,
     set_student_learning_state,
 )
@@ -150,6 +151,7 @@ __all__ = [
     "category_label",
     "collect_admin_health",
     "complete_onboarding",
+    "save_tutorial_progress",
     "consume_user_rate_limit",
     "curriculum_group_text",
     "dailynews",

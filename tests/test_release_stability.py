@@ -48,13 +48,12 @@ class OnboardingGateTests(unittest.IsolatedAsyncioTestCase):
                 self.assertTrue(allowed)
                 self.assertEqual(messages, [])
 
-    async def test_learning_and_trading_commands_remain_enrollment_gated(self):
+    async def test_learning_and_trading_commands_are_no_longer_role_gated(self):
         for command in ("learn", "portfolio", "simulate"):
             with self.subTest(command=command):
                 allowed, messages = await self._check(command)
-                self.assertFalse(allowed)
-                self.assertEqual(len(messages), 1)
-                self.assertIn("/start", messages[0]["content"])
+                self.assertTrue(allowed)
+                self.assertEqual(messages, [])
 
 
 class DegradedModeTests(unittest.TestCase):
@@ -111,7 +110,9 @@ class BeginnerTutorialTests(unittest.TestCase):
                 language="english",
                 scenario_seed=seed,
             )
-            self.assertIn(scenario.correct_action, {"Buy", "Hold"})
+            self.assertTrue(scenario.defensible_actions)
+            self.assertGreaterEqual(len(scenario.defensible_actions), 2)
+            self.assertEqual(scenario.correct_action, "")
 
     def test_short_selling_is_rejected_by_the_beginner_engine(self):
         scenario = Scenario(

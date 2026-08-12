@@ -206,6 +206,23 @@ def load_startup_config(
     data_directory = root / "data"
     checks["data_directory"] = "present" if data_directory.exists() else "will be created"
 
+    database_url = str(values.get("DATABASE_URL", "")).strip()
+    if database_url.lower().startswith(("postgres://", "postgresql://")):
+        checks["database_backend"] = "postgresql"
+    elif database_url:
+        checks["database_backend"] = "unsupported"
+        warnings.append("DATABASE_URL must be a postgresql:// URL when set.")
+    else:
+        checks["database_backend"] = "sqlite-local"
+    object_backend = str(values.get("OBJECT_STORAGE_BACKEND", "local")).strip().lower() or "local"
+    checks["object_storage"] = object_backend
+    if object_backend == "s3" and not str(values.get("OBJECT_STORAGE_BUCKET", "")).strip():
+        warnings.append("OBJECT_STORAGE_BACKEND=s3 requires OBJECT_STORAGE_BUCKET.")
+    if str(values.get("ALERT_WEBHOOK_URL", "")).strip():
+        checks["alert_webhook"] = "configured"
+    else:
+        checks["alert_webhook"] = "disabled"
+
     config = StartupConfig(
         project_root=root,
         bot_token=bot_token,

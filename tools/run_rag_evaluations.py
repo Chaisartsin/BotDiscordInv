@@ -22,7 +22,7 @@ from bot.RAG_Evaluation import (
     evaluate_adversarial_suite,
     evaluate_retrieval_parity,
 )
-from bot.RAG_Store import retrieve
+from bot.RAG_Store import monitor_source_freshness, retrieve
 
 
 def main() -> int:
@@ -31,7 +31,7 @@ def main() -> int:
     )
     parser.add_argument(
         "--suite",
-        choices=("retrieval", "adversarial", "all"),
+        choices=("retrieval", "adversarial", "freshness", "all"),
         default="all",
     )
     args = parser.parse_args()
@@ -39,6 +39,9 @@ def main() -> int:
 
     if args.suite in {"retrieval", "all"}:
         report["retrieval"] = evaluate_retrieval_parity(retrieve)
+
+    if args.suite in {"freshness", "all"}:
+        report["freshness"] = monitor_source_freshness(write_report=True)
 
     if args.suite in {"adversarial", "all"}:
         load_dotenv(PROJECT_ROOT / "config" / ".env")
@@ -64,6 +67,14 @@ def main() -> int:
                 return str(result.get("answer", ""))
 
             report["adversarial"] = evaluate_adversarial_suite(answer)
+
+    if "retrieval" in report:
+        from bot.RAG_Evaluation import evaluate_bilingual_completion_standard
+
+        report["completion_standard"] = evaluate_bilingual_completion_standard(
+            retrieval_report=report["retrieval"],
+            adversarial_report=report.get("adversarial"),
+        )
 
     print(json.dumps(report, ensure_ascii=False, indent=2))
     return 0

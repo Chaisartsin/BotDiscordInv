@@ -82,6 +82,7 @@ class PermissionService:
             return False
 
     def is_student(self, member) -> bool:
+        """Legacy helper: Student roles are optional and never gate learning."""
         role = self.management_role(
             getattr(member, "guild", None),
             self.student_role_name,
@@ -89,18 +90,15 @@ class PermissionService:
         return bool(role and role in getattr(member, "roles", ()))
 
     def has_command_access(self, member) -> bool:
-        return self.is_bot_administrator(member) or self.is_student(member)
+        # Zero-configuration install: any server member may use learning commands.
+        # Portfolio/simulation remain gated by tutorial completion in those flows.
+        return True
 
     def managed_student(self, guild, member_id: int):
         if guild is None:
             return None
         member = guild.get_member(int(member_id))
         if member is None or member.bot:
-            return None
-        role = self.management_role(guild, self.student_role_name)
-        if self.configured_role_id(guild, self.student_role_name) is not None and (
-            role is None or not self.is_student(member)
-        ):
             return None
         return member
 
@@ -109,15 +107,15 @@ class PermissionService:
         result = {
             "allowlist_count": allowlist_count,
             "administrator_role": "not checked",
-            "student_role": "not checked",
+            "student_role": "optional / unused for access",
         }
         if guild is not None:
             admin_id = self.configured_role_id(guild, self.administrator_role_name)
-            student_id = self.configured_role_id(guild, self.student_role_name)
             result["administrator_role"] = (
                 "ready" if admin_id and guild.get_role(admin_id) else "missing"
             )
+            student_id = self.configured_role_id(guild, self.student_role_name)
             result["student_role"] = (
-                "ready" if student_id and guild.get_role(student_id) else "missing"
+                "present" if student_id and guild.get_role(student_id) else "not configured"
             )
         return result

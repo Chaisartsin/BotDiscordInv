@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "slug": "readiness",
+  "group": "advanced_readiness",
+  "tier": "supporting",
+  "module_version": "1.0.0",
+  "title": {
+    "english": "Readiness for complex subjects",
+    "thai": "ความพร้อมสำหรับเรื่องซับซ้อน"
+  },
+  "objective": {
+    "english": "Explain readiness for complex subjects and use it in a beginner investment decision.",
+    "thai": "อธิบายเรื่องความพร้อมสำหรับเรื่องซับซ้อนและนำไปใช้กับการตัดสินใจลงทุนระดับเริ่มต้น"
+  },
+  "body": {
+    "english": "Readiness means being able to explain the instrument, payoff, maximum and path-dependent loss, liquidity, costs, taxes, counterparty, operational process, and portfolio role without relying on promotional language.\n\nPractice lens: Stay with simpler tools when you cannot independently model adverse scenarios or monitor the obligations involved.",
+    "thai": "ความพร้อมหมายถึงอธิบายตราสาร รูปแบบผลตอบแทน ขาดทุนสูงสุดและตามเส้นทาง สภาพคล่อง ต้นทุน ภาษี คู่สัญญา ขั้นตอน และบทบาทในพอร์ตได้โดยไม่พึ่งคำโฆษณา\n\nแนวทางฝึกใช้: ใช้เครื่องมือเรียบง่ายต่อไปเมื่อยังจำลองสถานการณ์เสียหายหรือดูแลภาระที่เกี่ยวข้องด้วยตนเองไม่ได้"
+  },
+  "why_it_matters": {
+    "english": "Stay with simpler tools when you cannot independently model adverse scenarios or monitor the obligations involved.",
+    "thai": "ใช้เครื่องมือเรียบง่ายต่อไปเมื่อยังจำลองสถานการณ์เสียหายหรือดูแลภาระที่เกี่ยวข้องด้วยตนเองไม่ได้"
+  },
+  "terms": {
+    "english": {
+      "Payoff": "How an instrument's gain or loss changes under different outcomes.",
+      "Decision check": "Stay with simpler tools when you cannot independently model adverse scenarios or monitor the obligations involved."
+    },
+    "thai": {
+      "รูปแบบผลตอบแทน (Payoff)": "วิธีที่กำไรหรือขาดทุนของตราสารเปลี่ยนตามผลลัพธ์ต่าง ๆ",
+      "จุดตรวจการตัดสินใจ (Decision check)": "ใช้เครื่องมือเรียบง่ายต่อไปเมื่อยังจำลองสถานการณ์เสียหายหรือดูแลภาระที่เกี่ยวข้องด้วยตนเองไม่ได้"
+    }
+  },
+  "legacy_quiz": {
+    "question": {
+      "english": "Which statement best applies the lesson on readiness for complex subjects?",
+      "thai": "ข้อใดนำแนวคิดเรื่องความพร้อมสำหรับเรื่องซับซ้อนไปใช้ได้เหมาะสมที่สุด?"
+    },
+    "options": {
+      "english": [
+        "Use only the most recent result and ignore the original purpose.",
+        "Stay with simpler tools when you cannot independently model adverse scenarios or monitor the obligations involved.",
+        "Assume this concept removes uncertainty and guarantees a profit."
+      ],
+      "thai": [
+        "ใช้เฉพาะผลลัพธ์ล่าสุดและไม่สนใจจุดประสงค์เดิม",
+        "ใช้เครื่องมือเรียบง่ายต่อไปเมื่อยังจำลองสถานการณ์เสียหายหรือดูแลภาระที่เกี่ยวข้องด้วยตนเองไม่ได้",
+        "ถือว่าแนวคิดนี้ขจัดความไม่แน่นอนและรับประกันกำไร"
+      ]
+    },
+    "explanation": {
+      "english": "Correct — Stay with simpler tools when you cannot independently model adverse scenarios or monitor the obligations involved.",
+      "thai": "ถูกต้อง — ใช้เครื่องมือเรียบง่ายต่อไปเมื่อยังจำลองสถานการณ์เสียหายหรือดูแลภาระที่เกี่ยวข้องด้วยตนเองไม่ได้"
+    },
+    "correct": 1
+  },
+  "question_bank": [
+    {
+      "id": "readiness-concept",
+      "applied": false,
+      "english": {
+        "question": "Which statement accurately summarizes readiness for complex subjects?",
+        "options": [
+          "Readiness means being able to explain the instrument, payoff, maximum and path-dependent loss, liquidity, costs, taxes, counterparty, operational process, and portfolio role without relying on promotional language.",
+          "Only the latest outcome matters; the original purpose can be ignored.",
+          "Understanding this topic guarantees that an investment will be profitable."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Readiness means being able to explain the instrument, payoff, maximum and path-dependent loss, liquidity, costs, taxes, counterparty, operational process, and portfolio role without relying on promotional language.",
+          "This is incorrect because a recent outcome cannot replace the goal, evidence, and original decision context.",
+          "This is incorrect because education improves a process but never removes uncertainty or guarantees profit."
+        ]
+      },
+      "thai": {
+        "question": "ข้อใดสรุปเรื่องความพร้อมสำหรับเรื่องซับซ้อนได้ถูกต้อง?",
+        "options": [
+          "ความพร้อมหมายถึงอธิบายตราสาร รูปแบบผลตอบแทน ขาดทุนสูงสุดและตามเส้นทาง สภาพคล่อง ต้นทุน ภาษี คู่สัญญา ขั้นตอน และบทบาทในพอร์ตได้โดยไม่พึ่งคำโฆษณา",
+          "ดูเฉพาะผลล่าสุดก็พอ และไม่ต้องสนใจจุดประสงค์เดิม",
+          "เมื่อเข้าใจเรื่องนี้แล้ว การลงทุนจะมีกำไรแน่นอน"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง ความพร้อมหมายถึงอธิบายตราสาร รูปแบบผลตอบแทน ขาดทุนสูงสุดและตามเส้นทาง สภาพคล่อง ต้นทุน ภาษี คู่สัญญา ขั้นตอน และบทบาทในพอร์ตได้โดยไม่พึ่งคำโฆษณา",
+          "ยังไม่ถูก เพราะผลล่าสุดไม่สามารถแทนเป้าหมาย หลักฐาน และบริบทตอนตัดสินใจได้",
+          "ยังไม่ถูก เพราะความรู้ช่วยให้กระบวนการดีขึ้น แต่ไม่ขจัดความไม่แน่นอนหรือรับประกันกำไร"
+        ]
+      }
+    },
+    {
+      "id": "readiness-decision",
+      "applied": true,
+      "english": {
+        "question": "A beginner is making a decision involving readiness for complex subjects. What is the strongest next step?",
+        "options": [
+          "Stay with simpler tools when you cannot independently model adverse scenarios or monitor the obligations involved.",
+          "Act immediately because waiting means the opportunity is certainly lost.",
+          "Copy the most profitable-looking person without checking whether their goal and risks differ."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Stay with simpler tools when you cannot independently model adverse scenarios or monitor the obligations involved.",
+          "Urgency is not evidence. A sound process leaves room to check the purpose, risks, and missing information.",
+          "Another person's outcome does not establish that the same choice fits this learner's goal, horizon, or capacity."
+        ]
+      },
+      "thai": {
+        "question": "ผู้เริ่มต้นกำลังตัดสินใจเกี่ยวกับความพร้อมสำหรับเรื่องซับซ้อน ขั้นตอนใดเหมาะสมที่สุด?",
+        "options": [
+          "ใช้เครื่องมือเรียบง่ายต่อไปเมื่อยังจำลองสถานการณ์เสียหายหรือดูแลภาระที่เกี่ยวข้องด้วยตนเองไม่ได้",
+          "ลงมือทันที เพราะการรอหมายถึงพลาดโอกาสแน่นอน",
+          "ทำตามคนที่ดูมีกำไรมากที่สุดโดยไม่ตรวจว่าเป้าหมายและความเสี่ยงต่างกันหรือไม่"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง ใช้เครื่องมือเรียบง่ายต่อไปเมื่อยังจำลองสถานการณ์เสียหายหรือดูแลภาระที่เกี่ยวข้องด้วยตนเองไม่ได้",
+          "ความเร่งไม่ใช่หลักฐาน กระบวนการที่ดีต้องเหลือเวลาให้ตรวจเป้าหมาย ความเสี่ยง และข้อมูลที่ขาด",
+          "ผลของคนอื่นไม่ได้พิสูจน์ว่าทางเลือกเดียวกันเหมาะกับเป้าหมาย กรอบเวลา หรือความสามารถรับความเสี่ยงของผู้เรียน"
+        ]
+      }
+    },
+    {
+      "id": "readiness-term",
+      "applied": false,
+      "english": {
+        "question": "In this lesson, what does “Payoff” mean?",
+        "options": [
+          "How an instrument's gain or loss changes under different outcomes.",
+          "A promise that the investment cannot lose money.",
+          "A label for whichever asset rose most recently."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Payoff means: How an instrument's gain or loss changes under different outcomes.",
+          "No key term in this curriculum promises safety or a guaranteed return.",
+          "A recent price move does not define this term or establish future value."
+        ]
+      },
+      "thai": {
+        "question": "ในบทนี้ “รูปแบบผลตอบแทน” หมายถึงอะไร?",
+        "options": [
+          "วิธีที่กำไรหรือขาดทุนของตราสารเปลี่ยนตามผลลัพธ์ต่าง ๆ",
+          "คำสัญญาว่าการลงทุนจะไม่ขาดทุน",
+          "ชื่อเรียกสินทรัพย์ใดก็ตามที่เพิ่งขึ้นมากที่สุด"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง รูปแบบผลตอบแทน หมายถึง: วิธีที่กำไรหรือขาดทุนของตราสารเปลี่ยนตามผลลัพธ์ต่าง ๆ",
+          "คำศัพท์สำคัญในหลักสูตรนี้ไม่มีคำใดรับประกันความปลอดภัยหรือผลตอบแทน",
+          "การเปลี่ยนราคาล่าสุดไม่ได้กำหนดความหมายของคำนี้หรือพิสูจน์มูลค่าอนาคต"
+        ]
+      }
+    },
+    {
+      "id": "readiness-scenario",
+      "applied": true,
+      "english": {
+        "question": "A fictional market event creates uncertainty around readiness for complex subjects. Which response best protects the quality of the decision?",
+        "options": [
+          "Pause and apply this check: Stay with simpler tools when you cannot independently model adverse scenarios or monitor the obligations involved.",
+          "Increase the position until a previous loss has been recovered.",
+          "Treat a lucky gain as proof that no further review is needed."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. The scenario should be handled through a repeatable check: Stay with simpler tools when you cannot independently model adverse scenarios or monitor the obligations involved.",
+          "Increasing exposure to recover a loss changes risk without improving the evidence.",
+          "A lucky result does not prove that the process was sound or that the risk disappeared."
+        ]
+      },
+      "thai": {
+        "question": "เหตุการณ์ตลาดสมมติสร้างความไม่แน่นอนเกี่ยวกับความพร้อมสำหรับเรื่องซับซ้อน การตอบสนองใดรักษาคุณภาพการตัดสินใจได้ดีที่สุด?",
+        "options": [
+          "หยุดและใช้จุดตรวจนี้: ใช้เครื่องมือเรียบง่ายต่อไปเมื่อยังจำลองสถานการณ์เสียหายหรือดูแลภาระที่เกี่ยวข้องด้วยตนเองไม่ได้",
+          "เพิ่มขนาดสถานะจนกว่าจะเอาขาดทุนครั้งก่อนคืนมาได้",
+          "ถือว่ากำไรจากโชคพิสูจน์แล้วว่าไม่ต้องทบทวนอีก"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง ควรรับมือสถานการณ์ด้วยจุดตรวจที่ทำซ้ำได้: ใช้เครื่องมือเรียบง่ายต่อไปเมื่อยังจำลองสถานการณ์เสียหายหรือดูแลภาระที่เกี่ยวข้องด้วยตนเองไม่ได้",
+          "การเพิ่มความเสี่ยงเพื่อเอาขาดทุนคืนเปลี่ยนระดับความเสี่ยงโดยไม่ได้ทำให้หลักฐานดีขึ้น",
+          "ผลกำไรจากโชคไม่ได้พิสูจน์ว่ากระบวนการดีหรือความเสี่ยงหายไป"
+        ]
+      }
+    }
+  ]
+}

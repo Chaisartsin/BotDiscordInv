@@ -1,6 +1,6 @@
 # Core Curriculum Contract
 
-Version: 0.38.0-beta (curriculum introduced in 0.36.0-beta)
+Version: 0.39.0-beta (content files 1.1.0)
 
 The bot contains 45 bilingual beginner lessons arranged into six browsing groups:
 
@@ -10,6 +10,17 @@ The bot contains 45 bilingual beginner lessons arranged into six browsing groups
 4. Company evaluation — 9 lessons
 5. Risk and behavior — 10 lessons
 6. Advanced readiness — 4 lessons
+
+Fifteen of those lessons are **core modules**. They carry deeper bodies (including an
+“explain in your own words” prompt), unique six-item banks with concept, term,
+applied, numerical, document, and transfer questions, and stricter demonstration
+rules when depth items appear. The remaining lessons stay as supporting four-item
+banks.
+
+Lesson bodies and banks live under `content/curriculum/` (manifest, modules, and
+capstone). Runtime code loads them through `bot/Curriculum_Loader.py` with schema
+migration hooks so content versions can advance without rewriting learner progress.
+`bot/Curriculum.py` only exposes the loaded catalog and helpers.
 
 The group selector exists only because a Discord select menu supports at most 25
 options and a 45-lesson flat menu would be invalid. A group is not a level,
@@ -23,13 +34,16 @@ commit the learner to completing it before choosing something else.
 Every active lesson provides, separately in English and Thai:
 
 - a specific objective;
-- a two-part concept and practical application explanation;
+- a concept and practical application explanation;
 - a decision check explaining how the concept changes behavior;
 - key-term definitions;
-- a randomized four-question bank with option-specific explanations; and
+- a randomized question bank with option-specific explanations; and
 - a visible reminder that replaying is allowed and lesson order is optional.
 
-Completing a full three-question practice and reflection records lesson completion;
+Core modules additionally require beginners to explain the idea in their own words and
+practice transfer to unfamiliar scenarios.
+
+Completing a full practice and reflection records lesson completion;
 Demonstrated understanding is tracked separately. An incorrect answer is retryable and
 does not permanently restrict the learner. Existing completed-lesson
 numbers, XP, and attempts remain stored; expanding the total does not delete or rewrite

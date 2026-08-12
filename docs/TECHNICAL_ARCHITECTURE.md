@@ -1,7 +1,7 @@
 # Technical Architecture and Operations
 
-Version: 0.39.2-beta
-Release: Runtime UI Reliability Sweep
+Version: 0.47.0-beta
+Release: Multi-server Scale and Reliability
 
 ## Module boundaries
 
@@ -21,17 +21,28 @@ focused modules:
 | `bot/Permissions.py` | Administrator allowlist, server role IDs, and access checks |
 | `bot/Portfolio_Interactions.py` | Atomic portfolio state, buy, sell, snapshot, and time-skip orchestration |
 | `bot/Simulation_Interactions.py` | Reproducible exercise preparation and persisted choice completion |
+| `bot/Simulation_Process.py` | Six-part process rubric; scores evidence/uncertainty/size/info/action/reflection without P&L |
 | `bot/Administrative_Controls.py` | Privacy-safe administrator health collection and display |
 | `bot/Error_Handling.py` | Global Discord interaction failures, safe IDs, and structured JSON logs |
 | `bot/Log_Storage.py` | Bounded JSONL rotation and storage-size reporting |
 | `bot/Config.py` | Side-effect-light startup configuration loading and validation |
-| `bot/Curriculum.py` | Bilingual 45-lesson catalog, group metadata, and selection helpers |
-| `bot/Learning_Assessment.py` | Question banks, capstone scenarios, evidence states, delayed review, and XP calculations |
+| `bot/Curriculum.py` | Loads the bilingual 45-lesson catalog from `content/curriculum/` and exposes group/selection helpers |
+| `bot/Curriculum_Loader.py` | Versioned content loader, schema migrations, and capstone/scoring file reads |
+| `bot/RAG_Store.py` | Approved bilingual knowledge index, language-filtered retrieval, link checks, freshness monitoring |
+| `bot/RAG_Reliability.py` | Citation checks, source-to-claim support, advice detection, uncertainty preference |
+| `bot/RAG_Evaluation.py` | Independent EN/TH retrieval, adversarial, clarity, and completion-standard definitions |
+| `bot/Learning_Assessment.py` | Evidence states, delayed review, depth/capstone scoring, and XP calculations |
 | `bot/Personalization.py` | Central experience/reading presentation policy, metric limits, scenario difficulty, definitions, examples, and formula explanations |
+| `bot/Scale_Config.py` | Multi-process instance id, DATABASE_URL, object storage, alerts, worker tuning |
+| `bot/Infra_Database.py` | Shared SQLite/Postgres coordination store for limits, jobs, and alerts |
+| `bot/Job_Queue.py` | Durable background jobs for charts/AI and worker claim/complete |
+| `bot/Object_Storage.py` | Local or S3-compatible chart artifact storage |
+| `bot/Async_Offload.py` | Bounded thread pool for blocking work off the Discord event loop |
+| `bot/Alerts.py` | Alert persistence, webhook notify, and stale-job recovery |
 
 Modules do not import `bot/Main.py`. This one-way dependency keeps business
 services usable by integration tests without starting Discord or constructing an
-external AI client.
+external AI client. See `docs/SCALE_RELIABILITY.md` for multi-server operations.
 
 ## Startup configuration
 
@@ -41,6 +52,8 @@ Create `config/.env` and provide:
 - `Typhoon_Key`: optional Typhoon API key; missing or unavailable AI enables degraded mode
 - `Typhoon_Model`: optional model ID; defaults to `typhoon-v1.5`
 - `NEWS_REFRESH_HHMM`: optional 24-hour `HH:MM`; defaults to `08:00`
+- `DATABASE_URL`: optional `postgresql://…` for shared rate limits, jobs, and alerts
+- Object storage / alert webhook variables: see `docs/SCALE_RELIABILITY.md`
 
 Startup validates the required Discord credential, refresh-time syntax, administrator
 allowlist, dependency lock, and data-directory state before starting Discord.
@@ -94,7 +107,7 @@ without restarting the bot.
 
 ## Automated verification
 
-The following checks were executed successfully for v0.39.2-beta. They use
+The following checks were executed successfully for v0.47.0-beta. They use
 temporary databases or read-only diagnostics and do not contact Discord or the
 configured AI provider:
 
@@ -109,11 +122,9 @@ py -3.13 tools/run_rag_evaluations.py --suite retrieval
 py -3.13 -m pip check
 ```
 
-The 64-test suite uses temporary real SQLite databases and covers language,
-onboarding, optional goals, multi-question assessment evidence, reflection-weighted XP,
-portfolio buy/sell, every concrete Discord UI constructor, the complete portfolio
-Review navigation, absent-view compatibility, a seeded simulation, restart persistence,
-and catalog completeness. The migration suite
-covers a fresh store, an upgrade from schema version 1, user preservation, and
-idempotent repeated migration. Live Discord rendering, mobile clients, screen readers,
-and a real AI-provider outage remain owner-run checks in `RELEASE_CHECKLIST.md`.
+The suite includes temporary SQLite databases, Priority 32 scale/concurrency isolation
+(`tests/test_scale_reliability.py`), language/onboarding, assessment evidence,
+portfolio flows, UI constructors, simulation process scoring, bilingual RAG checks,
+and schema migrations through version 4. Live Discord rendering, mobile clients, screen
+readers, and a real AI-provider outage remain owner-run checks in `RELEASE_CHECKLIST.md`
+and `docs/PUBLIC_LAUNCH_VALIDATION.md` (Priority 34).

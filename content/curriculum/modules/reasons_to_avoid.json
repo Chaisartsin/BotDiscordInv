@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "slug": "reasons_to_avoid",
+  "group": "advanced_readiness",
+  "tier": "supporting",
+  "module_version": "1.0.0",
+  "title": {
+    "english": "Reasons not to use advanced mechanics",
+    "thai": "เหตุผลที่จะไม่ใช้กลไกขั้นสูง"
+  },
+  "objective": {
+    "english": "Explain reasons not to use advanced mechanics and use it in a beginner investment decision.",
+    "thai": "อธิบายเรื่องเหตุผลที่จะไม่ใช้กลไกขั้นสูงและนำไปใช้กับการตัดสินใจลงทุนระดับเริ่มต้น"
+  },
+  "body": {
+    "english": "Complexity is not a requirement for a sound plan. Advanced products may add fragility, cost, attention demands, tax complexity, behavioral pressure, and losses that arrive faster than a learner can respond.\n\nPractice lens: Choose the simplest approach that can plausibly serve the goal; declining a product is a complete and valid decision.",
+    "thai": "ความซับซ้อนไม่ใช่ข้อบังคับของแผนที่ดี ผลิตภัณฑ์ขั้นสูงอาจเพิ่มความเปราะ ต้นทุน ภาระติดตาม ภาษี แรงกดดัน และขาดทุนที่เกิดเร็วกว่าผู้เรียนตอบสนองได้\n\nแนวทางฝึกใช้: เลือกวิธีเรียบง่ายที่สุดที่ตอบเป้าหมายได้ และการปฏิเสธผลิตภัณฑ์เป็นการตัดสินใจที่สมบูรณ์และถูกต้อง"
+  },
+  "why_it_matters": {
+    "english": "Choose the simplest approach that can plausibly serve the goal; declining a product is a complete and valid decision.",
+    "thai": "เลือกวิธีเรียบง่ายที่สุดที่ตอบเป้าหมายได้ และการปฏิเสธผลิตภัณฑ์เป็นการตัดสินใจที่สมบูรณ์และถูกต้อง"
+  },
+  "terms": {
+    "english": {
+      "Complexity risk": "Risk created by misunderstanding or being unable to operate a product reliably.",
+      "Decision check": "Choose the simplest approach that can plausibly serve the goal; declining a product is a complete and valid decision."
+    },
+    "thai": {
+      "ความเสี่ยงจากความซับซ้อน (Complexity risk)": "ความเสี่ยงจากความไม่เข้าใจหรือไม่สามารถใช้ผลิตภัณฑ์ได้อย่างน่าเชื่อถือ",
+      "จุดตรวจการตัดสินใจ (Decision check)": "เลือกวิธีเรียบง่ายที่สุดที่ตอบเป้าหมายได้ และการปฏิเสธผลิตภัณฑ์เป็นการตัดสินใจที่สมบูรณ์และถูกต้อง"
+    }
+  },
+  "legacy_quiz": {
+    "question": {
+      "english": "Which statement best applies the lesson on reasons not to use advanced mechanics?",
+      "thai": "ข้อใดนำแนวคิดเรื่องเหตุผลที่จะไม่ใช้กลไกขั้นสูงไปใช้ได้เหมาะสมที่สุด?"
+    },
+    "options": {
+      "english": [
+        "Use only the most recent result and ignore the original purpose.",
+        "Choose the simplest approach that can plausibly serve the goal; declining a product is a complete and valid decision.",
+        "Assume this concept removes uncertainty and guarantees a profit."
+      ],
+      "thai": [
+        "ใช้เฉพาะผลลัพธ์ล่าสุดและไม่สนใจจุดประสงค์เดิม",
+        "เลือกวิธีเรียบง่ายที่สุดที่ตอบเป้าหมายได้ และการปฏิเสธผลิตภัณฑ์เป็นการตัดสินใจที่สมบูรณ์และถูกต้อง",
+        "ถือว่าแนวคิดนี้ขจัดความไม่แน่นอนและรับประกันกำไร"
+      ]
+    },
+    "explanation": {
+      "english": "Correct — Choose the simplest approach that can plausibly serve the goal; declining a product is a complete and valid decision.",
+      "thai": "ถูกต้อง — เลือกวิธีเรียบง่ายที่สุดที่ตอบเป้าหมายได้ และการปฏิเสธผลิตภัณฑ์เป็นการตัดสินใจที่สมบูรณ์และถูกต้อง"
+    },
+    "correct": 1
+  },
+  "question_bank": [
+    {
+      "id": "reasons_to_avoid-concept",
+      "applied": false,
+      "english": {
+        "question": "Which statement accurately summarizes reasons not to use advanced mechanics?",
+        "options": [
+          "Complexity is not a requirement for a sound plan. Advanced products may add fragility, cost, attention demands, tax complexity, behavioral pressure, and losses that arrive faster than a learner can respond.",
+          "Only the latest outcome matters; the original purpose can be ignored.",
+          "Understanding this topic guarantees that an investment will be profitable."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Complexity is not a requirement for a sound plan. Advanced products may add fragility, cost, attention demands, tax complexity, behavioral pressure, and losses that arrive faster than a learner can respond.",
+          "This is incorrect because a recent outcome cannot replace the goal, evidence, and original decision context.",
+          "This is incorrect because education improves a process but never removes uncertainty or guarantees profit."
+        ]
+      },
+      "thai": {
+        "question": "ข้อใดสรุปเรื่องเหตุผลที่จะไม่ใช้กลไกขั้นสูงได้ถูกต้อง?",
+        "options": [
+          "ความซับซ้อนไม่ใช่ข้อบังคับของแผนที่ดี ผลิตภัณฑ์ขั้นสูงอาจเพิ่มความเปราะ ต้นทุน ภาระติดตาม ภาษี แรงกดดัน และขาดทุนที่เกิดเร็วกว่าผู้เรียนตอบสนองได้",
+          "ดูเฉพาะผลล่าสุดก็พอ และไม่ต้องสนใจจุดประสงค์เดิม",
+          "เมื่อเข้าใจเรื่องนี้แล้ว การลงทุนจะมีกำไรแน่นอน"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง ความซับซ้อนไม่ใช่ข้อบังคับของแผนที่ดี ผลิตภัณฑ์ขั้นสูงอาจเพิ่มความเปราะ ต้นทุน ภาระติดตาม ภาษี แรงกดดัน และขาดทุนที่เกิดเร็วกว่าผู้เรียนตอบสนองได้",
+          "ยังไม่ถูก เพราะผลล่าสุดไม่สามารถแทนเป้าหมาย หลักฐาน และบริบทตอนตัดสินใจได้",
+          "ยังไม่ถูก เพราะความรู้ช่วยให้กระบวนการดีขึ้น แต่ไม่ขจัดความไม่แน่นอนหรือรับประกันกำไร"
+        ]
+      }
+    },
+    {
+      "id": "reasons_to_avoid-decision",
+      "applied": true,
+      "english": {
+        "question": "A beginner is making a decision involving reasons not to use advanced mechanics. What is the strongest next step?",
+        "options": [
+          "Choose the simplest approach that can plausibly serve the goal; declining a product is a complete and valid decision.",
+          "Act immediately because waiting means the opportunity is certainly lost.",
+          "Copy the most profitable-looking person without checking whether their goal and risks differ."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Choose the simplest approach that can plausibly serve the goal; declining a product is a complete and valid decision.",
+          "Urgency is not evidence. A sound process leaves room to check the purpose, risks, and missing information.",
+          "Another person's outcome does not establish that the same choice fits this learner's goal, horizon, or capacity."
+        ]
+      },
+      "thai": {
+        "question": "ผู้เริ่มต้นกำลังตัดสินใจเกี่ยวกับเหตุผลที่จะไม่ใช้กลไกขั้นสูง ขั้นตอนใดเหมาะสมที่สุด?",
+        "options": [
+          "เลือกวิธีเรียบง่ายที่สุดที่ตอบเป้าหมายได้ และการปฏิเสธผลิตภัณฑ์เป็นการตัดสินใจที่สมบูรณ์และถูกต้อง",
+          "ลงมือทันที เพราะการรอหมายถึงพลาดโอกาสแน่นอน",
+          "ทำตามคนที่ดูมีกำไรมากที่สุดโดยไม่ตรวจว่าเป้าหมายและความเสี่ยงต่างกันหรือไม่"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง เลือกวิธีเรียบง่ายที่สุดที่ตอบเป้าหมายได้ และการปฏิเสธผลิตภัณฑ์เป็นการตัดสินใจที่สมบูรณ์และถูกต้อง",
+          "ความเร่งไม่ใช่หลักฐาน กระบวนการที่ดีต้องเหลือเวลาให้ตรวจเป้าหมาย ความเสี่ยง และข้อมูลที่ขาด",
+          "ผลของคนอื่นไม่ได้พิสูจน์ว่าทางเลือกเดียวกันเหมาะกับเป้าหมาย กรอบเวลา หรือความสามารถรับความเสี่ยงของผู้เรียน"
+        ]
+      }
+    },
+    {
+      "id": "reasons_to_avoid-term",
+      "applied": false,
+      "english": {
+        "question": "In this lesson, what does “Complexity risk” mean?",
+        "options": [
+          "Risk created by misunderstanding or being unable to operate a product reliably.",
+          "A promise that the investment cannot lose money.",
+          "A label for whichever asset rose most recently."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Complexity risk means: Risk created by misunderstanding or being unable to operate a product reliably.",
+          "No key term in this curriculum promises safety or a guaranteed return.",
+          "A recent price move does not define this term or establish future value."
+        ]
+      },
+      "thai": {
+        "question": "ในบทนี้ “ความเสี่ยงจากความซับซ้อน” หมายถึงอะไร?",
+        "options": [
+          "ความเสี่ยงจากความไม่เข้าใจหรือไม่สามารถใช้ผลิตภัณฑ์ได้อย่างน่าเชื่อถือ",
+          "คำสัญญาว่าการลงทุนจะไม่ขาดทุน",
+          "ชื่อเรียกสินทรัพย์ใดก็ตามที่เพิ่งขึ้นมากที่สุด"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง ความเสี่ยงจากความซับซ้อน หมายถึง: ความเสี่ยงจากความไม่เข้าใจหรือไม่สามารถใช้ผลิตภัณฑ์ได้อย่างน่าเชื่อถือ",
+          "คำศัพท์สำคัญในหลักสูตรนี้ไม่มีคำใดรับประกันความปลอดภัยหรือผลตอบแทน",
+          "การเปลี่ยนราคาล่าสุดไม่ได้กำหนดความหมายของคำนี้หรือพิสูจน์มูลค่าอนาคต"
+        ]
+      }
+    },
+    {
+      "id": "reasons_to_avoid-scenario",
+      "applied": true,
+      "english": {
+        "question": "A fictional market event creates uncertainty around reasons not to use advanced mechanics. Which response best protects the quality of the decision?",
+        "options": [
+          "Pause and apply this check: Choose the simplest approach that can plausibly serve the goal; declining a product is a complete and valid decision.",
+          "Increase the position until a previous loss has been recovered.",
+          "Treat a lucky gain as proof that no further review is needed."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. The scenario should be handled through a repeatable check: Choose the simplest approach that can plausibly serve the goal; declining a product is a complete and valid decision.",
+          "Increasing exposure to recover a loss changes risk without improving the evidence.",
+          "A lucky result does not prove that the process was sound or that the risk disappeared."
+        ]
+      },
+      "thai": {
+        "question": "เหตุการณ์ตลาดสมมติสร้างความไม่แน่นอนเกี่ยวกับเหตุผลที่จะไม่ใช้กลไกขั้นสูง การตอบสนองใดรักษาคุณภาพการตัดสินใจได้ดีที่สุด?",
+        "options": [
+          "หยุดและใช้จุดตรวจนี้: เลือกวิธีเรียบง่ายที่สุดที่ตอบเป้าหมายได้ และการปฏิเสธผลิตภัณฑ์เป็นการตัดสินใจที่สมบูรณ์และถูกต้อง",
+          "เพิ่มขนาดสถานะจนกว่าจะเอาขาดทุนครั้งก่อนคืนมาได้",
+          "ถือว่ากำไรจากโชคพิสูจน์แล้วว่าไม่ต้องทบทวนอีก"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง ควรรับมือสถานการณ์ด้วยจุดตรวจที่ทำซ้ำได้: เลือกวิธีเรียบง่ายที่สุดที่ตอบเป้าหมายได้ และการปฏิเสธผลิตภัณฑ์เป็นการตัดสินใจที่สมบูรณ์และถูกต้อง",
+          "การเพิ่มความเสี่ยงเพื่อเอาขาดทุนคืนเปลี่ยนระดับความเสี่ยงโดยไม่ได้ทำให้หลักฐานดีขึ้น",
+          "ผลกำไรจากโชคไม่ได้พิสูจน์ว่ากระบวนการดีหรือความเสี่ยงหายไป"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "slug": "dividends_interest",
+  "group": "portfolio_skills",
+  "tier": "supporting",
+  "module_version": "1.0.0",
+  "title": {
+    "english": "Dividends and interest",
+    "thai": "เงินปันผลและดอกเบี้ย"
+  },
+  "objective": {
+    "english": "Explain dividends and interest and use it in a beginner investment decision.",
+    "thai": "อธิบายเรื่องเงินปันผลและดอกเบี้ยและนำไปใช้กับการตัดสินใจลงทุนระดับเริ่มต้น"
+  },
+  "body": {
+    "english": "Dividends are company distributions that can change or stop; interest is compensation under a lending or deposit arrangement. Both are components of total return, not free money separate from asset value and risk.\n\nPractice lens: Track cash actually received, taxes, reinvestment, and price change together when measuring performance.",
+    "thai": "เงินปันผลคือการจ่ายจากบริษัทซึ่งเปลี่ยนหรืองดได้ ดอกเบี้ยคือผลตอบแทนตามการให้กู้หรือฝาก ทั้งสองเป็นส่วนของผลตอบแทนรวม ไม่ใช่เงินฟรีที่แยกจากมูลค่าและความเสี่ยงของสินทรัพย์\n\nแนวทางฝึกใช้: ติดตามเงินสดที่ได้รับจริง ภาษี การนำกลับลงทุน และการเปลี่ยนราคาพร้อมกันเมื่อวัดผล"
+  },
+  "why_it_matters": {
+    "english": "Track cash actually received, taxes, reinvestment, and price change together when measuring performance.",
+    "thai": "ติดตามเงินสดที่ได้รับจริง ภาษี การนำกลับลงทุน และการเปลี่ยนราคาพร้อมกันเมื่อวัดผล"
+  },
+  "terms": {
+    "english": {
+      "Total return": "Price change plus income, after relevant costs.",
+      "Decision check": "Track cash actually received, taxes, reinvestment, and price change together when measuring performance."
+    },
+    "thai": {
+      "ผลตอบแทนรวม (Total return)": "การเปลี่ยนราคาและรายได้รวมกันหลังหักต้นทุนที่เกี่ยวข้อง",
+      "จุดตรวจการตัดสินใจ (Decision check)": "ติดตามเงินสดที่ได้รับจริง ภาษี การนำกลับลงทุน และการเปลี่ยนราคาพร้อมกันเมื่อวัดผล"
+    }
+  },
+  "legacy_quiz": {
+    "question": {
+      "english": "Which statement best applies the lesson on dividends and interest?",
+      "thai": "ข้อใดนำแนวคิดเรื่องเงินปันผลและดอกเบี้ยไปใช้ได้เหมาะสมที่สุด?"
+    },
+    "options": {
+      "english": [
+        "Use only the most recent result and ignore the original purpose.",
+        "Track cash actually received, taxes, reinvestment, and price change together when measuring performance.",
+        "Assume this concept removes uncertainty and guarantees a profit."
+      ],
+      "thai": [
+        "ใช้เฉพาะผลลัพธ์ล่าสุดและไม่สนใจจุดประสงค์เดิม",
+        "ติดตามเงินสดที่ได้รับจริง ภาษี การนำกลับลงทุน และการเปลี่ยนราคาพร้อมกันเมื่อวัดผล",
+        "ถือว่าแนวคิดนี้ขจัดความไม่แน่นอนและรับประกันกำไร"
+      ]
+    },
+    "explanation": {
+      "english": "Correct — Track cash actually received, taxes, reinvestment, and price change together when measuring performance.",
+      "thai": "ถูกต้อง — ติดตามเงินสดที่ได้รับจริง ภาษี การนำกลับลงทุน และการเปลี่ยนราคาพร้อมกันเมื่อวัดผล"
+    },
+    "correct": 1
+  },
+  "question_bank": [
+    {
+      "id": "dividends_interest-concept",
+      "applied": false,
+      "english": {
+        "question": "Which statement accurately summarizes dividends and interest?",
+        "options": [
+          "Dividends are company distributions that can change or stop; interest is compensation under a lending or deposit arrangement. Both are components of total return, not free money separate from asset value and risk.",
+          "Only the latest outcome matters; the original purpose can be ignored.",
+          "Understanding this topic guarantees that an investment will be profitable."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Dividends are company distributions that can change or stop; interest is compensation under a lending or deposit arrangement. Both are components of total return, not free money separate from asset value and risk.",
+          "This is incorrect because a recent outcome cannot replace the goal, evidence, and original decision context.",
+          "This is incorrect because education improves a process but never removes uncertainty or guarantees profit."
+        ]
+      },
+      "thai": {
+        "question": "ข้อใดสรุปเรื่องเงินปันผลและดอกเบี้ยได้ถูกต้อง?",
+        "options": [
+          "เงินปันผลคือการจ่ายจากบริษัทซึ่งเปลี่ยนหรืองดได้ ดอกเบี้ยคือผลตอบแทนตามการให้กู้หรือฝาก ทั้งสองเป็นส่วนของผลตอบแทนรวม ไม่ใช่เงินฟรีที่แยกจากมูลค่าและความเสี่ยงของสินทรัพย์",
+          "ดูเฉพาะผลล่าสุดก็พอ และไม่ต้องสนใจจุดประสงค์เดิม",
+          "เมื่อเข้าใจเรื่องนี้แล้ว การลงทุนจะมีกำไรแน่นอน"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง เงินปันผลคือการจ่ายจากบริษัทซึ่งเปลี่ยนหรืองดได้ ดอกเบี้ยคือผลตอบแทนตามการให้กู้หรือฝาก ทั้งสองเป็นส่วนของผลตอบแทนรวม ไม่ใช่เงินฟรีที่แยกจากมูลค่าและความเสี่ยงของสินทรัพย์",
+          "ยังไม่ถูก เพราะผลล่าสุดไม่สามารถแทนเป้าหมาย หลักฐาน และบริบทตอนตัดสินใจได้",
+          "ยังไม่ถูก เพราะความรู้ช่วยให้กระบวนการดีขึ้น แต่ไม่ขจัดความไม่แน่นอนหรือรับประกันกำไร"
+        ]
+      }
+    },
+    {
+      "id": "dividends_interest-decision",
+      "applied": true,
+      "english": {
+        "question": "A beginner is making a decision involving dividends and interest. What is the strongest next step?",
+        "options": [
+          "Track cash actually received, taxes, reinvestment, and price change together when measuring performance.",
+          "Act immediately because waiting means the opportunity is certainly lost.",
+          "Copy the most profitable-looking person without checking whether their goal and risks differ."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Track cash actually received, taxes, reinvestment, and price change together when measuring performance.",
+          "Urgency is not evidence. A sound process leaves room to check the purpose, risks, and missing information.",
+          "Another person's outcome does not establish that the same choice fits this learner's goal, horizon, or capacity."
+        ]
+      },
+      "thai": {
+        "question": "ผู้เริ่มต้นกำลังตัดสินใจเกี่ยวกับเงินปันผลและดอกเบี้ย ขั้นตอนใดเหมาะสมที่สุด?",
+        "options": [
+          "ติดตามเงินสดที่ได้รับจริง ภาษี การนำกลับลงทุน และการเปลี่ยนราคาพร้อมกันเมื่อวัดผล",
+          "ลงมือทันที เพราะการรอหมายถึงพลาดโอกาสแน่นอน",
+          "ทำตามคนที่ดูมีกำไรมากที่สุดโดยไม่ตรวจว่าเป้าหมายและความเสี่ยงต่างกันหรือไม่"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง ติดตามเงินสดที่ได้รับจริง ภาษี การนำกลับลงทุน และการเปลี่ยนราคาพร้อมกันเมื่อวัดผล",
+          "ความเร่งไม่ใช่หลักฐาน กระบวนการที่ดีต้องเหลือเวลาให้ตรวจเป้าหมาย ความเสี่ยง และข้อมูลที่ขาด",
+          "ผลของคนอื่นไม่ได้พิสูจน์ว่าทางเลือกเดียวกันเหมาะกับเป้าหมาย กรอบเวลา หรือความสามารถรับความเสี่ยงของผู้เรียน"
+        ]
+      }
+    },
+    {
+      "id": "dividends_interest-term",
+      "applied": false,
+      "english": {
+        "question": "In this lesson, what does “Total return” mean?",
+        "options": [
+          "Price change plus income, after relevant costs.",
+          "A promise that the investment cannot lose money.",
+          "A label for whichever asset rose most recently."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Total return means: Price change plus income, after relevant costs.",
+          "No key term in this curriculum promises safety or a guaranteed return.",
+          "A recent price move does not define this term or establish future value."
+        ]
+      },
+      "thai": {
+        "question": "ในบทนี้ “ผลตอบแทนรวม” หมายถึงอะไร?",
+        "options": [
+          "การเปลี่ยนราคาและรายได้รวมกันหลังหักต้นทุนที่เกี่ยวข้อง",
+          "คำสัญญาว่าการลงทุนจะไม่ขาดทุน",
+          "ชื่อเรียกสินทรัพย์ใดก็ตามที่เพิ่งขึ้นมากที่สุด"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง ผลตอบแทนรวม หมายถึง: การเปลี่ยนราคาและรายได้รวมกันหลังหักต้นทุนที่เกี่ยวข้อง",
+          "คำศัพท์สำคัญในหลักสูตรนี้ไม่มีคำใดรับประกันความปลอดภัยหรือผลตอบแทน",
+          "การเปลี่ยนราคาล่าสุดไม่ได้กำหนดความหมายของคำนี้หรือพิสูจน์มูลค่าอนาคต"
+        ]
+      }
+    },
+    {
+      "id": "dividends_interest-scenario",
+      "applied": true,
+      "english": {
+        "question": "A fictional market event creates uncertainty around dividends and interest. Which response best protects the quality of the decision?",
+        "options": [
+          "Pause and apply this check: Track cash actually received, taxes, reinvestment, and price change together when measuring performance.",
+          "Increase the position until a previous loss has been recovered.",
+          "Treat a lucky gain as proof that no further review is needed."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. The scenario should be handled through a repeatable check: Track cash actually received, taxes, reinvestment, and price change together when measuring performance.",
+          "Increasing exposure to recover a loss changes risk without improving the evidence.",
+          "A lucky result does not prove that the process was sound or that the risk disappeared."
+        ]
+      },
+      "thai": {
+        "question": "เหตุการณ์ตลาดสมมติสร้างความไม่แน่นอนเกี่ยวกับเงินปันผลและดอกเบี้ย การตอบสนองใดรักษาคุณภาพการตัดสินใจได้ดีที่สุด?",
+        "options": [
+          "หยุดและใช้จุดตรวจนี้: ติดตามเงินสดที่ได้รับจริง ภาษี การนำกลับลงทุน และการเปลี่ยนราคาพร้อมกันเมื่อวัดผล",
+          "เพิ่มขนาดสถานะจนกว่าจะเอาขาดทุนครั้งก่อนคืนมาได้",
+          "ถือว่ากำไรจากโชคพิสูจน์แล้วว่าไม่ต้องทบทวนอีก"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง ควรรับมือสถานการณ์ด้วยจุดตรวจที่ทำซ้ำได้: ติดตามเงินสดที่ได้รับจริง ภาษี การนำกลับลงทุน และการเปลี่ยนราคาพร้อมกันเมื่อวัดผล",
+          "การเพิ่มความเสี่ยงเพื่อเอาขาดทุนคืนเปลี่ยนระดับความเสี่ยงโดยไม่ได้ทำให้หลักฐานดีขึ้น",
+          "ผลกำไรจากโชคไม่ได้พิสูจน์ว่ากระบวนการดีหรือความเสี่ยงหายไป"
+        ]
+      }
+    }
+  ]
+}

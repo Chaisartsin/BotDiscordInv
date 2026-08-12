@@ -1,0 +1,256 @@
+{
+  "schema_version": 1,
+  "slug": "saving_vs_investing",
+  "group": "foundation",
+  "tier": "core",
+  "module_version": "1.1.0",
+  "title": {
+    "english": "Saving versus investing",
+    "thai": "การออมเทียบกับการลงทุน"
+  },
+  "objective": {
+    "english": "Explain saving versus investing and use it in a beginner investment decision.",
+    "thai": "อธิบายเรื่องการออมเทียบกับการลงทุนและนำไปใช้กับการตัดสินใจลงทุนระดับเริ่มต้น"
+  },
+  "body": {
+    "english": "Saving prioritizes access and stability for money needed soon. Investing accepts uncertain prices for possible long-term growth; short-term trading is a different, higher-attention activity.\n\nPractice lens: Match the tool to when the money is needed instead of treating every spare baht as investment capital.\n\n**Deep practice**\n1. Explain in your own words: What problem does saving versus investing help you solve?\n2. Name one decision you would change after learning this.\n3. Name one unfamiliar situation where the same check still applies.",
+    "thai": "การออมเน้นสภาพคล่องและความมั่นคงสำหรับเงินที่ต้องใช้เร็ว การลงทุนยอมรับราคาที่ไม่แน่นอนเพื่อโอกาสเติบโตระยะยาว ส่วนการซื้อขายระยะสั้นเป็นกิจกรรมอีกแบบที่ต้องติดตามมากกว่า\n\nแนวทางฝึกใช้: เลือกวิธีให้ตรงกับเวลาที่ต้องใช้เงิน ไม่ถือว่าเงินว่างทุกบาทเป็นเงินลงทุน\n\n**แบบฝึกเชิงลึก**\n1. อธิบายด้วยคำของคุณเอง: บทนี้ช่วยแก้ปัญหาอะไร?\n2. ระบุการตัดสินใจหนึ่งอย่างที่คุณจะเปลี่ยนหลังเรียนบทนี้\n3. ยกสถานการณ์ที่ไม่คุ้นเคยหนึ่งอย่างที่ยังใช้จุดตรวจเดียวกันได้"
+  },
+  "why_it_matters": {
+    "english": "Match the tool to when the money is needed instead of treating every spare baht as investment capital.",
+    "thai": "เลือกวิธีให้ตรงกับเวลาที่ต้องใช้เงิน ไม่ถือว่าเงินว่างทุกบาทเป็นเงินลงทุน"
+  },
+  "terms": {
+    "english": {
+      "Liquidity": "How quickly money can be accessed without a large loss of value.",
+      "Decision check": "Match the tool to when the money is needed instead of treating every spare baht as investment capital."
+    },
+    "thai": {
+      "สภาพคล่อง (Liquidity)": "ความรวดเร็วในการเปลี่ยนสินทรัพย์เป็นเงินโดยไม่เสียมูลค่ามาก",
+      "จุดตรวจการตัดสินใจ (Decision check)": "เลือกวิธีให้ตรงกับเวลาที่ต้องใช้เงิน ไม่ถือว่าเงินว่างทุกบาทเป็นเงินลงทุน"
+    }
+  },
+  "legacy_quiz": {
+    "question": {
+      "english": "Which statement best applies the lesson on saving versus investing?",
+      "thai": "ข้อใดนำแนวคิดเรื่องการออมเทียบกับการลงทุนไปใช้ได้เหมาะสมที่สุด?"
+    },
+    "options": {
+      "english": [
+        "Use only the most recent result and ignore the original purpose.",
+        "Assume this concept removes uncertainty and guarantees a profit.",
+        "Match the tool to when the money is needed instead of treating every spare baht as investment capital."
+      ],
+      "thai": [
+        "ใช้เฉพาะผลลัพธ์ล่าสุดและไม่สนใจจุดประสงค์เดิม",
+        "ถือว่าแนวคิดนี้ขจัดความไม่แน่นอนและรับประกันกำไร",
+        "เลือกวิธีให้ตรงกับเวลาที่ต้องใช้เงิน ไม่ถือว่าเงินว่างทุกบาทเป็นเงินลงทุน"
+      ]
+    },
+    "explanation": {
+      "english": "Correct — Match the tool to when the money is needed instead of treating every spare baht as investment capital.",
+      "thai": "ถูกต้อง — เลือกวิธีให้ตรงกับเวลาที่ต้องใช้เงิน ไม่ถือว่าเงินว่างทุกบาทเป็นเงินลงทุน"
+    },
+    "correct": 2
+  },
+  "question_bank": [
+    {
+      "id": "saving_vs_investing-concept",
+      "kind": "concept",
+      "applied": false,
+      "english": {
+        "question": "What is the clearest difference between saving and investing for a beginner?",
+        "options": [
+          "Saving prioritizes liquidity and capital preservation; investing accepts uncertainty for a chance of higher long-term return.",
+          "Saving and investing are identical words for putting money in a bank.",
+          "Investing always guarantees a higher return than saving."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Purpose, liquidity, and uncertainty differ even when both involve setting money aside.",
+          "Bank deposits can be saving tools, but investing usually means owning risk assets with uncertain outcomes.",
+          "No honest process guarantees that investing beats saving over every period."
+        ]
+      },
+      "thai": {
+        "question": "ข้อใดแยกการออมและการลงทุนได้ชัดที่สุดสำหรับผู้เริ่มต้น?",
+        "options": [
+          "การออมเน้นสภาพคล่องและรักษาเงินต้น การลงทุนยอมรับความไม่แน่นอนเพื่อโอกาสผลตอบแทนระยะยาวที่สูงกว่า",
+          "การออมกับการลงทุนเป็นคำเดียวกันสำหรับการฝากเงินธนาคาร",
+          "การลงทุนรับประกันผลตอบแทนสูงกว่าการออมเสมอ"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง จุดประสงค์ สภาพคล่อง และความไม่แน่นอนต่างกัน แม้ทั้งคู่จะเป็นการกันเงิน",
+          "เงินฝากอาจเป็นการออม แต่การลงทุนมักหมายถึงสินทรัพย์ที่มีความเสี่ยงและผลลัพธ์ไม่แน่นอน",
+          "ไม่มีกระบวนการที่ซื่อสัตย์รับประกันว่าการลงทุนจะชนะการออมทุกช่วงเวลา"
+        ]
+      }
+    },
+    {
+      "id": "saving_vs_investing-term",
+      "kind": "term",
+      "applied": false,
+      "english": {
+        "question": "In this lesson, what does liquidity mean?",
+        "options": [
+          "How quickly money can be turned into spendable cash without a large forced loss.",
+          "How popular an investment tip is on social media.",
+          "A promise that prices only move upward."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Liquidity is about access to cash without severe forced selling costs.",
+          "Popularity is not a measure of liquidity.",
+          "Liquidity never promises one-way prices."
+        ]
+      },
+      "thai": {
+        "question": "ในบทนี้ สภาพคล่อง หมายถึงอะไร?",
+        "options": [
+          "ความเร็วที่เปลี่ยนเงินให้เป็นเงินสดใช้จ่ายได้โดยไม่ขาดทุนบังคับมาก",
+          "ความนิยมของคำแนะนำลงทุนบนโซเชียล",
+          "คำสัญญาว่าราคาจะขึ้นอย่างเดียว"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง สภาพคล่องคือการเข้าถึงเงินสดโดยไม่ถูกบังคับขายขาดทุนรุนแรง",
+          "ความนิยมไม่ได้วัดสภาพคล่อง",
+          "สภาพคล่องไม่ได้รับประกันทิศราคา"
+        ]
+      }
+    },
+    {
+      "id": "saving_vs_investing-numerical",
+      "kind": "numerical",
+      "applied": true,
+      "english": {
+        "question": "You need ฿30,000 for tuition in 4 months and have ฿50,000 total. Which split best protects the near-term need?",
+        "options": [
+          "Keep at least ฿30,000 in liquid savings; only consider investing money that is not needed soon.",
+          "Invest all ฿50,000 because four months is always enough to recover any loss.",
+          "Borrow another ฿30,000 so you can invest the full ฿50,000 aggressively."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Near-term obligations belong in liquid savings before return chasing.",
+          "A short horizon does not guarantee recovery from a drop.",
+          "Borrowing to invest adds repayment risk on top of market risk."
+        ]
+      },
+      "thai": {
+        "question": "คุณต้องใช้ 30,000 บาทเป็นค่าเล่าเรียนใน 4 เดือน และมีเงินทั้งหมด 50,000 บาท การแบ่งใดปกป้องความต้องการใกล้ตัวได้ดีที่สุด?",
+        "options": [
+          "เก็บอย่างน้อย 30,000 บาทเป็นการออมสภาพคล่อง และพิจารณาลงทุนเฉพาะเงินที่ไม่ต้องใช้เร็ว",
+          "ลงทุนทั้ง 50,000 บาท เพราะสี่เดือนเพียงพอให้ฟื้นจากขาดทุนเสมอ",
+          "กู้เพิ่ม 30,000 บาทเพื่อลงทุน 50,000 ทั้งก้อนแบบก้าวร้าว"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง ภาระใกล้ตัวควรอยู่ในเงินออมสภาพคล่องก่อนไล่ผลตอบแทน",
+          "กรอบเวลาสั้นไม่รับประกันการฟื้นตัว",
+          "กู้เพื่อลงทุนเพิ่มความเสี่ยงการชำระหนี้บนความเสี่ยงตลาด"
+        ]
+      }
+    },
+    {
+      "id": "saving_vs_investing-document",
+      "kind": "document",
+      "applied": true,
+      "english": {
+        "question": "A fictional bank summary shows: Savings ฿40,000 (available next day) and Stock fund ฿40,000 (can take several days to sell, price uncertain). You may need cash next month. What does the document imply?",
+        "options": [
+          "The savings balance is the safer source for a near-term cash need; the fund is less liquid and uncertain.",
+          "Both balances are equally ready for next-month spending.",
+          "The stock fund is automatically safer because its number matches the savings balance."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Equal numbers do not mean equal liquidity or risk.",
+          "Sale timing and price uncertainty make the fund less suitable for next-month needs.",
+          "Matching balances do not equalize risk."
+        ]
+      },
+      "thai": {
+        "question": "สรุปบัญชีสมมติแสดง: ออม 40,000 บาท (ใช้ได้วันถัดไป) และกองทุนหุ้น 40,000 บาท (ขายอาจใช้หลายวัน ราคาไม่แน่นอน) คุณอาจต้องใช้เงินเดือนหน้า เอกสารนี้บอกอะไร?",
+        "options": [
+          "ยอดออมเป็นแหล่งที่ปลอดภัยกว่าสำหรับความต้องการเงินสดใกล้ตัว กองทุนสภาพคล่องน้อยและไม่แน่นอนกว่า",
+          "ทั้งสองยอดพร้อมใช้จ่ายเดือนหน้าเท่ากัน",
+          "กองทุนหุ้นปลอดภัยอัตโนมัติเพราะตัวเลขเท่ากับยอดออม"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง ตัวเลขเท่ากันไม่ได้แปลว่าสภาพคล่องและความเสี่ยงเท่ากัน",
+          "เวลาขายและความไม่แน่นอนของราคาทำให้กองทุนไม่เหมาะกับความต้องการเดือนหน้า",
+          "ยอดที่เท่ากันไม่ได้ทำให้ความเสี่ยงเท่ากัน"
+        ]
+      }
+    },
+    {
+      "id": "saving_vs_investing-applied",
+      "kind": "applied",
+      "applied": true,
+      "english": {
+        "question": "A friend says ‘cash under the mattress avoids all risk.’ What is the strongest beginner response?",
+        "options": [
+          "Physical cash can still lose purchasing power to inflation and has theft/loss risks; match tools to goals and horizons.",
+          "Agree that inflation never affects cash.",
+          "Move every investment into cash under the mattress immediately."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. ‘No market risk’ is not ‘no risk’.",
+          "Inflation can quietly reduce what cash can buy.",
+          "An extreme move without goal analysis is not a sound process."
+        ]
+      },
+      "thai": {
+        "question": "เพื่อนบอกว่า ‘เก็บเงินสดใต้ที่นอนเลี่ยงความเสี่ยงทั้งหมด’ ควรตอบอย่างไร?",
+        "options": [
+          "เงินสดยังเสียอำนาจซื้อจากเงินเฟ้อและมีความเสี่ยงหาย/ถูกขโมยได้ ควรจับคู่เครื่องมือกับเป้าหมายและกรอบเวลา",
+          "เห็นด้วยว่าเงินเฟ้อไม่กระทบเงินสด",
+          "ย้ายการลงทุนทั้งหมดไปเป็นเงินสดใต้ที่นอนทันที"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง การไม่มีเสี่ยงตลาดไม่ได้แปลว่าไม่มีความเสี่ยง",
+          "เงินเฟ้อสามารถลดอำนาจซื้อของเงินสดได้อย่างเงียบ ๆ",
+          "การขยับสุดโต่งโดยไม่วิเคราะห์เป้าหมายไม่ใช่กระบวนการที่ดี"
+        ]
+      }
+    },
+    {
+      "id": "saving_vs_investing-transfer",
+      "kind": "transfer",
+      "applied": true,
+      "english": {
+        "question": "A learner later faces an unfamiliar ‘high-yield digital wallet’ promising daily returns for money needed in 6 weeks. Which prior idea transfers best?",
+        "options": [
+          "Short-horizon money belongs in liquid, capital-preserving places; extraordinary promises need skepticism and verification.",
+          "Any new product labeled digital automatically fits short-term needs.",
+          "Daily return promises remove the need to check liquidity and risk."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Transfer the saving-vs-investing horizon rule to unfamiliar products.",
+          "Labels do not create liquidity or safety.",
+          "Return promises do not replace process checks."
+        ]
+      },
+      "thai": {
+        "question": "ผู้เรียนเจอ ‘กระเป๋าเงินดิจิทัลผลตอบแทนสูง’ ที่สัญญาผลตอบแทนรายวันสำหรับเงินที่ต้องใช้ใน 6 สัปดาห์ แนวคิดใดจากบทนี้โอนใช้ได้ดีที่สุด?",
+        "options": [
+          "เงินกรอบสั้นควรอยู่ในที่สภาพคล่องและรักษาเงินต้น คำสัญญาพิเศษต้องสงสัยและตรวจสอบ",
+          "ผลิตภัณฑ์ใหม่ที่ติดป้ายดิจิทัลเหมาะกับความต้องการระยะสั้นเสมอ",
+          "คำสัญญาผลตอบแทนรายวันทำให้ไม่ต้องตรวจสภาพคล่องและความเสี่ยง"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง โอนกฎกรอบเวลาของการออมกับการลงทุนไปใช้กับผลิตภัณฑ์ที่ไม่คุ้นเคย",
+          "ป้ายชื่อไม่ได้สร้างสภาพคล่องหรือความปลอดภัย",
+          "คำสัญญาผลตอบแทนแทนการตรวจกระบวนการไม่ได้"
+        ]
+      }
+    }
+  ]
+}

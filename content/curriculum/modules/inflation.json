@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "slug": "inflation",
+  "group": "foundation",
+  "tier": "supporting",
+  "module_version": "1.0.0",
+  "title": {
+    "english": "Inflation",
+    "thai": "เงินเฟ้อ"
+  },
+  "objective": {
+    "english": "Explain inflation and use it in a beginner investment decision.",
+    "thai": "อธิบายเรื่องเงินเฟ้อและนำไปใช้กับการตัดสินใจลงทุนระดับเริ่มต้น"
+  },
+  "body": {
+    "english": "Inflation is a broad rise in prices that reduces what a unit of money can buy. A balance can increase in nominal terms while its purchasing power barely grows or even falls.\n\nPractice lens: Compare long-term results in both nominal money and inflation-adjusted purchasing power.",
+    "thai": "เงินเฟ้อคือการเพิ่มขึ้นของราคาโดยรวมซึ่งลดสิ่งที่เงินหนึ่งหน่วยซื้อได้ ยอดเงินอาจเพิ่มในรูปตัวเลขแต่กำลังซื้อแทบไม่เพิ่มหรืออาจลดลง\n\nแนวทางฝึกใช้: เปรียบเทียบผลระยะยาวทั้งเป็นเงินตามตัวเลขและกำลังซื้อหลังปรับเงินเฟ้อ"
+  },
+  "why_it_matters": {
+    "english": "Compare long-term results in both nominal money and inflation-adjusted purchasing power.",
+    "thai": "เปรียบเทียบผลระยะยาวทั้งเป็นเงินตามตัวเลขและกำลังซื้อหลังปรับเงินเฟ้อ"
+  },
+  "terms": {
+    "english": {
+      "Real return": "Return after accounting for inflation.",
+      "Decision check": "Compare long-term results in both nominal money and inflation-adjusted purchasing power."
+    },
+    "thai": {
+      "ผลตอบแทนจริง (Real return)": "ผลตอบแทนหลังคำนึงถึงเงินเฟ้อ",
+      "จุดตรวจการตัดสินใจ (Decision check)": "เปรียบเทียบผลระยะยาวทั้งเป็นเงินตามตัวเลขและกำลังซื้อหลังปรับเงินเฟ้อ"
+    }
+  },
+  "legacy_quiz": {
+    "question": {
+      "english": "Which statement best applies the lesson on inflation?",
+      "thai": "ข้อใดนำแนวคิดเรื่องเงินเฟ้อไปใช้ได้เหมาะสมที่สุด?"
+    },
+    "options": {
+      "english": [
+        "Use only the most recent result and ignore the original purpose.",
+        "Compare long-term results in both nominal money and inflation-adjusted purchasing power.",
+        "Assume this concept removes uncertainty and guarantees a profit."
+      ],
+      "thai": [
+        "ใช้เฉพาะผลลัพธ์ล่าสุดและไม่สนใจจุดประสงค์เดิม",
+        "เปรียบเทียบผลระยะยาวทั้งเป็นเงินตามตัวเลขและกำลังซื้อหลังปรับเงินเฟ้อ",
+        "ถือว่าแนวคิดนี้ขจัดความไม่แน่นอนและรับประกันกำไร"
+      ]
+    },
+    "explanation": {
+      "english": "Correct — Compare long-term results in both nominal money and inflation-adjusted purchasing power.",
+      "thai": "ถูกต้อง — เปรียบเทียบผลระยะยาวทั้งเป็นเงินตามตัวเลขและกำลังซื้อหลังปรับเงินเฟ้อ"
+    },
+    "correct": 1
+  },
+  "question_bank": [
+    {
+      "id": "inflation-concept",
+      "applied": false,
+      "english": {
+        "question": "Which statement accurately summarizes inflation?",
+        "options": [
+          "Inflation is a broad rise in prices that reduces what a unit of money can buy. A balance can increase in nominal terms while its purchasing power barely grows or even falls.",
+          "Only the latest outcome matters; the original purpose can be ignored.",
+          "Understanding this topic guarantees that an investment will be profitable."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Inflation is a broad rise in prices that reduces what a unit of money can buy. A balance can increase in nominal terms while its purchasing power barely grows or even falls.",
+          "This is incorrect because a recent outcome cannot replace the goal, evidence, and original decision context.",
+          "This is incorrect because education improves a process but never removes uncertainty or guarantees profit."
+        ]
+      },
+      "thai": {
+        "question": "ข้อใดสรุปเรื่องเงินเฟ้อได้ถูกต้อง?",
+        "options": [
+          "เงินเฟ้อคือการเพิ่มขึ้นของราคาโดยรวมซึ่งลดสิ่งที่เงินหนึ่งหน่วยซื้อได้ ยอดเงินอาจเพิ่มในรูปตัวเลขแต่กำลังซื้อแทบไม่เพิ่มหรืออาจลดลง",
+          "ดูเฉพาะผลล่าสุดก็พอ และไม่ต้องสนใจจุดประสงค์เดิม",
+          "เมื่อเข้าใจเรื่องนี้แล้ว การลงทุนจะมีกำไรแน่นอน"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง เงินเฟ้อคือการเพิ่มขึ้นของราคาโดยรวมซึ่งลดสิ่งที่เงินหนึ่งหน่วยซื้อได้ ยอดเงินอาจเพิ่มในรูปตัวเลขแต่กำลังซื้อแทบไม่เพิ่มหรืออาจลดลง",
+          "ยังไม่ถูก เพราะผลล่าสุดไม่สามารถแทนเป้าหมาย หลักฐาน และบริบทตอนตัดสินใจได้",
+          "ยังไม่ถูก เพราะความรู้ช่วยให้กระบวนการดีขึ้น แต่ไม่ขจัดความไม่แน่นอนหรือรับประกันกำไร"
+        ]
+      }
+    },
+    {
+      "id": "inflation-decision",
+      "applied": true,
+      "english": {
+        "question": "A beginner is making a decision involving inflation. What is the strongest next step?",
+        "options": [
+          "Compare long-term results in both nominal money and inflation-adjusted purchasing power.",
+          "Act immediately because waiting means the opportunity is certainly lost.",
+          "Copy the most profitable-looking person without checking whether their goal and risks differ."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Compare long-term results in both nominal money and inflation-adjusted purchasing power.",
+          "Urgency is not evidence. A sound process leaves room to check the purpose, risks, and missing information.",
+          "Another person's outcome does not establish that the same choice fits this learner's goal, horizon, or capacity."
+        ]
+      },
+      "thai": {
+        "question": "ผู้เริ่มต้นกำลังตัดสินใจเกี่ยวกับเงินเฟ้อ ขั้นตอนใดเหมาะสมที่สุด?",
+        "options": [
+          "เปรียบเทียบผลระยะยาวทั้งเป็นเงินตามตัวเลขและกำลังซื้อหลังปรับเงินเฟ้อ",
+          "ลงมือทันที เพราะการรอหมายถึงพลาดโอกาสแน่นอน",
+          "ทำตามคนที่ดูมีกำไรมากที่สุดโดยไม่ตรวจว่าเป้าหมายและความเสี่ยงต่างกันหรือไม่"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง เปรียบเทียบผลระยะยาวทั้งเป็นเงินตามตัวเลขและกำลังซื้อหลังปรับเงินเฟ้อ",
+          "ความเร่งไม่ใช่หลักฐาน กระบวนการที่ดีต้องเหลือเวลาให้ตรวจเป้าหมาย ความเสี่ยง และข้อมูลที่ขาด",
+          "ผลของคนอื่นไม่ได้พิสูจน์ว่าทางเลือกเดียวกันเหมาะกับเป้าหมาย กรอบเวลา หรือความสามารถรับความเสี่ยงของผู้เรียน"
+        ]
+      }
+    },
+    {
+      "id": "inflation-term",
+      "applied": false,
+      "english": {
+        "question": "In this lesson, what does “Real return” mean?",
+        "options": [
+          "Return after accounting for inflation.",
+          "A promise that the investment cannot lose money.",
+          "A label for whichever asset rose most recently."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Real return means: Return after accounting for inflation.",
+          "No key term in this curriculum promises safety or a guaranteed return.",
+          "A recent price move does not define this term or establish future value."
+        ]
+      },
+      "thai": {
+        "question": "ในบทนี้ “ผลตอบแทนจริง” หมายถึงอะไร?",
+        "options": [
+          "ผลตอบแทนหลังคำนึงถึงเงินเฟ้อ",
+          "คำสัญญาว่าการลงทุนจะไม่ขาดทุน",
+          "ชื่อเรียกสินทรัพย์ใดก็ตามที่เพิ่งขึ้นมากที่สุด"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง ผลตอบแทนจริง หมายถึง: ผลตอบแทนหลังคำนึงถึงเงินเฟ้อ",
+          "คำศัพท์สำคัญในหลักสูตรนี้ไม่มีคำใดรับประกันความปลอดภัยหรือผลตอบแทน",
+          "การเปลี่ยนราคาล่าสุดไม่ได้กำหนดความหมายของคำนี้หรือพิสูจน์มูลค่าอนาคต"
+        ]
+      }
+    },
+    {
+      "id": "inflation-scenario",
+      "applied": true,
+      "english": {
+        "question": "A fictional market event creates uncertainty around inflation. Which response best protects the quality of the decision?",
+        "options": [
+          "Pause and apply this check: Compare long-term results in both nominal money and inflation-adjusted purchasing power.",
+          "Increase the position until a previous loss has been recovered.",
+          "Treat a lucky gain as proof that no further review is needed."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. The scenario should be handled through a repeatable check: Compare long-term results in both nominal money and inflation-adjusted purchasing power.",
+          "Increasing exposure to recover a loss changes risk without improving the evidence.",
+          "A lucky result does not prove that the process was sound or that the risk disappeared."
+        ]
+      },
+      "thai": {
+        "question": "เหตุการณ์ตลาดสมมติสร้างความไม่แน่นอนเกี่ยวกับเงินเฟ้อ การตอบสนองใดรักษาคุณภาพการตัดสินใจได้ดีที่สุด?",
+        "options": [
+          "หยุดและใช้จุดตรวจนี้: เปรียบเทียบผลระยะยาวทั้งเป็นเงินตามตัวเลขและกำลังซื้อหลังปรับเงินเฟ้อ",
+          "เพิ่มขนาดสถานะจนกว่าจะเอาขาดทุนครั้งก่อนคืนมาได้",
+          "ถือว่ากำไรจากโชคพิสูจน์แล้วว่าไม่ต้องทบทวนอีก"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง ควรรับมือสถานการณ์ด้วยจุดตรวจที่ทำซ้ำได้: เปรียบเทียบผลระยะยาวทั้งเป็นเงินตามตัวเลขและกำลังซื้อหลังปรับเงินเฟ้อ",
+          "การเพิ่มความเสี่ยงเพื่อเอาขาดทุนคืนเปลี่ยนระดับความเสี่ยงโดยไม่ได้ทำให้หลักฐานดีขึ้น",
+          "ผลกำไรจากโชคไม่ได้พิสูจน์ว่ากระบวนการดีหรือความเสี่ยงหายไป"
+        ]
+      }
+    }
+  ]
+}

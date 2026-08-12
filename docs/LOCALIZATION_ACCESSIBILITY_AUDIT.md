@@ -6,7 +6,8 @@ This document is the repeatable audit procedure for English, Thai, mobile Discor
 text-only charts, compact density, reduced motion, expired controls, and assistive
 navigation. Priority 20 journey details live in `ACCESSIBILITY_JOURNEY.md`. The project
 owner performs the client tests; they were intentionally not executed while the feature
-was built.
+was built. Public-launch scoring for these rows is tracked in
+`docs/PUBLIC_LAUNCH_VALIDATION.md` and `docs/validation/PRIORITY_34_RESULTS.md`.
 
 ## Implemented behavior
 

@@ -362,40 +362,85 @@ treating the release as production-ready for live learners.
 
 ## Next Construction Slice
 
-### Priority 26 — Zero-configuration install and global learner accounts
+### Priority 26 — Zero-configuration multi-server installation — Complete
 
-Remove Student-role `/start` friction; create learner profiles directly; gate
-portfolio/simulation on tutorial completion; split global progress from per-server
-membership/ranking; drop unused privileged intents; keep operator-only dashboard.
+Removed Student-role `/start` enrollment; dropped privileged members intent;
+tutorial status gates portfolio/simulation; compact join acknowledgement;
+optional `/server-settings`; installation docs in `docs/INSTALLATION.md`.
 
-### Priority 27 — Autonomous Learning Home and recovery UX
+### Priority 27 — Global learner identity — Complete
 
-First-time `/start` flow with save-after-every-stage; Learning Home hub; Back/Home/
-What is this?/Simplify/Glossary/reopen recovery on every interactive screen;
-compact install acknowledgement instead of welcome spam.
+Schema version 3 splits `global_learners` from `server_memberships`. Preferences,
+progress, assessments, portfolio, and goals follow the user. Ranking consent stays
+per server. Global export/delete and leave-one-server are supported, with safe
+merge rules for existing multi-server accounts.
 
-### Priority 28 — Interactive teacherless tutorial
+### Priority 28 — Autonomous Learning Home and recovery UX — Complete
+
+Persistent tutorial resume after every stage; Learning Home hub with Continue where
+I stopped, Topics to review, free lesson exploration, optional goals/markers, and
+private-progress explanation; Help/Home/Simplify/Glossary recovery on key screens;
+clearer expired-control recovery copy.
+
+### Priority 29 — Interactive teacherless tutorial
 
 Rebuild tutorial stages for autonomous learning under ~10 minutes with randomized
 checkpoint bank, brief explanation prompts, targeted reteaching, and section review.
 
-### Priority 29 — Deepen core curriculum modules
+### Priority 30 — Deepen core curriculum modules — complete
 
-Promote ~15 essential lessons into high-quality modules; keep remaining lessons as
-supporting content; move lesson bodies into versioned structured files.
+Fifteen core modules deepened with unique six-kind banks (concept, term, numerical,
+document, applied, transfer); lesson/capstone bodies moved to versioned
+`content/curriculum/` files with schema migration hooks; delayed review spacing and
+depth checks tightened; capstone scoring loaded from content (transfer/numerical +
+process bonus). Remaining lessons stay supporting. Completion standard: beginners can
+explain core ideas in their own words and apply them to unfamiliar scenarios.
 
-### Priority 30 — Process-rubric simulations and bilingual RAG completion
+### Priority 30b / roadmap Priority 31 — Process-based simulation assessment — complete
 
-Replace remaining simulation judgment with process evidence scoring; finish
-independent English/Thai RAG corpora, evaluations, and unmistakable fictional-news
-labeling.
+Removed single `correct_action` grading. Scenarios expose multiple defensible actions.
+Six-part process rubric scores evidence, uncertainty, position size, information
+seeking, defensible action, and reflection. Reasoning is compared with later events
+without hindsight scoring. Deterministic seeds preserved. Completion standard: a good
+process can score well after a loss; a weak process cannot score well merely because it
+made money.
 
-### Priority 31 — Multi-server production infrastructure
+### Priority 31 — Independent bilingual research system — complete
 
-PostgreSQL, background AI/RAG/chart workers, object storage, shared rate limits,
-health checks, and verified restore/deploy paths.
+Separate English and Thai approved corpora (96/96 rows, including SET/SEC in both
+languages); language-filtered retrieval; stronger source-to-claim citation checks;
+expanded adversarial evaluations; Fictional News Lab rename; automatic source-freshness
+monitoring with continued human `approved_for_rag` publication gate. Completion
+standard: English and Thai independently meet the same retrieval, citation, safety, and
+clarity targets.
 
-Priority 24 remains a non-coding beginner validation phase (`BEGINNER_VALIDATION.md`).
-Owner-run checks remain documented in `RELEASE_CHECKLIST.md` and related journey
-docs. Options, short selling, leverage, margin, and cryptocurrency mechanics remain
-deliberately postponed.
+### Priority 32 — Multi-server production infrastructure
+
+PostgreSQL shared coordination (`DATABASE_URL`), background AI/RAG/chart workers,
+object storage for charts, shared rate limits, event-loop offload, automatic
+alerts/recovery, and load/concurrency tests (`docs/SCALE_RELIABILITY.md`).
+Completion standard: AI, chart, or one-server failure does not delay unrelated
+learners or servers.
+
+### Priority 33 — Safe community features
+
+Private participation by default; per-server opt-in learning boards (off until
+enabled); no public balances/holdings; minimum opt-in count before display;
+anti-gaming server-local scores; immediate hide and leave controls
+(`docs/COMMUNITY_SAFETY.md`). Completion standard: joining a server never exposes
+private or cross-server learning data.
+
+### Priority 34 — Independent user validation and public launch
+
+Independent EN/TH beginner cohorts, experienced learners, Android/iOS,
+TalkBack/VoiceOver, AI outage, expired controls, concurrency, database recovery,
+deletion/export, and cross-server behavior (`docs/PUBLIC_LAUNCH_VALIDATION.md`).
+Automated preflight: `tools/run_priority34_preflight.py`. Results log:
+`docs/validation/PRIORITY_34_RESULTS.md`. Completion standard: ≥90% of new learners
+independently complete the core journey in English and Thai separately, with no
+critical privacy, safety, accessibility, or data-isolation defect remaining.
+
+Priority 24 remains the non-coding beginner session protocol (`BEGINNER_VALIDATION.md`)
+used inside Priority 34. Owner-run checks remain documented in `RELEASE_CHECKLIST.md`
+and related journey docs. Options, short selling, leverage, margin, and cryptocurrency
+mechanics remain deliberately postponed.

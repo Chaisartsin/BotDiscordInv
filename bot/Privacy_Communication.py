@@ -11,16 +11,16 @@ def privacy_summary_lines(language: object = "english") -> list[str]:
     language = normalize_language(language)
     if language == "thai":
         return [
-            "บอตนี้เก็บข้อมูลการเรียนในเซิร์ฟเวอร์ปัจจุบันเท่านั้น คำตอบส่วนใหญ่เป็นข้อความส่วนตัวโดยค่าเริ่มต้น",
-            "การปรากฏในอันดับสาธารณะและการตอบในช่องสาธารณะต้องเลือกเปิดเอง",
+            "ความก้าวหน้าการเรียนแบบส่วนตัวเป็นบัญชีโกลบอล ติดตามคุณไปทุกเซิร์ฟเวอร์ คำตอบส่วนใหญ่เป็นข้อความส่วนตัวโดยค่าเริ่มต้น",
+            "กระดานการเรียนต่อเซิร์ฟเวอร์ต้องให้เซิร์ฟเวอร์เปิดเอง และคุณต้องเลือกแสดงเอง การเข้าร่วมเซิร์ฟเวอร์ใหม่ไม่เปิดเผยข้อมูลข้ามเซิร์ฟเวอร์",
             "คำถามใน `/research` อาจถูกส่งไปประมวลผลที่ผู้ให้บริการ AI ภายนอก แล้วจึงตอบกลับพร้อมแหล่งอ้างอิงที่อนุมัติ",
-            "คุณสามารถดูตัวอย่างข้อมูลก่อนส่งออก และลบข้อมูลส่วนตัวของเซิร์ฟเวอร์นี้ได้จาก `/settings`",
+            "คุณสามารถซ่อนจากอันดับทันที ออกจากเซิร์ฟเวอร์เดียว หรือลบบัญชีทั้งหมดได้จาก `/settings`",
         ]
     return [
-        "This bot stores learning data for the current Discord server only. Most replies are private by default.",
-        "Public channel replies and public rankings are opt-in; you must confirm before enabling either.",
+        "Private learning progress is a global account that follows you across servers. Most replies are private by default.",
+        "Per-server learning boards stay off until a server opts in, and you must opt in to appear. Joining a server never exposes cross-server learning data.",
         "Questions in `/research` may be sent to an external AI provider for processing, then answered with approved citations.",
-        "You can preview your data before export and delete this server’s personal records from `/settings`.",
+        "From `/settings` you can hide from rankings immediately, leave one server, or delete your full learner account.",
     ]
 
 
@@ -123,12 +123,14 @@ def public_ranking_confirm_text(language: object = "english") -> str:
     language = normalize_language(language)
     if language == "thai":
         return (
-            "เข้าร่วมอันดับสาธารณะหรือไม่? ชื่อที่แสดงใน Discord อาจปรากฏในอันดับการเรียนหรือมูลค่าจำลอง "
-            "ไม่แสดงการถือครองหรือข้อความสะท้อนความคิด คุณซ่อนตัวได้ทุกเมื่อ"
+            "เข้าร่วมกระดานการเรียนในเซิร์ฟเวอร์นี้หรือไม่? ชื่อที่แสดงอาจปรากฏเมื่อเซิร์ฟเวอร์เปิดกระดาน "
+            "และมีผู้เลือกแสดงครบจำนวนขั้นต่ำ ไม่แสดงยอดเงิน รายการถือครอง หรือข้อความทบทวน "
+            "คุณซ่อนตัวได้ทันทีใน `/settings`"
         )
     return (
-        "Join public rankings? Your Discord display name may appear on learning or simulated-value "
-        "leaderboards. Holdings and reflections stay private. You can hide yourself anytime."
+        "Join this server’s learning board? Your display name may appear only when the server "
+        "enables the board and enough learners opt in. Balances, holdings, and reflections stay "
+        "private. You can hide yourself immediately in `/settings`."
     )
 
 
@@ -136,15 +138,16 @@ def deletion_consequences_text(language: object = "english") -> str:
     language = normalize_language(language)
     if language == "thai":
         return (
-            "การลบจะลบบัญชีการเรียน เงินจำลอง พอร์ต ผลตอบรับ คะแนนคำตอบ RAG และบันทึกข้อผิดพลาดในเซิร์ฟเวอร์นี้ "
-            "ไม่สามารถกู้คืนจากเมนูนี้ได้ บันทึก audit ของผู้ดูแลยังคงอยู่เพื่อความปลอดภัย "
-            "ข้อมูลในเซิร์ฟเวอร์อื่นไม่ถูกลบ และบทบาทนักเรียนอาจถูกลบออก"
+            "การลบจะลบบัญชีผู้เรียนแบบโกลบอล ความก้าวหน้า เงินจำลอง พอร์ต ผลตอบรับ "
+            "คะแนนคำตอบ RAG และบันทึกข้อผิดพลาด ไม่สามารถกู้คืนจากเมนูนี้ได้ "
+            "บันทึก audit ของผู้ดูแลยังคงอยู่เพื่อความปลอดภัย "
+            "หากต้องการออกจากเซิร์ฟเวอร์นี้โดยไม่ลบความก้าวหน้า ให้เลือก “ออกจากเซิร์ฟเวอร์นี้เท่านั้น”"
         )
     return (
-        "Deletion removes this server’s learning account, simulated money, portfolio, feedback, "
-        "private RAG ratings, and error records. It cannot be undone from this menu. "
-        "Administrator audit records remain for safety. Other servers are unchanged, and the "
-        "Student role may be removed."
+        "Deletion removes your global learner account, progress, simulated money, portfolio, "
+        "feedback, private RAG ratings, and error records. It cannot be undone from this menu. "
+        "Administrator audit records remain for safety. To leave only this server without "
+        "deleting progress, choose “Leave this server only”."
     )
 
 

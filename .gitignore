@@ -19,6 +19,7 @@ data/backups/
 data/graphs/
 data/news/
 data/rag/
+data/object_storage/
 
 # Local editor and operating-system files
 .vscode/

@@ -2,6 +2,7 @@
 
 Last updated: 2026-08-12  
 Current construction release: `0.46.0-beta`  
+Priorities 26–28 status: **implemented** (zero-config install, global identity, Learning Home)  
 Target model: **global private learning, optional server-local community**
 
 ## Product goal
@@ -79,9 +80,9 @@ reflect participation inside that server.
 - Rebuild the tutorial for autonomous interactive learning (~10 minutes)
 - Deepen ~15 essential lessons into high-quality modules; keep others supporting
 - Move lesson content out of Python into versioned structured files
-- Replace simulation `correct_action` grading with a process rubric
-- Maintain independent English and Thai RAG corpora and evaluations
-- Rename fictional practice news to an unmistakable label (for example Fictional News Lab)
+- Replace simulation `correct_action` grading with a process rubric — complete
+- Maintain independent English and Thai RAG corpora and evaluations — complete
+- Rename fictional practice news to an unmistakable label (for example Fictional News Lab) — complete
 
 ## Privacy
 
@@ -91,13 +92,29 @@ reflect participation inside that server.
 - Never expose holdings, balances, reflections, confidence, research questions,
   or other-server activity in public surfaces
 - Remove public simulated net-worth ranking
+- Per-server learning boards stay off until a server opts in; minimum opt-in
+  count before display; scores are server-local and anti-gaming (Priority 33)
 
-## Production architecture (later)
+## Public launch gate (Priority 34)
 
-PostgreSQL, pooled connections, background AI/RAG/chart workers, object storage,
-shared rate limits, idempotent mutations, verified backups, health checks, and
-graceful shutdown. All external AI work stays off the Discord event loop with
-timeouts, retries, circuit breaking, concurrency limits, and local fallbacks.
+Independent user validation must pass before public launch:
+
+- ≥90% core-journey completion for English beginners and Thai beginners separately
+- No critical privacy, safety, accessibility, or data-isolation defects
+- Owner Discord matrix covering mobile, screen readers, AI outage, expired controls,
+  concurrency, database recovery, export/delete, and cross-server accounts
+
+See `docs/PUBLIC_LAUNCH_VALIDATION.md` and `docs/validation/PRIORITY_34_RESULTS.md`.
+
+## Production architecture (Priority 32)
+
+PostgreSQL shared coordination via `DATABASE_URL`, background AI/RAG/chart workers,
+object storage for charts, shared rate limits, event-loop offload, alerts/recovery,
+and concurrency tests. Learner SQLite remains the zero-config default; migrate with
+`tools/migrate_sqlite_to_postgres.py`. Details: `docs/SCALE_RELIABILITY.md`.
+
+All external AI work stays off the Discord event loop with timeouts, retries, circuit
+breaking, concurrency limits, and local fallbacks.
 
 ## Ownership
 

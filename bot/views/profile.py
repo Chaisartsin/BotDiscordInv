@@ -304,13 +304,9 @@ class LeaderboardCategorySelect(discord.ui.Select):
         for key, definition in LEADERBOARD_CATEGORIES.items():
             label = definition["thai"] if self.language == "thai" else definition["label"]
             description = (
-                "อันดับมูลค่าจำลองแยกต่างหาก ไม่ส่งผลต่ออันดับการเรียน"
-                if key == "net_worth" and self.language == "thai"
-                else "Separate entertainment-only simulated-value ranking"
-                if key == "net_worth"
-                else "เลือกดูอันดับการเรียนหมวดนี้"
+                "เลือกดูอันดับการเรียนหมวดนี้"
                 if self.language == "thai"
-                else "View this learning ranking category"
+                else "View this server-local learning ranking"
             )
             options.append(
                 discord.SelectOption(
@@ -371,16 +367,58 @@ class LeaderboardView(OwnedView):
         )
         self.username = username
         self.language = language
+        self.category = category if category in LEADERBOARD_CATEGORIES else "learning"
         self.add_item(
             LeaderboardCategorySelect(
                 user_id,
                 username,
-                category,
+                self.category,
                 self.language,
             )
         )
         self.back.label = (
             "กลับโปรไฟล์" if self.language == "thai" else "Back to profile"
+        )
+        self.hide_rankings.label = (
+            "ซ่อนจากอันดับทันที" if self.language == "thai" else "Hide from rankings now"
+        )
+
+    @discord.ui.button(
+        label="Hide from rankings now",
+        emoji="🙈",
+        style=discord.ButtonStyle.danger,
+        custom_id="learning-leaderboard-hide",
+        row=1,
+    )
+    async def hide_rankings(
+        self,
+        interaction: Interaction,
+        button: discord.ui.Button,
+    ):
+        set_ranking_visibility(
+            self.user_id,
+            self.username,
+            store_path,
+            "hidden",
+        )
+        board, language, _private = leaderboard_state(interaction, self.category)
+        await interaction.response.edit_message(
+            content=(
+                "ซ่อนจากกระดานนี้แล้ว"
+                if language == "thai"
+                else "You are now hidden from this board."
+            ),
+            embed=learning_leaderboard_embed(
+                board,
+                language,
+                user_personalization(self.user_id, self.username),
+            ),
+            view=LeaderboardView(
+                self.user_id,
+                self.username,
+                board["category"],
+                language,
+            ),
         )
 
     @discord.ui.button(

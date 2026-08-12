@@ -61,6 +61,8 @@ from ..Command_Center import CATEGORIES, commands_for_category
 from ..ui_common import *  # noqa: F403
 
 # Bindable globals assigned by Main after import.
+from ..learning.recovery import LearnerSupportSelect
+
 store_path = None
 safe_followup = None
 interaction_language = None
@@ -692,7 +694,13 @@ class PortfolioHubView(OwnedView):
         self.review_menu.label = tr("portfolio_review_button", self.language)
         self.time_menu.label = tr("portfolio_time_button", self.language)
         self.add_item(
-            ComplexCommandInfoButton("portfolio", user_id, row=1)
+            LearnerSupportSelect(
+                user_id,
+                username,
+                command_name="portfolio",
+                language=self.language,
+                row=1,
+            )
         )
 
     @discord.ui.button(

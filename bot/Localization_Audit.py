@@ -94,7 +94,7 @@ def curriculum_findings() -> list[str]:
                     _check_length(findings, f"lesson.{slug}.term.{index}.definition:{language}", definition, "term_definition")
 
         bank = lesson.get("question_bank")
-        if not isinstance(bank, (list, tuple)) or not 3 <= len(bank) <= 5:
+        if not isinstance(bank, (list, tuple)) or not 3 <= len(bank) <= 6:
             findings.append(f"MISSING lesson.{slug}.question_bank")
             continue
         for question in bank:

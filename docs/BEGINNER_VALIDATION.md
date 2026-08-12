@@ -3,6 +3,12 @@
 This is the most important **non-coding** phase. Do not “help immediately” during
 sessions. Observe where the product itself fails to explain.
 
+Public launch also requires **Priority 34** (`docs/PUBLIC_LAUNCH_VALIDATION.md`): at
+least **90%** of new beginners independently complete the core journey in **English
+and Thai separately**, with no critical privacy, safety, accessibility, or
+data-isolation defects. Record results in
+`docs/validation/PRIORITY_34_RESULTS.md`.
+
 ## Recruit (targets)
 
 | Cohort | Count |
@@ -39,6 +45,7 @@ needed for the session.
 - Whether they can explain a result in their own words
 - Which screens feel overwhelming
 - Which translations sound unnatural
+- Whether each learner finished all nine core tasks (for the Priority 34 90% rate)
 
 ## Facilitation rules
 
@@ -56,5 +63,7 @@ Produce a short validation report with:
 - confusing copy (EN/TH)
 - accessibility or mobile failures
 - recommended product fixes ordered by severity
+- English and Thai core-journey completion rates
 
-Do not declare the bot beginner-ready until this phase has recorded results.
+Do not declare the bot beginner-ready or public-launch-ready until Priority 24 sessions
+and Priority 34 gates have recorded results.

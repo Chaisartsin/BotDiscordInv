@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "slug": "market_risk",
+  "group": "risk_behavior",
+  "tier": "supporting",
+  "module_version": "1.0.0",
+  "title": {
+    "english": "Market risk",
+    "thai": "ความเสี่ยงตลาด"
+  },
+  "objective": {
+    "english": "Explain market risk and use it in a beginner investment decision.",
+    "thai": "อธิบายเรื่องความเสี่ยงตลาดและนำไปใช้กับการตัดสินใจลงทุนระดับเริ่มต้น"
+  },
+  "body": {
+    "english": "Market risk is broad movement caused by growth expectations, rates, inflation, liquidity, or panic. Diversifying companies can reduce company-specific risk but cannot remove a market-wide decline.\n\nPractice lens: Size the overall risky allocation for a severe market decline instead of expecting stock selection to avoid every downturn.",
+    "thai": "ความเสี่ยงตลาดคือการเคลื่อนไหวกว้างจากคาดการณ์เศรษฐกิจ ดอกเบี้ย เงินเฟ้อ สภาพคล่อง หรือความตื่นตระหนก การกระจายบริษัทลดความเสี่ยงรายบริษัทได้แต่ไม่ขจัดตลาดลงทั้งระบบ\n\nแนวทางฝึกใช้: กำหนดสัดส่วนสินทรัพย์เสี่ยงให้รับตลาดลงรุนแรงได้ ไม่คาดว่าการเลือกหุ้นจะหลบทุกขาลง"
+  },
+  "why_it_matters": {
+    "english": "Size the overall risky allocation for a severe market decline instead of expecting stock selection to avoid every downturn.",
+    "thai": "กำหนดสัดส่วนสินทรัพย์เสี่ยงให้รับตลาดลงรุนแรงได้ ไม่คาดว่าการเลือกหุ้นจะหลบทุกขาลง"
+  },
+  "terms": {
+    "english": {
+      "Systematic risk": "Broad risk shared across much of a market.",
+      "Decision check": "Size the overall risky allocation for a severe market decline instead of expecting stock selection to avoid every downturn."
+    },
+    "thai": {
+      "ความเสี่ยงเชิงระบบ (Systematic risk)": "ความเสี่ยงกว้างที่สินทรัพย์จำนวนมากในตลาดเผชิญร่วมกัน",
+      "จุดตรวจการตัดสินใจ (Decision check)": "กำหนดสัดส่วนสินทรัพย์เสี่ยงให้รับตลาดลงรุนแรงได้ ไม่คาดว่าการเลือกหุ้นจะหลบทุกขาลง"
+    }
+  },
+  "legacy_quiz": {
+    "question": {
+      "english": "Which statement best applies the lesson on market risk?",
+      "thai": "ข้อใดนำแนวคิดเรื่องความเสี่ยงตลาดไปใช้ได้เหมาะสมที่สุด?"
+    },
+    "options": {
+      "english": [
+        "Use only the most recent result and ignore the original purpose.",
+        "Size the overall risky allocation for a severe market decline instead of expecting stock selection to avoid every downturn.",
+        "Assume this concept removes uncertainty and guarantees a profit."
+      ],
+      "thai": [
+        "ใช้เฉพาะผลลัพธ์ล่าสุดและไม่สนใจจุดประสงค์เดิม",
+        "กำหนดสัดส่วนสินทรัพย์เสี่ยงให้รับตลาดลงรุนแรงได้ ไม่คาดว่าการเลือกหุ้นจะหลบทุกขาลง",
+        "ถือว่าแนวคิดนี้ขจัดความไม่แน่นอนและรับประกันกำไร"
+      ]
+    },
+    "explanation": {
+      "english": "Correct — Size the overall risky allocation for a severe market decline instead of expecting stock selection to avoid every downturn.",
+      "thai": "ถูกต้อง — กำหนดสัดส่วนสินทรัพย์เสี่ยงให้รับตลาดลงรุนแรงได้ ไม่คาดว่าการเลือกหุ้นจะหลบทุกขาลง"
+    },
+    "correct": 1
+  },
+  "question_bank": [
+    {
+      "id": "market_risk-concept",
+      "applied": false,
+      "english": {
+        "question": "Which statement accurately summarizes market risk?",
+        "options": [
+          "Market risk is broad movement caused by growth expectations, rates, inflation, liquidity, or panic. Diversifying companies can reduce company-specific risk but cannot remove a market-wide decline.",
+          "Only the latest outcome matters; the original purpose can be ignored.",
+          "Understanding this topic guarantees that an investment will be profitable."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Market risk is broad movement caused by growth expectations, rates, inflation, liquidity, or panic. Diversifying companies can reduce company-specific risk but cannot remove a market-wide decline.",
+          "This is incorrect because a recent outcome cannot replace the goal, evidence, and original decision context.",
+          "This is incorrect because education improves a process but never removes uncertainty or guarantees profit."
+        ]
+      },
+      "thai": {
+        "question": "ข้อใดสรุปเรื่องความเสี่ยงตลาดได้ถูกต้อง?",
+        "options": [
+          "ความเสี่ยงตลาดคือการเคลื่อนไหวกว้างจากคาดการณ์เศรษฐกิจ ดอกเบี้ย เงินเฟ้อ สภาพคล่อง หรือความตื่นตระหนก การกระจายบริษัทลดความเสี่ยงรายบริษัทได้แต่ไม่ขจัดตลาดลงทั้งระบบ",
+          "ดูเฉพาะผลล่าสุดก็พอ และไม่ต้องสนใจจุดประสงค์เดิม",
+          "เมื่อเข้าใจเรื่องนี้แล้ว การลงทุนจะมีกำไรแน่นอน"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง ความเสี่ยงตลาดคือการเคลื่อนไหวกว้างจากคาดการณ์เศรษฐกิจ ดอกเบี้ย เงินเฟ้อ สภาพคล่อง หรือความตื่นตระหนก การกระจายบริษัทลดความเสี่ยงรายบริษัทได้แต่ไม่ขจัดตลาดลงทั้งระบบ",
+          "ยังไม่ถูก เพราะผลล่าสุดไม่สามารถแทนเป้าหมาย หลักฐาน และบริบทตอนตัดสินใจได้",
+          "ยังไม่ถูก เพราะความรู้ช่วยให้กระบวนการดีขึ้น แต่ไม่ขจัดความไม่แน่นอนหรือรับประกันกำไร"
+        ]
+      }
+    },
+    {
+      "id": "market_risk-decision",
+      "applied": true,
+      "english": {
+        "question": "A beginner is making a decision involving market risk. What is the strongest next step?",
+        "options": [
+          "Size the overall risky allocation for a severe market decline instead of expecting stock selection to avoid every downturn.",
+          "Act immediately because waiting means the opportunity is certainly lost.",
+          "Copy the most profitable-looking person without checking whether their goal and risks differ."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Size the overall risky allocation for a severe market decline instead of expecting stock selection to avoid every downturn.",
+          "Urgency is not evidence. A sound process leaves room to check the purpose, risks, and missing information.",
+          "Another person's outcome does not establish that the same choice fits this learner's goal, horizon, or capacity."
+        ]
+      },
+      "thai": {
+        "question": "ผู้เริ่มต้นกำลังตัดสินใจเกี่ยวกับความเสี่ยงตลาด ขั้นตอนใดเหมาะสมที่สุด?",
+        "options": [
+          "กำหนดสัดส่วนสินทรัพย์เสี่ยงให้รับตลาดลงรุนแรงได้ ไม่คาดว่าการเลือกหุ้นจะหลบทุกขาลง",
+          "ลงมือทันที เพราะการรอหมายถึงพลาดโอกาสแน่นอน",
+          "ทำตามคนที่ดูมีกำไรมากที่สุดโดยไม่ตรวจว่าเป้าหมายและความเสี่ยงต่างกันหรือไม่"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง กำหนดสัดส่วนสินทรัพย์เสี่ยงให้รับตลาดลงรุนแรงได้ ไม่คาดว่าการเลือกหุ้นจะหลบทุกขาลง",
+          "ความเร่งไม่ใช่หลักฐาน กระบวนการที่ดีต้องเหลือเวลาให้ตรวจเป้าหมาย ความเสี่ยง และข้อมูลที่ขาด",
+          "ผลของคนอื่นไม่ได้พิสูจน์ว่าทางเลือกเดียวกันเหมาะกับเป้าหมาย กรอบเวลา หรือความสามารถรับความเสี่ยงของผู้เรียน"
+        ]
+      }
+    },
+    {
+      "id": "market_risk-term",
+      "applied": false,
+      "english": {
+        "question": "In this lesson, what does “Systematic risk” mean?",
+        "options": [
+          "Broad risk shared across much of a market.",
+          "A promise that the investment cannot lose money.",
+          "A label for whichever asset rose most recently."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Systematic risk means: Broad risk shared across much of a market.",
+          "No key term in this curriculum promises safety or a guaranteed return.",
+          "A recent price move does not define this term or establish future value."
+        ]
+      },
+      "thai": {
+        "question": "ในบทนี้ “ความเสี่ยงเชิงระบบ” หมายถึงอะไร?",
+        "options": [
+          "ความเสี่ยงกว้างที่สินทรัพย์จำนวนมากในตลาดเผชิญร่วมกัน",
+          "คำสัญญาว่าการลงทุนจะไม่ขาดทุน",
+          "ชื่อเรียกสินทรัพย์ใดก็ตามที่เพิ่งขึ้นมากที่สุด"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง ความเสี่ยงเชิงระบบ หมายถึง: ความเสี่ยงกว้างที่สินทรัพย์จำนวนมากในตลาดเผชิญร่วมกัน",
+          "คำศัพท์สำคัญในหลักสูตรนี้ไม่มีคำใดรับประกันความปลอดภัยหรือผลตอบแทน",
+          "การเปลี่ยนราคาล่าสุดไม่ได้กำหนดความหมายของคำนี้หรือพิสูจน์มูลค่าอนาคต"
+        ]
+      }
+    },
+    {
+      "id": "market_risk-scenario",
+      "applied": true,
+      "english": {
+        "question": "A fictional market event creates uncertainty around market risk. Which response best protects the quality of the decision?",
+        "options": [
+          "Pause and apply this check: Size the overall risky allocation for a severe market decline instead of expecting stock selection to avoid every downturn.",
+          "Increase the position until a previous loss has been recovered.",
+          "Treat a lucky gain as proof that no further review is needed."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. The scenario should be handled through a repeatable check: Size the overall risky allocation for a severe market decline instead of expecting stock selection to avoid every downturn.",
+          "Increasing exposure to recover a loss changes risk without improving the evidence.",
+          "A lucky result does not prove that the process was sound or that the risk disappeared."
+        ]
+      },
+      "thai": {
+        "question": "เหตุการณ์ตลาดสมมติสร้างความไม่แน่นอนเกี่ยวกับความเสี่ยงตลาด การตอบสนองใดรักษาคุณภาพการตัดสินใจได้ดีที่สุด?",
+        "options": [
+          "หยุดและใช้จุดตรวจนี้: กำหนดสัดส่วนสินทรัพย์เสี่ยงให้รับตลาดลงรุนแรงได้ ไม่คาดว่าการเลือกหุ้นจะหลบทุกขาลง",
+          "เพิ่มขนาดสถานะจนกว่าจะเอาขาดทุนครั้งก่อนคืนมาได้",
+          "ถือว่ากำไรจากโชคพิสูจน์แล้วว่าไม่ต้องทบทวนอีก"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง ควรรับมือสถานการณ์ด้วยจุดตรวจที่ทำซ้ำได้: กำหนดสัดส่วนสินทรัพย์เสี่ยงให้รับตลาดลงรุนแรงได้ ไม่คาดว่าการเลือกหุ้นจะหลบทุกขาลง",
+          "การเพิ่มความเสี่ยงเพื่อเอาขาดทุนคืนเปลี่ยนระดับความเสี่ยงโดยไม่ได้ทำให้หลักฐานดีขึ้น",
+          "ผลกำไรจากโชคไม่ได้พิสูจน์ว่ากระบวนการดีหรือความเสี่ยงหายไป"
+        ]
+      }
+    }
+  ]
+}

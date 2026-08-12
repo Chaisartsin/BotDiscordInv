@@ -31,12 +31,14 @@ due. At most one new backup is created per 24 hours in `data/backups/`. Every ba
 checked with SQLite's integrity check and must contain the current schema version before
 it is accepted.
 
-Keep only one running bot process pointed at this folder. Copy the `data/backups/`
-folder to another protected device or encrypted backup service if server loss must be
-recoverable. Limit OS permissions so only the bot service account and designated
-operators can read `data/` and `data/backups/`. Treat every backup file as personal data;
-do not commit backups to source control. See `PRIVACY_SECURITY.md` for the learner-facing
-privacy journey and intent/backup protection notes.
+Keep only one **learner-store writer** pointed at a given SQLite `data/` folder unless
+you have migrated learners to PostgreSQL. Multiple **gateway** processes may share
+Postgres coordination via `DATABASE_URL` (rate limits, jobs, alerts). Copy the
+`data/backups/` folder to another protected device or encrypted backup service if
+server loss must be recoverable. Limit OS permissions so only the bot service account
+and designated operators can read `data/` and `data/backups/`. Treat every backup file
+as personal data; do not commit backups to source control. See `PRIVACY_SECURITY.md`
+for the learner-facing privacy journey and intent/backup protection notes.
 
 ## Restore procedure
 
@@ -51,9 +53,14 @@ privacy journey and intent/backup protection notes.
 & 'C:\Users\USER\AppData\Local\Programs\Python\Python313\python.exe' -c "from bot.Data_Management import restore_database_backup; print(restore_database_backup(r'data\backups\users-YYYYMMDDTHHMMSSffffffZ.sqlite3'))"
 ```
 
-5. Continue only if the result contains `'valid': True` and `'schema_version': 2`.
+5. Continue only if the result contains `'valid': True` and `'schema_version': 5`.
 6. Start the bot and verify one learner from each active server with the private admin
    dashboard before normal use resumes.
+
+For multi-process production with PostgreSQL coordination and chart object storage,
+see `docs/SCALE_RELIABILITY.md`. Multiple gateway processes may share `DATABASE_URL`;
+keep learner SQLite on one writer until `tools/migrate_sqlite_to_postgres.py` has been
+verified, or run a single learner-store writer.
 
 The restore implementation first verifies the selected backup, uses SQLite's backup
 API to replace the active database, and verifies the result again. The automated Phase

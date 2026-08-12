@@ -18,6 +18,7 @@ from ..Views_Modals import (
     OwnedView,
 )
 from ..Localization import normalize_language, tr
+from ..Async_Offload import run_blocking
 from ..Accessibility import (
     CORE_PREFERENCE_KEYS,
     DISPLAY_PREFERENCE_KEYS,
@@ -1131,7 +1132,7 @@ class RAGQualityReportView(AdminOwnedView):
         ):
             return
         await interaction.response.defer(ephemeral=True, thinking=True)
-        result = await asyncio.to_thread(validate_citation_links)
+        result = await run_blocking(validate_citation_links)
         embed = self._embed(interaction)
         embed.add_field(
             name="ผลตรวจล่าสุด" if self.language == "thai" else "Latest validation",
@@ -1286,7 +1287,7 @@ class AdminHealthView(AdminOwnedView):
         button: discord.ui.Button,
     ):
         await interaction.response.defer()
-        snapshot = await asyncio.to_thread(
+        snapshot = await run_blocking(
             administrator_health_snapshot,
             interaction.guild,
         )
@@ -1516,7 +1517,7 @@ class AdminDashboardView(AdminOwnedView):
         button: discord.ui.Button,
     ):
         await interaction.response.defer(ephemeral=True, thinking=True)
-        snapshot = await asyncio.to_thread(
+        snapshot = await run_blocking(
             administrator_health_snapshot,
             interaction.guild,
         )

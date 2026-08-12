@@ -53,6 +53,10 @@ from .Learning_Assessment import (
     normalize_assessment_record,
     normalize_assessment_records,
 )
+from .Global_Identity import (
+    apply_chosen_portfolio,
+    merge_learner_accounts,
+)
 from .Curriculum import LESSONS
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
@@ -60,13 +64,17 @@ DATA_DIR.mkdir(parents=True, exist_ok=True)
 DEFAULT_CSV_PATH = DATA_DIR / "users.csv"
 CSV_PATH = DEFAULT_CSV_PATH
 DB_PATH = DATA_DIR / "users.sqlite3"
-DATABASE_SCHEMA_VERSION = 2
+DATABASE_SCHEMA_VERSION = 5
 LEGACY_GUILD_ID = 0
 _ACTIVE_GUILD_ID = contextvars.ContextVar(
     "invest_learning_guild_id",
     default=LEGACY_GUILD_ID,
 )
 _STORE_OPERATION_LOCK = threading.RLock()
+_MEMBERSHIP_TOUCHES = contextvars.ContextVar(
+    "invest_learning_membership_touches",
+    default=None,
+)
 
 
 def _serialized_store_operation(function):
@@ -88,6 +96,10 @@ HEADER = [
     "losses",
     "experience_level",
     "onboarding_complete",
+    "tutorial_started",
+    "tutorial_page_index",
+    "tutorial_practice_complete",
+    "tutorial_checkpoint_index",
     "lesson_progress",
     "completed_lessons",
     "learning_goal",
@@ -198,6 +210,158 @@ def database_connection():
         connection.close()
 
 
+def _migrate_to_global_identity(connection: sqlite3.Connection) -> None:
+    """Promote per-server users rows into global learners + server memberships."""
+    connection.executescript(
+        """
+        CREATE TABLE IF NOT EXISTS global_learners (
+            user_id INTEGER PRIMARY KEY,
+            username TEXT NOT NULL,
+            data_json TEXT NOT NULL,
+            created_at TEXT NOT NULL,
+            updated_at TEXT NOT NULL,
+            last_active_at TEXT NOT NULL
+        );
+        CREATE INDEX IF NOT EXISTS idx_global_learners_last_active
+            ON global_learners(last_active_at);
+        CREATE TABLE IF NOT EXISTS server_memberships (
+            guild_id INTEGER NOT NULL,
+            user_id INTEGER NOT NULL,
+            display_name TEXT NOT NULL DEFAULT '',
+            ranking_visibility TEXT NOT NULL DEFAULT 'hidden',
+            created_at TEXT NOT NULL,
+            updated_at TEXT NOT NULL,
+            last_active_at TEXT NOT NULL,
+            PRIMARY KEY (guild_id, user_id)
+        );
+        CREATE INDEX IF NOT EXISTS idx_server_memberships_user
+            ON server_memberships(user_id);
+        CREATE TABLE IF NOT EXISTS server_settings (
+            guild_id INTEGER PRIMARY KEY,
+            data_json TEXT NOT NULL,
+            updated_at TEXT NOT NULL
+        );
+        """
+    )
+    tables = {
+        row[0]
+        for row in connection.execute(
+            "SELECT name FROM sqlite_master WHERE type = 'table'"
+        )
+    }
+    if "users" not in tables:
+        return
+    existing_learners = connection.execute(
+        "SELECT COUNT(*) AS count FROM global_learners"
+    ).fetchone()["count"]
+    if int(existing_learners) > 0:
+        return
+
+    records = connection.execute(
+        """
+        SELECT guild_id, user_id, username, data_json,
+               created_at, updated_at, last_active_at
+        FROM users
+        """
+    ).fetchall()
+    grouped: dict[int, list[dict]] = {}
+    for record in records:
+        try:
+            payload = json.loads(record["data_json"])
+        except (TypeError, json.JSONDecodeError):
+            payload = {}
+        if not isinstance(payload, dict):
+            payload = {}
+        payload = dict(payload)
+        payload["username"] = record["username"] or payload.get("username", "")
+        user_id = int(record["user_id"])
+        grouped.setdefault(user_id, []).append(
+            {
+                "guild_id": int(record["guild_id"]),
+                "username": record["username"] or "",
+                "payload": payload,
+                "created_at": record["created_at"],
+                "updated_at": record["updated_at"],
+                "last_active_at": record["last_active_at"],
+            }
+        )
+
+    for user_id, candidates in grouped.items():
+        merged, _archived = merge_learner_accounts(
+            [
+                {
+                    "guild_id": item["guild_id"],
+                    "username": item["username"],
+                    "payload": item["payload"],
+                    "updated_at": item["updated_at"],
+                }
+                for item in candidates
+            ]
+        )
+        username = merged.get("username") or candidates[0]["username"] or ""
+        created_at = min(item["created_at"] for item in candidates)
+        updated_at = max(item["updated_at"] for item in candidates)
+        last_active_at = max(item["last_active_at"] for item in candidates)
+        connection.execute(
+            """
+            INSERT INTO global_learners(
+                user_id, username, data_json,
+                created_at, updated_at, last_active_at
+            ) VALUES (?, ?, ?, ?, ?, ?)
+            """,
+            (
+                user_id,
+                username,
+                json.dumps(merged, ensure_ascii=False, sort_keys=True, separators=(",", ":")),
+                created_at,
+                updated_at,
+                last_active_at,
+            ),
+        )
+        for item in candidates:
+            ranking = (
+                "shown"
+                if str(item["payload"].get("ranking_visibility", "hidden")).lower()
+                == "shown"
+                else "hidden"
+            )
+            connection.execute(
+                """
+                INSERT INTO server_memberships(
+                    guild_id, user_id, display_name, ranking_visibility,
+                    created_at, updated_at, last_active_at
+                ) VALUES (?, ?, ?, ?, ?, ?, ?)
+                ON CONFLICT(guild_id, user_id) DO NOTHING
+                """,
+                (
+                    int(item["guild_id"]),
+                    user_id,
+                    item["username"] or "",
+                    ranking,
+                    item["created_at"],
+                    item["updated_at"],
+                    item["last_active_at"],
+                ),
+            )
+
+    connection.execute("ALTER TABLE users RENAME TO users_legacy_v2")
+
+
+def _migrate_membership_activity(connection: sqlite3.Connection) -> None:
+    """Add per-server community activity JSON used by safe learning boards."""
+    columns = {
+        str(row[1])
+        for row in connection.execute("PRAGMA table_info(server_memberships)").fetchall()
+    }
+    if "activity_json" not in columns:
+        connection.execute(
+            """
+            ALTER TABLE server_memberships
+            ADD COLUMN activity_json TEXT NOT NULL DEFAULT '{}'
+            """
+        )
+
+
 def _apply_database_migrations(connection: sqlite3.Connection) -> None:
     connection.execute(
         """
@@ -249,14 +413,52 @@ def _apply_database_migrations(connection: sqlite3.Connection) -> None:
             """,
             "CREATE INDEX IF NOT EXISTS idx_rate_limit_lookup ON rate_limit_events(scope_key, action, occurred_at)",
         ),
+        3: _migrate_to_global_identity,
+        4: (
+            """
+            CREATE TABLE IF NOT EXISTS background_jobs (
+                job_id TEXT PRIMARY KEY,
+                job_type TEXT NOT NULL,
+                payload_json TEXT NOT NULL,
+                status TEXT NOT NULL,
+                result_json TEXT,
+                error_text TEXT,
+                attempts INTEGER NOT NULL DEFAULT 0,
+                max_attempts INTEGER NOT NULL DEFAULT 3,
+                available_at REAL NOT NULL,
+                locked_by TEXT,
+                locked_at REAL,
+                created_at TEXT NOT NULL,
+                updated_at TEXT NOT NULL
+            )
+            """,
+            "CREATE INDEX IF NOT EXISTS idx_background_jobs_claim ON background_jobs(status, available_at)",
+            """
+            CREATE TABLE IF NOT EXISTS alert_events (
+                alert_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                alert_type TEXT NOT NULL,
+                severity TEXT NOT NULL,
+                message TEXT NOT NULL,
+                details_json TEXT NOT NULL DEFAULT '{}',
+                created_at TEXT NOT NULL,
+                recovered_at TEXT
+            )
+            """,
+            "CREATE INDEX IF NOT EXISTS idx_alert_events_open ON alert_events(alert_type, recovered_at)",
+        ),
+        5: _migrate_membership_activity,
     }
     for version in range(1, DATABASE_SCHEMA_VERSION + 1):
         if version in applied:
             continue
         try:
             connection.execute("BEGIN IMMEDIATE")
-            for statement in migrations[version]:
-                connection.execute(statement)
+            step = migrations[version]
+            if callable(step):
+                step(connection)
+            else:
+                for statement in step:
+                    connection.execute(statement)
             connection.execute(
                 "INSERT INTO schema_migrations(version, applied_at) VALUES (?, ?)",
                 (version, _utc_now()),
@@ -582,6 +784,18 @@ def _normalize_database_payload(data: dict) -> dict:
             "onboarding_complete",
             legacy_onboarding_default,
         ),
+        "tutorial_started": _int_value(data, "tutorial_started", 0),
+        "tutorial_page_index": max(
+            0,
+            min(20, _int_value(data, "tutorial_page_index", 0)),
+        ),
+        "tutorial_practice_complete": 1
+        if _int_value(data, "tutorial_practice_complete", 0)
+        else 0,
+        "tutorial_checkpoint_index": max(
+            0,
+            min(10, _int_value(data, "tutorial_checkpoint_index", 0)),
+        ),
         "lesson_progress": len(completed_lessons),
         "completed_lessons": completed_lessons,
         "learning_goal": normalize_learning_goal(data.get("learning_goal", "")),
@@ -693,10 +907,24 @@ def _normalize_database_payload(data: dict) -> dict:
         "trade_journal": normalize_trade_journal(
             data.get("trade_journal", [])
         ),
+        "archived_portfolios": [
+            item
+            for item in (
+                data.get("archived_portfolios", [])
+                if isinstance(data.get("archived_portfolios", []), list)
+                else []
+            )
+            if isinstance(item, dict)
+        ][:20],
+        "pending_portfolio_choice": 1
+        if _int_value(data, "pending_portfolio_choice", 0)
+        else 0,
         "ranking_visibility": (
             "hidden"
             if str(data.get("ranking_visibility", "")).lower() == "hidden"
             else "shown"
+            if str(data.get("ranking_visibility", "")).lower() == "shown"
+            else "hidden"
         ),
         **preferences,
     }
@@ -711,12 +939,124 @@ def _payload_json(data: dict) -> str:
     )
 
 
-def _read_rows_for_guild(guild_id: int) -> dict[int, dict]:
+def _global_payload_json(data: dict) -> str:
+    payload = _normalize_database_payload(data)
+    # Ranking consent is persisted on server_memberships, not the global row.
+    payload["ranking_visibility"] = "hidden"
+    return json.dumps(
+        payload,
+        ensure_ascii=False,
+        sort_keys=True,
+        separators=(",", ":"),
+    )
+
+
+def _read_memberships_for_guild(guild_id: int) -> dict[int, dict]:
     with database_connection() as connection:
         _apply_database_migrations(connection)
         records = connection.execute(
-            "SELECT user_id, username, data_json FROM users WHERE guild_id = ?",
+            """
+            SELECT user_id, display_name, ranking_visibility, activity_json
+            FROM server_memberships
+            WHERE guild_id = ?
+            """,
             (int(guild_id),),
+        ).fetchall()
+    memberships: dict[int, dict] = {}
+    for record in records:
+        try:
+            activity_raw = record["activity_json"]
+        except (KeyError, IndexError):
+            activity_raw = "{}"
+        try:
+            activity_payload = json.loads(activity_raw or "{}")
+        except (TypeError, json.JSONDecodeError):
+            activity_payload = {}
+        memberships[int(record["user_id"])] = {
+            "display_name": record["display_name"] or "",
+            "ranking_visibility": (
+                "shown"
+                if str(record["ranking_visibility"]).lower() == "shown"
+                else "hidden"
+            ),
+            "community_activity": (
+                activity_payload if isinstance(activity_payload, dict) else {}
+            ),
+        }
+    return memberships
+
+
+def _upsert_membership(
+    connection: sqlite3.Connection,
+    guild_id: int,
+    user_id: int,
+    *,
+    display_name: str = "",
+    ranking_visibility: str | None = None,
+) -> None:
+    now = _utc_now()
+    existing = connection.execute(
+        """
+        SELECT display_name, ranking_visibility
+        FROM server_memberships
+        WHERE guild_id = ? AND user_id = ?
+        """,
+        (int(guild_id), int(user_id)),
+    ).fetchone()
+    if existing is None:
+        visibility = (
+            "shown"
+            if str(ranking_visibility or "").lower() == "shown"
+            else "hidden"
+        )
+        connection.execute(
+            """
+            INSERT INTO server_memberships(
+                guild_id, user_id, display_name, ranking_visibility,
+                activity_json, created_at, updated_at, last_active_at
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                int(guild_id),
+                int(user_id),
+                str(display_name or "")[:100],
+                visibility,
+                "{}",
+                now,
+                now,
+                now,
+            ),
+        )
+        return
+    visibility = (
+        "shown"
+        if str(
+            ranking_visibility
+            if ranking_visibility is not None
+            else existing["ranking_visibility"]
+        ).lower()
+        == "shown"
+        else "hidden"
+    )
+    name = str(display_name or "").strip() or existing["display_name"] or ""
+    connection.execute(
+        """
+        UPDATE server_memberships
+        SET display_name = ?,
+            ranking_visibility = ?,
+            updated_at = ?,
+            last_active_at = ?
+        WHERE guild_id = ? AND user_id = ?
+        """,
+        (name[:100], visibility, now, now, int(guild_id), int(user_id)),
+    )
+
+
+def _read_global_learners() -> dict[int, dict]:
+    with database_connection() as connection:
+        _apply_database_migrations(connection)
+        records = connection.execute(
+            "SELECT user_id, username, data_json FROM global_learners"
         ).fetchall()
     rows: dict[int, dict] = {}
     for record in records:
@@ -729,73 +1069,125 @@ def _read_rows_for_guild(guild_id: int) -> dict[int, dict]:
     return rows
 
 
+def _read_rows_for_guild(guild_id: int) -> dict[int, dict]:
+    """Return global learner rows overlaid with this server's membership fields."""
+    rows = _read_global_learners()
+    memberships = _read_memberships_for_guild(guild_id)
+    scoped: dict[int, dict] = {}
+    for user_id, membership in memberships.items():
+        if user_id not in rows:
+            continue
+        row = dict(rows[user_id])
+        row["ranking_visibility"] = membership["ranking_visibility"]
+        row["community_activity"] = membership.get("community_activity") or {}
+        if membership["display_name"]:
+            row["username"] = membership["display_name"]
+        scoped[user_id] = row
+    return scoped
+
+
 def _read_all() -> dict[int, dict]:
-    return _read_rows_for_guild(active_guild_id())
+    rows = _read_global_learners()
+    memberships = _read_memberships_for_guild(active_guild_id())
+    for user_id, row in rows.items():
+        membership = memberships.get(user_id)
+        row["ranking_visibility"] = (
+            membership["ranking_visibility"] if membership else "hidden"
+        )
+    return rows
 
 
-def _write_rows_for_guild(guild_id: int, rows: dict[int, dict]) -> None:
+def _write_global_learners(rows: dict[int, dict]) -> None:
     now = _utc_now()
     normalized_rows = {
         int(user_id): _normalize_database_payload(data)
         for user_id, data in rows.items()
         if int(user_id) > 0
     }
+    touches = _MEMBERSHIP_TOUCHES.get() or set()
+    guild_id = active_guild_id()
     with database_connection() as connection:
         _apply_database_migrations(connection)
         with connection:
             existing = {
                 int(record["user_id"]): record["data_json"]
                 for record in connection.execute(
-                    "SELECT user_id, data_json FROM users WHERE guild_id = ?",
-                    (int(guild_id),),
+                    "SELECT user_id, data_json FROM global_learners"
                 ).fetchall()
             }
             for user_id, data in normalized_rows.items():
-                payload = _payload_json(data)
-                if existing.get(user_id) == payload:
-                    continue
-                connection.execute(
-                    """
-                    INSERT INTO users(
-                        guild_id, user_id, username, data_json,
-                        created_at, updated_at, last_active_at
-                    ) VALUES (?, ?, ?, ?, ?, ?, ?)
-                    ON CONFLICT(guild_id, user_id) DO UPDATE SET
-                        username = excluded.username,
-                        data_json = excluded.data_json,
-                        updated_at = excluded.updated_at,
-                        last_active_at = excluded.last_active_at
-                    """,
-                    (
-                        int(guild_id),
+                payload = _global_payload_json(data)
+                if existing.get(user_id) != payload:
+                    connection.execute(
+                        """
+                        INSERT INTO global_learners(
+                            user_id, username, data_json,
+                            created_at, updated_at, last_active_at
+                        ) VALUES (?, ?, ?, ?, ?, ?)
+                        ON CONFLICT(user_id) DO UPDATE SET
+                            username = excluded.username,
+                            data_json = excluded.data_json,
+                            updated_at = excluded.updated_at,
+                            last_active_at = excluded.last_active_at
+                        """,
+                        (
+                            user_id,
+                            data.get("username", ""),
+                            payload,
+                            now,
+                            now,
+                            now,
+                        ),
+                    )
+                if user_id in touches:
+                    _upsert_membership(
+                        connection,
+                        guild_id,
                         user_id,
-                        data.get("username", ""),
-                        payload,
-                        now,
-                        now,
-                        now,
-                    ),
-                )
+                        display_name=data.get("username", ""),
+                        ranking_visibility=data.get("ranking_visibility"),
+                    )
             removed_ids = set(existing) - set(normalized_rows)
             if removed_ids:
                 connection.executemany(
-                    "DELETE FROM users WHERE guild_id = ? AND user_id = ?",
-                    [(int(guild_id), user_id) for user_id in removed_ids],
+                    "DELETE FROM global_learners WHERE user_id = ?",
+                    [(user_id,) for user_id in removed_ids],
                 )
+                connection.executemany(
+                    "DELETE FROM server_memberships WHERE user_id = ?",
+                    [(user_id,) for user_id in removed_ids],
+                )
+    _MEMBERSHIP_TOUCHES.set(set())
+
+
+def _write_rows_for_guild(guild_id: int, rows: dict[int, dict]) -> None:
+    token = set_active_guild_id(guild_id)
+    membership_token = _MEMBERSHIP_TOUCHES.set(set(int(user_id) for user_id in rows))
+    try:
+        _write_global_learners(rows)
+    finally:
+        _MEMBERSHIP_TOUCHES.reset(membership_token)
+        reset_active_guild_id(token)
 
 
 def _write_all(rows: dict[int, dict]) -> None:
-    _write_rows_for_guild(active_guild_id(), rows)
+    _write_global_learners(rows)
 
 
 def _import_legacy_csv_once() -> int:
     legacy_rows = _read_legacy_csv_rows()
     if not legacy_rows:
         return 0
-    existing = _read_rows_for_guild(LEGACY_GUILD_ID)
+    existing = _read_global_learners()
     if existing:
         return 0
-    _write_rows_for_guild(LEGACY_GUILD_ID, legacy_rows)
+    token = _MEMBERSHIP_TOUCHES.set(set(legacy_rows))
+    guild_token = set_active_guild_id(LEGACY_GUILD_ID)
+    try:
+        _write_global_learners(legacy_rows)
+    finally:
+        reset_active_guild_id(guild_token)
+        _MEMBERSHIP_TOUCHES.reset(token)
     return len(legacy_rows)
 
 
@@ -808,11 +1200,13 @@ def load_or_create_store() -> str:
     return str(active_database_path())
 
 def _ensure_row(rows: dict[int, dict], user_id: int, username: str) -> dict:
+    touches = _MEMBERSHIP_TOUCHES.get()
+    if touches is None:
+        touches = set()
+        _MEMBERSHIP_TOUCHES.set(touches)
+    touches.add(int(user_id))
     if user_id not in rows:
-        legacy_row = None
-        if active_guild_id() != LEGACY_GUILD_ID:
-            legacy_row = _read_rows_for_guild(LEGACY_GUILD_ID).get(int(user_id))
-        rows[user_id] = _normalize_database_payload(legacy_row) if legacy_row else {
+        rows[user_id] = {
             "username": username,
             "money": 10000,
             "rounds": 0,
@@ -822,6 +1216,10 @@ def _ensure_row(rows: dict[int, dict], user_id: int, username: str) -> dict:
             "losses": 0,
             "experience_level": "beginner",
             "onboarding_complete": 0,
+            "tutorial_started": 0,
+            "tutorial_page_index": 0,
+            "tutorial_practice_complete": 0,
+            "tutorial_checkpoint_index": 0,
             "lesson_progress": 0,
             "completed_lessons": [],
             "learning_goal": "",
@@ -858,6 +1256,8 @@ def _ensure_row(rows: dict[int, dict], user_id: int, username: str) -> dict:
             "portfolio_cash_interest_received": 0.0,
             "portfolio_stock_split_count": 0,
             "trade_journal": [],
+            "archived_portfolios": [],
+            "pending_portfolio_choice": 0,
             "ranking_visibility": "hidden",
             **default_preferences(),
         }
@@ -909,6 +1309,7 @@ def apply_simulation_result(
     pnl: int,
     *,
     required_cash: int = 0,
+    process_xp: int = 0,
 ) -> dict:
     """Atomically apply one simulation result to the current learner state."""
     rows = _read_all()
@@ -921,6 +1322,7 @@ def apply_simulation_result(
         raise ValueError("the prepared position exceeds current simulated cash")
 
     applied_pnl = int(pnl)
+    awarded_process_xp = max(0, int(process_xp))
     row["money"] = before + applied_pnl
     row["rounds"] = int(row.get("rounds", 0)) + 1
     if applied_pnl > 0:
@@ -929,13 +1331,18 @@ def apply_simulation_result(
     elif applied_pnl < 0:
         row["total_loss"] = int(row.get("total_loss", 0)) + abs(applied_pnl)
         row["losses"] = int(row.get("losses", 0)) + 1
+    if awarded_process_xp:
+        row["learning_xp"] = int(row.get("learning_xp", 0)) + awarded_process_xp
     newly_unlocked = _refresh_badges(row)
     rows[user_id] = row
     _write_all(rows)
+    record_community_activity(user_id, "simulation")
     return {
         "before": before,
         "money": int(row["money"]),
         "pnl": applied_pnl,
+        "process_xp": awarded_process_xp,
+        "learning_xp": int(row.get("learning_xp", 0)),
         "new_badges": newly_unlocked,
     }
 
@@ -956,6 +1363,10 @@ def get_user_stats(user_id: int, username: str, _store_path: str) -> dict:
             "losses": 0,
             "experience_level": "beginner",
             "onboarding_complete": 0,
+            "tutorial_started": 0,
+            "tutorial_page_index": 0,
+            "tutorial_practice_complete": 0,
+            "tutorial_checkpoint_index": 0,
             "lesson_progress": 0,
             "completed_lessons": [],
             "learning_goal": "",
@@ -999,7 +1410,186 @@ def get_user_stats(user_id: int, username: str, _store_path: str) -> dict:
 
 @_serialized_store_operation
 def get_all_users(_store_path: str) -> dict[int, dict]:
-    return _read_all()
+    """Return learners who have membership in the active server."""
+    return _read_rows_for_guild(active_guild_id())
+
+
+@_serialized_store_operation
+def get_portfolio_migration_state(
+    user_id: int,
+    username: str,
+    _store_path: str,
+) -> dict:
+    rows = _read_all()
+    row = _ensure_row(rows, user_id, username)
+    _write_all(rows)
+    archives = list(row.get("archived_portfolios") or [])
+    return {
+        "pending_portfolio_choice": bool(int(row.get("pending_portfolio_choice", 0))),
+        "archived_portfolios": archives,
+        "archived_count": len(archives),
+    }
+
+
+@_serialized_store_operation
+def choose_archived_portfolio(
+    user_id: int,
+    username: str,
+    _store_path: str,
+    archive_index: int,
+) -> dict:
+    rows = _read_all()
+    row = _ensure_row(rows, user_id, username)
+    updated = apply_chosen_portfolio(row, int(archive_index))
+    rows[user_id] = _normalize_database_payload(updated)
+    _write_all(rows)
+    return {
+        "pending_portfolio_choice": int(rows[user_id].get("pending_portfolio_choice", 0)),
+        "archived_count": len(rows[user_id].get("archived_portfolios") or []),
+        "money": int(rows[user_id].get("money", 0)),
+    }
+
+
+def default_server_settings() -> dict:
+    return {
+        "join_acknowledgement": "compact",
+        "public_leaderboard": False,
+    }
+
+
+@_serialized_store_operation
+def get_server_settings(guild_id: int | None = None) -> dict:
+    target = int(guild_id) if guild_id is not None else active_guild_id()
+    with database_connection() as connection:
+        _apply_database_migrations(connection)
+        row = connection.execute(
+            "SELECT data_json FROM server_settings WHERE guild_id = ?",
+            (target,),
+        ).fetchone()
+    settings = default_server_settings()
+    if row is not None:
+        try:
+            payload = json.loads(row["data_json"])
+        except (TypeError, json.JSONDecodeError):
+            payload = {}
+        if isinstance(payload, dict):
+            if payload.get("join_acknowledgement") in {"compact", "silent", "full"}:
+                settings["join_acknowledgement"] = payload["join_acknowledgement"]
+            if "public_leaderboard" in payload:
+                settings["public_leaderboard"] = bool(payload["public_leaderboard"])
+    return settings
+
+
+@_serialized_store_operation
+def set_server_settings(guild_id: int, updates: dict) -> dict:
+    current = get_server_settings(guild_id)
+    if "join_acknowledgement" in updates:
+        value = str(updates["join_acknowledgement"]).lower()
+        if value not in {"compact", "silent", "full"}:
+            raise ValueError("join acknowledgement must be compact, silent, or full")
+        current["join_acknowledgement"] = value
+    if "public_leaderboard" in updates:
+        current["public_leaderboard"] = bool(updates["public_leaderboard"])
+    with database_connection() as connection:
+        _apply_database_migrations(connection)
+        with connection:
+            connection.execute(
+                """
+                INSERT INTO server_settings(guild_id, data_json, updated_at)
+                VALUES (?, ?, ?)
+                ON CONFLICT(guild_id) DO UPDATE SET
+                    data_json = excluded.data_json,
+                    updated_at = excluded.updated_at
+                """,
+                (
+                    int(guild_id),
+                    json.dumps(current, ensure_ascii=False, sort_keys=True),
+                    _utc_now(),
+                ),
+            )
+    return current
+
+
+@_serialized_store_operation
+def record_community_activity(
+    user_id: int,
+    event: str,
+    *,
+    lesson_number: int | None = None,
+    reflection_quality: str | None = None,
+    guild_id: int | None = None,
+) -> dict:
+    """Record server-local board activity without touching global progress."""
+    from .Learning_Leaderboard import apply_community_activity_event
+
+    target_guild = int(guild_id) if guild_id is not None else active_guild_id()
+    if target_guild == LEGACY_GUILD_ID:
+        return {}
+    with database_connection() as connection:
+        _apply_database_migrations(connection)
+        row = connection.execute(
+            """
+            SELECT activity_json FROM server_memberships
+            WHERE guild_id = ? AND user_id = ?
+            """,
+            (target_guild, int(user_id)),
+        ).fetchone()
+        if row is None:
+            with connection:
+                _upsert_membership(connection, target_guild, int(user_id))
+            current = {}
+        else:
+            try:
+                current = json.loads(row["activity_json"] or "{}")
+            except (TypeError, json.JSONDecodeError):
+                current = {}
+        updated = apply_community_activity_event(
+            current if isinstance(current, dict) else {},
+            event,
+            lesson_number=lesson_number,
+            reflection_quality=reflection_quality,
+        )
+        with connection:
+            connection.execute(
+                """
+                UPDATE server_memberships
+                SET activity_json = ?, updated_at = ?, last_active_at = ?
+                WHERE guild_id = ? AND user_id = ?
+                """,
+                (
+                    json.dumps(updated, ensure_ascii=False, sort_keys=True),
+                    _utc_now(),
+                    _utc_now(),
+                    target_guild,
+                    int(user_id),
+                ),
+            )
+    return updated
+
+
+@_serialized_store_operation
+def remove_server_membership(guild_id: int, user_id: int) -> dict:
+    with database_connection() as connection:
+        _apply_database_migrations(connection)
+        with connection:
+            deleted = connection.execute(
+                """
+                DELETE FROM server_memberships
+                WHERE guild_id = ? AND user_id = ?
+                """,
+                (int(guild_id), int(user_id)),
+            ).rowcount
+            interaction_rows = connection.execute(
+                """
+                DELETE FROM processed_interactions
+                WHERE guild_id = ? AND user_id = ?
+                """,
+                (int(guild_id), int(user_id)),
+            ).rowcount
+    return {
+        "membership_removed": bool(deleted),
+        "interaction_receipts_deleted": int(interaction_rows),
+    }
 
 
 @_serialized_store_operation
@@ -1162,6 +1752,10 @@ def reset_student_learning(
         {
             "experience_level": "beginner",
             "onboarding_complete": 0,
+            "tutorial_started": 0,
+            "tutorial_page_index": 0,
+            "tutorial_practice_complete": 0,
+            "tutorial_checkpoint_index": 0,
             "lesson_progress": 0,
             "completed_lessons": [],
             "learning_goal": "",
@@ -1429,6 +2023,11 @@ def execute_portfolio_buy(
     row["trade_journal"] = journal
     rows[user_id] = row
     _write_all(rows)
+    from .Trade_Journal import DEFAULT_RISK_PLAN, LEGACY_RISK_PLAN
+
+    plan_text = str(risk_plan or "").strip()
+    if plan_text and plan_text not in {DEFAULT_RISK_PLAN, LEGACY_RISK_PLAN}:
+        record_community_activity(user_id, "risk_plan")
     receipt["journal_entry"] = journal_entry
     return receipt
 
@@ -1550,6 +2149,12 @@ def save_trade_reflection(
     new_badges = _refresh_badges(row)
     rows[user_id] = row
     _write_all(rows)
+    quality = str(entry.get("reflection_quality") or "mixed")
+    record_community_activity(
+        user_id,
+        "reflection",
+        reflection_quality=quality,
+    )
     return {
         "entry": entry,
         "feedback": feedback,
@@ -1644,10 +2249,42 @@ def set_experience_level(
 
 
 @_serialized_store_operation
+def save_tutorial_progress(
+    user_id: int,
+    username: str,
+    _store_path: str,
+    *,
+    page_index: int,
+    practice_complete: bool,
+    checkpoint_index: int,
+    started: bool = True,
+) -> dict:
+    """Persist tutorial stage progress after every meaningful step."""
+    rows = _read_all()
+    row = _ensure_row(rows, user_id, username)
+    row["tutorial_started"] = 1 if started else 0
+    row["tutorial_page_index"] = max(0, min(20, int(page_index)))
+    row["tutorial_practice_complete"] = 1 if practice_complete else 0
+    row["tutorial_checkpoint_index"] = max(0, min(10, int(checkpoint_index)))
+    rows[user_id] = row
+    _write_all(rows)
+    return {
+        "tutorial_started": bool(int(row["tutorial_started"])),
+        "tutorial_page_index": int(row["tutorial_page_index"]),
+        "tutorial_practice_complete": bool(int(row["tutorial_practice_complete"])),
+        "tutorial_checkpoint_index": int(row["tutorial_checkpoint_index"]),
+    }
+
+
+@_serialized_store_operation
 def complete_onboarding(user_id: int, username: str, _store_path: str):
     rows = _read_all()
     row = _ensure_row(rows, user_id, username)
     row["onboarding_complete"] = 1
+    row["tutorial_started"] = 0
+    row["tutorial_page_index"] = 0
+    row["tutorial_practice_complete"] = 0
+    row["tutorial_checkpoint_index"] = 0
     newly_unlocked = _refresh_badges(row)
     rows[user_id] = row
     _write_all(rows)
@@ -1682,6 +2319,12 @@ def get_learning_progress(
         "language": row.get("language", "english"),
         "reading_mode": row.get("reading_mode", "simple"),
         "onboarding_complete": bool(int(row.get("onboarding_complete", 0))),
+        "tutorial_started": bool(int(row.get("tutorial_started", 0))),
+        "tutorial_page_index": int(row.get("tutorial_page_index", 0)),
+        "tutorial_practice_complete": bool(
+            int(row.get("tutorial_practice_complete", 0))
+        ),
+        "tutorial_checkpoint_index": int(row.get("tutorial_checkpoint_index", 0)),
         "lesson_progress": int(row.get("lesson_progress", 0)),
         "completed_lessons": completed_lessons,
         "learning_goal": normalize_learning_goal(row.get("learning_goal", "")),
@@ -1862,6 +2505,7 @@ def record_lesson_assessment(
         answers,
         reflection,
         bangkok_date_key(),
+        require_depth=bool(LESSONS[lesson_number - 1].get("tier") == "core"),
     )
     records[key] = record
     first_completion = lesson_number not in completed_lessons
@@ -1874,6 +2518,18 @@ def record_lesson_assessment(
         row["last_learning_lesson"] = 0
     rows[user_id] = row
     _write_all(rows)
+    if first_completion or result.get("demonstrated") or result.get("practiced"):
+        quality = "strong" if result.get("demonstrated") else "mixed"
+        record_community_activity(
+            user_id,
+            "lesson",
+            lesson_number=lesson_number,
+        )
+        record_community_activity(
+            user_id,
+            "reflection",
+            reflection_quality=quality,
+        )
     return {
         **result,
         "lesson_number": lesson_number,
@@ -1898,21 +2554,28 @@ def record_capstone_assessment(
     reflection: str,
 ) -> dict:
     """Persist a private capstone attempt; retries never remove XP or evidence."""
-    if len(answers) != 5:
-        raise ValueError("The capstone requires five answers")
+    if not 5 <= len(answers) <= 7:
+        raise ValueError("The capstone requires five to seven answers")
     if len(str(reflection or "").strip()) < 15:
         raise ValueError("The capstone requires a meaningful reflection")
     rows = _read_all()
     row = _ensure_row(rows, user_id, username)
+    prior = normalize_assessment_record(row.get("capstone_assessment", {}))
     record, result = apply_assessment_result(
-        row.get("capstone_assessment", {}),
+        prior,
         answers,
         reflection,
         bangkok_date_key(),
+        mode="capstone",
+        require_depth=True,
     )
-    capstone_bonus = 100 if result["demonstrated"] and not normalize_assessment_record(
-        row.get("capstone_assessment", {})
-    )["demonstrated_at"] else 0
+    first_bonus = int(result.get("first_demonstrated_bonus_xp", 100) or 100)
+    capstone_bonus = (
+        first_bonus
+        if result["demonstrated"] and not prior["demonstrated_at"]
+        else 0
+    )
+    # process_bonus is already included in xp_awarded when first earned.
     row["capstone_assessment"] = record
     row["learning_xp"] = (
         int(row.get("learning_xp", 0))
@@ -2039,6 +2702,8 @@ def record_learning_activity(
     new_badges = _refresh_badges(row, lesson_goal)
     rows[user_id] = row
     _write_all(rows)
+    if daily_bonus_awarded or activity_completed:
+        record_community_activity(user_id, "participation")
 
     return {
         **mission_snapshot(row, language),

@@ -110,7 +110,9 @@ class SimulationLearningHelpersTests(unittest.TestCase):
             "thai",
         )
         self.assertEqual(english["tone"], "mixed")
-        self.assertEqual(english["correct_action"], "Hold")
+        self.assertIn("Buy", english["defensible_actions"])
+        self.assertIn("Hold", english["defensible_actions"])
+        self.assertNotIn("correct_action", english)
         self.assertIn("fallback", english["summary"].lower())
         self.assertEqual(thai["tone"], "mixed")
         self.assertIn("สำรอง", thai["summary"])
@@ -133,7 +135,9 @@ class SimulationLearningIntegrationTests(unittest.TestCase):
         )
         self.assertEqual(scenario.generation_status, "service_unavailable")
         self.assertEqual(scenario.tone, "mixed")
-        self.assertEqual(scenario.correct_action, "Hold")
+        self.assertEqual(scenario.correct_action, "")
+        self.assertIn("Buy", scenario.defensible_actions)
+        self.assertIn("Hold", scenario.defensible_actions)
         self.assertIn("fallback", scenario.summary.lower())
 
     def test_beginner_open_embed_starts_essential_and_can_expand(self):

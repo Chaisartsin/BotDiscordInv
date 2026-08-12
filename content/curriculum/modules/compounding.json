@@ -1,0 +1,256 @@
+{
+  "schema_version": 1,
+  "slug": "compounding",
+  "group": "foundation",
+  "tier": "core",
+  "module_version": "1.1.0",
+  "title": {
+    "english": "Compounding",
+    "thai": "การทบต้น"
+  },
+  "objective": {
+    "english": "Explain compounding and use it in a beginner investment decision.",
+    "thai": "อธิบายเรื่องการทบต้นและนำไปใช้กับการตัดสินใจลงทุนระดับเริ่มต้น"
+  },
+  "body": {
+    "english": "Compounding occurs when returns are earned on earlier returns as well as the original amount. Time, contribution rate, return, fees, taxes, and losses all affect the result; smooth examples are not forecasts.\n\nPractice lens: Use conservative ranges and include costs when estimating growth rather than extending one good year forever.\n\n**Deep practice**\n1. Explain in your own words: What problem does compounding help you solve?\n2. Name one decision you would change after learning this.\n3. Name one unfamiliar situation where the same check still applies.",
+    "thai": "การทบต้นเกิดเมื่อผลตอบแทนใหม่คำนวณบนทั้งเงินต้นและผลตอบแทนเดิม เวลา เงินที่เติม ผลตอบแทน ค่าธรรมเนียม ภาษี และการขาดทุนล้วนมีผล ตัวอย่างเส้นเรียบไม่ใช่คำพยากรณ์\n\nแนวทางฝึกใช้: ใช้ช่วงประมาณการที่ระมัดระวังและรวมต้นทุน ไม่ขยายผลจากปีที่ดีเพียงปีเดียวไปตลอด\n\n**แบบฝึกเชิงลึก**\n1. อธิบายด้วยคำของคุณเอง: บทนี้ช่วยแก้ปัญหาอะไร?\n2. ระบุการตัดสินใจหนึ่งอย่างที่คุณจะเปลี่ยนหลังเรียนบทนี้\n3. ยกสถานการณ์ที่ไม่คุ้นเคยหนึ่งอย่างที่ยังใช้จุดตรวจเดียวกันได้"
+  },
+  "why_it_matters": {
+    "english": "Use conservative ranges and include costs when estimating growth rather than extending one good year forever.",
+    "thai": "ใช้ช่วงประมาณการที่ระมัดระวังและรวมต้นทุน ไม่ขยายผลจากปีที่ดีเพียงปีเดียวไปตลอด"
+  },
+  "terms": {
+    "english": {
+      "Compounding": "Earning a return on prior returns as well as principal.",
+      "Decision check": "Use conservative ranges and include costs when estimating growth rather than extending one good year forever."
+    },
+    "thai": {
+      "การทบต้น (Compounding)": "การได้ผลตอบแทนบนผลตอบแทนเดิมรวมกับเงินต้น",
+      "จุดตรวจการตัดสินใจ (Decision check)": "ใช้ช่วงประมาณการที่ระมัดระวังและรวมต้นทุน ไม่ขยายผลจากปีที่ดีเพียงปีเดียวไปตลอด"
+    }
+  },
+  "legacy_quiz": {
+    "question": {
+      "english": "Which statement best applies the lesson on compounding?",
+      "thai": "ข้อใดนำแนวคิดเรื่องการทบต้นไปใช้ได้เหมาะสมที่สุด?"
+    },
+    "options": {
+      "english": [
+        "Use only the most recent result and ignore the original purpose.",
+        "Assume this concept removes uncertainty and guarantees a profit.",
+        "Use conservative ranges and include costs when estimating growth rather than extending one good year forever."
+      ],
+      "thai": [
+        "ใช้เฉพาะผลลัพธ์ล่าสุดและไม่สนใจจุดประสงค์เดิม",
+        "ถือว่าแนวคิดนี้ขจัดความไม่แน่นอนและรับประกันกำไร",
+        "ใช้ช่วงประมาณการที่ระมัดระวังและรวมต้นทุน ไม่ขยายผลจากปีที่ดีเพียงปีเดียวไปตลอด"
+      ]
+    },
+    "explanation": {
+      "english": "Correct — Use conservative ranges and include costs when estimating growth rather than extending one good year forever.",
+      "thai": "ถูกต้อง — ใช้ช่วงประมาณการที่ระมัดระวังและรวมต้นทุน ไม่ขยายผลจากปีที่ดีเพียงปีเดียวไปตลอด"
+    },
+    "correct": 2
+  },
+  "question_bank": [
+    {
+      "id": "compounding-concept",
+      "kind": "concept",
+      "applied": false,
+      "english": {
+        "question": "Which statement best captures compounding?",
+        "options": [
+          "Earning returns on both original capital and prior returns",
+          "This topic guarantees profits if memorized.",
+          "Only the most recent price move defines this topic."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. earning returns on both original capital and prior returns.",
+          "Education improves process quality; it never guarantees profit.",
+          "A recent price move is not a definition of the concept."
+        ]
+      },
+      "thai": {
+        "question": "ข้อใดสรุปเรื่องการทบต้นได้ดีที่สุด?",
+        "options": [
+          "การได้รับผลตอบแทนทั้งจากเงินต้นและผลตอบแทนสะสมก่อนหน้า",
+          "ท่องจำหัวข้อนี้แล้วจะได้กำไรแน่นอน",
+          "มีเพียงการเคลื่อนไหวราคาล่าสุดที่กำหนดหัวข้อนี้"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง การได้รับผลตอบแทนทั้งจากเงินต้นและผลตอบแทนสะสมก่อนหน้า",
+          "ความรู้ช่วยกระบวนการ แต่ไม่รับประกันกำไร",
+          "ราคาล่าสุดไม่ได้ให้คำจำกัดความของแนวคิด"
+        ]
+      }
+    },
+    {
+      "id": "compounding-term",
+      "kind": "term",
+      "applied": false,
+      "english": {
+        "question": "What does the core term for compounding emphasize?",
+        "options": [
+          "Earning returns on both original capital and prior returns",
+          "A promise that losses are impossible.",
+          "A ranking of other people's wealth."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. earning returns on both original capital and prior returns.",
+          "No curriculum term promises zero loss.",
+          "Other people's wealth is not the definition."
+        ]
+      },
+      "thai": {
+        "question": "คำศัพท์หลักของเรื่องการทบต้นเน้นอะไร?",
+        "options": [
+          "การได้รับผลตอบแทนทั้งจากเงินต้นและผลตอบแทนสะสมก่อนหน้า",
+          "คำสัญญาว่าจะไม่ขาดทุน",
+          "การจัดอันดับความมั่งคั่งของคนอื่น"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง การได้รับผลตอบแทนทั้งจากเงินต้นและผลตอบแทนสะสมก่อนหน้า",
+          "คำศัพท์ในหลักสูตรไม่ได้รับประกันว่าไม่ขาดทุน",
+          "ความมั่งคั่งของคนอื่นไม่ใช่คำจำกัดความ"
+        ]
+      }
+    },
+    {
+      "id": "compounding-numerical",
+      "kind": "numerical",
+      "applied": true,
+      "english": {
+        "question": "Numerical check for compounding: which reading is sound?",
+        "options": [
+          "฿10,000 at 5% for 2 years without withdrawals grows by more than one simple 5%+5% intuition when interest compounds",
+          "Ignore the numbers and copy the loudest tip.",
+          "Treat any large positive number as proof the risk disappeared."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. ฿10,000 at 5% for 2 years without withdrawals grows by more than one simple 5%+5% intuition when interest compounds.",
+          "Loud tips are not calculations.",
+          "A large positive number can still hide capacity and process failures."
+        ]
+      },
+      "thai": {
+        "question": "จุดตรวจเชิงตัวเลขเรื่องการทบต้น: ข้อใดสมเหตุสมผล?",
+        "options": [
+          "10,000 บาทที่ 5% สองปีโดยไม่ถอน เติบโตมากกว่ารู้สึกแบบบวก 5%+5% ธรรมดาเมื่อมีการทบต้น",
+          "ไม่ต้องดูตัวเลข แค่ทำตามคำแนะนำที่ดังที่สุด",
+          "ถือว่าตัวเลขบวกมาก ๆ พิสูจน์ว่าความเสี่ยงหายไป"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง 10,000 บาทที่ 5% สองปีโดยไม่ถอน เติบโตมากกว่ารู้สึกแบบบวก 5%+5% ธรรมดาเมื่อมีการทบต้น",
+          "คำแนะนำที่ดังไม่ใช่การคำนวณ",
+          "ตัวเลขบวกมากยังซ่อนความล้มเหลวของความสามารถรับความเสี่ยงและกระบวนการได้"
+        ]
+      }
+    },
+    {
+      "id": "compounding-document",
+      "kind": "document",
+      "applied": true,
+      "english": {
+        "question": "A fictional one-page summary about compounding lists a claim without sources. What should you do?",
+        "options": [
+          "Pause, demand verifiable evidence, and refuse to act on unsourced urgency.",
+          "Trust the page because it uses confident language.",
+          "Share it immediately so others can act first."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Document-based practice starts with evidence quality.",
+          "Confidence is not a source.",
+          "Speed without verification spreads risk."
+        ]
+      },
+      "thai": {
+        "question": "สรุปหนึ่งหน้าสมมติเรื่องการทบต้นมีคำกล่าวอ้างโดยไม่มีแหล่ง ควรทำอย่างไร?",
+        "options": [
+          "หยุด ขอหลักฐานตรวจสอบได้ และไม่ลงมือเพราะความเร่งที่ไม่มีแหล่ง",
+          "เชื่อหน้ากระดาษเพราะใช้ภาษามั่นใจ",
+          "แชร์ทันทีเพื่อให้คนอื่นลงมือก่อน"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง แบบฝึกจากเอกสารเริ่มที่คุณภาพหลักฐาน",
+          "ความมั่นใจไม่ใช่แหล่งอ้างอิง",
+          "ความเร็วโดยไม่ตรวจคือการกระจายความเสี่ยง"
+        ]
+      }
+    },
+    {
+      "id": "compounding-applied",
+      "kind": "applied",
+      "applied": true,
+      "english": {
+        "question": "When making a beginner decision involving compounding, what is the strongest next step?",
+        "options": [
+          "Apply the lesson check: earning returns on both original capital and prior returns.",
+          "Act immediately so you do not ‘miss out’.",
+          "Copy another person's portfolio without comparing goals."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Use a repeatable check: earning returns on both original capital and prior returns.",
+          "FOMO is not evidence.",
+          "Another person's portfolio may not match your horizon or capacity."
+        ]
+      },
+      "thai": {
+        "question": "เมื่อตัดสินใจระดับเริ่มต้นเกี่ยวกับการทบต้น ขั้นตอนใดแข็งแรงที่สุด?",
+        "options": [
+          "ใช้จุดตรวจของบท: การได้รับผลตอบแทนทั้งจากเงินต้นและผลตอบแทนสะสมก่อนหน้า",
+          "ลงมือทันทีเพื่อไม่ให้ ‘พลาดโอกาส’",
+          "ก็อปพอร์ตคนอื่นโดยไม่เทียบเป้าหมาย"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง ใช้จุดตรวจที่ทำซ้ำได้: การได้รับผลตอบแทนทั้งจากเงินต้นและผลตอบแทนสะสมก่อนหน้า",
+          "ความกลัวพลาดไม่ใช่หลักฐาน",
+          "พอร์ตของคนอื่นอาจไม่เข้ากับกรอบเวลาหรือความสามารถของคุณ"
+        ]
+      }
+    },
+    {
+      "id": "compounding-transfer",
+      "kind": "transfer",
+      "applied": true,
+      "english": {
+        "question": "You later meet an unfamiliar product marketed with compounding-sounding claims. Which transfer is best?",
+        "options": [
+          "Reuse the same check—earning returns on both original capital and prior returns—and refuse action you cannot explain under a loss.",
+          "Assume the new label resets all previous risk lessons.",
+          "Skip reflections because transfer situations are exempt."
+        ],
+        "correct": 0,
+        "explanations": [
+          "Correct. Transfer means applying the same process to a new surface.",
+          "New labels do not erase risk principles.",
+          "Unfamiliar scenarios need more reflection, not less."
+        ]
+      },
+      "thai": {
+        "question": "คุณเจอผลิตภัณฑ์ใหม่ที่โฆษณาด้วยถ้อยคำคล้ายการทบต้น การโอนใช้ใดดีที่สุด?",
+        "options": [
+          "ใช้จุดตรวจเดิม—การได้รับผลตอบแทนทั้งจากเงินต้นและผลตอบแทนสะสมก่อนหน้า—และไม่ลงมือถ้าอธิบายตอนขาดทุนไม่ได้",
+          "ถือว่าชื่อใหม่ล้างบทเรียนความเสี่ยงทั้งหมด",
+          "ข้ามการสะท้อนคิด เพราะสถานการณ์โอนใช้ได้รับการยกเว้น"
+        ],
+        "correct": 0,
+        "explanations": [
+          "ถูกต้อง การโอนใช้คือการใช้กระบวนการเดิมกับหน้าตาใหม่",
+          "ป้ายใหม่ไม่ได้ลบหลักความเสี่ยง",
+          "สถานการณ์ไม่คุ้นเคยต้องการการสะท้อนคิดมากขึ้น ไม่ใช่น้อยลง"
+        ]
+      }
+    }
+  ]
+}

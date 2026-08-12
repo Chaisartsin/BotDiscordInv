@@ -13,6 +13,7 @@ from .Market_Realism import (
 )
 from .Personalization import personalization_policy
 from .Simulation_Learning import ai_unavailable_fallback
+from .Simulation_Process import defensible_actions_for_tone
 
 
 @dataclass
@@ -23,12 +24,26 @@ class Scenario:
     stars: str            # "★☆☆☆☆"
     tone: str             # bullish/bearish/mixed
     summary: str
-    correct_action: str   # Buy/Hold (Hold means staying in simulated cash)
+    # Deprecated single key kept empty for older call sites; never used for grading.
+    correct_action: str = ""
     lesson: str | None = None # Curriculum lesson tag
     business: str | None = None
     market_condition: str | None = None
     scenario_seed: int | None = None
     generation_status: str = "generated"
+    defensible_actions: tuple[str, ...] = ("Buy", "Hold")
+
+    def __post_init__(self) -> None:
+        actions = tuple(
+            str(action).strip().title()
+            for action in (self.defensible_actions or ())
+            if str(action).strip()
+        )
+        if not actions:
+            actions = defensible_actions_for_tone(self.tone)
+        object.__setattr__(self, "defensible_actions", actions)
+        # Legacy constructors may still pass correct_action; never use it for grading.
+        object.__setattr__(self, "correct_action", "")
 
 
 def _stars(n: int) -> str:
@@ -101,7 +116,7 @@ def generate_scenario(
 ) -> Scenario:
     """
     Generate scenario with tone and summary via Typhoon.
-    Correct action is derived from tone (so it’s not always Buy).
+    Multiple defensible actions are derived from tone; there is no single graded action.
     """
     normalized_seed = stable_seed(scenario_seed)
     seeded_rng = random.Random(normalized_seed) if normalized_seed is not None else None
@@ -170,12 +185,7 @@ def generate_scenario(
                 f"a {condition_label} condition. Company and market effects can point in "
                 "different directions, and related sectors can move together without moving identically."
             )
-        actions = ["Buy", "Hold"] if tone == "bullish" else ["Hold", "Buy"]
-        correct_action = seeded_rng.choices(
-            actions,
-            weights=[0.60, 0.40] if tone == "bullish" else [0.70, 0.30],
-            k=1,
-        )[0]
+        actions = defensible_actions_for_tone(tone)
         return Scenario(
             name=company,
             sector=sector,
@@ -183,12 +193,12 @@ def generate_scenario(
             stars=_stars(difficulty),
             tone=tone,
             summary=summary,
-            correct_action=correct_action,
             lesson=lesson,
             business=business,
             market_condition=condition_key,
             scenario_seed=normalized_seed,
             generation_status="deterministic",
+            defensible_actions=actions,
         )
 
     if language == "thai":
@@ -255,12 +265,12 @@ def generate_scenario(
             stars=_stars(difficulty),
             tone=fallback["tone"],
             summary=fallback["summary"],
-            correct_action=fallback["correct_action"],
             lesson=lesson,
             business=business,
             market_condition=None,
             scenario_seed=None,
             generation_status=generation_status,
+            defensible_actions=tuple(fallback.get("defensible_actions") or ("Buy", "Hold")),
         )
 
     tone, summary = fallback["tone"], fallback["summary"]
@@ -272,17 +282,6 @@ def generate_scenario(
     except Exception:
         pass
 
-    # Derive a beginner-safe action without introducing short selling.
-    tone_key = tone.lower()
-    if "bull" in tone_key:
-        actions = ["Buy", "Hold"]
-        weights = [0.6, 0.4]
-    else:  # bearish, mixed, or sideways
-        actions = ["Hold", "Buy"]
-        weights = [0.7, 0.3]
-
-    correct_action = random.choices(actions, weights=weights, k=1)[0]
-
     return Scenario(
         name=company,
         sector=sector,
@@ -290,12 +289,12 @@ def generate_scenario(
         stars=_stars(difficulty),
         tone=tone,
         summary=summary,
-        correct_action=correct_action,
         lesson=lesson,
         business=business,
         market_condition=None,
         scenario_seed=None,
         generation_status=generation_status,
+        defensible_actions=defensible_actions_for_tone(tone),
     )
 
 
